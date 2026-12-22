@@ -13,8 +13,8 @@ initTextures();
 /* Block your calendar: the wedding reception of Prabhsimran & Aarzoo.
    An evening companion to the wedding invitation. After the envelope, the
    page is one film of five candlelit scenes held in a single frame: the
-   screen stays still, scrolling crossfades from one scene to the next, and
-   it settles on each scene whole. */
+   screen stays still and scrolling, freely, dissolves one scene into the
+   next, so there is never an edge between them. */
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function timeLeft() {
@@ -71,8 +71,7 @@ function Film({ play }) {
       const per = innerHeight * 0.9; // scroll distance for each scene change
       st = ScrollTrigger.create({
         trigger: film, start: 'top top', end: () => `+=${per * (scenes.length - 1)}`,
-        pin: true, scrub: 0.7, animation: tl, anticipatePin: 1, invalidateOnRefresh: true,
-        snap: { snapTo: 'labelsDirectional', inertia: false, duration: { min: 0.4, max: 0.9 }, delay: 0.06, ease: 'power2.inOut' },
+        pin: true, scrub: 0.5, animation: tl, anticipatePin: 1, invalidateOnRefresh: true,
       });
     };
     document.fonts.ready.then(() => {
