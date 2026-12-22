@@ -92,7 +92,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- hero: the card that came out of the envelope ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
 .ph .frm{position:absolute;inset:0;background:url(/art/night-hero.webp) 50% 100%/cover}
-.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,var(--dark));pointer-events:none}
 .ph .tx{position:absolute;left:50%;top:13%;width:min(80%,340px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--champd);letter-spacing:.22em}
 .ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
@@ -100,6 +99,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .ph .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .ph .rule{margin:var(--s4) auto 0;width:96px}
 .ph .inv{margin:var(--s3) 0 0;font:var(--f-lead);font-size:20px;color:var(--mut)}
+
+/* ---------- the film: one held frame, scenes crossfade within it ----------
+   Without motion (or before the script runs) scenes simply stack. */
+.film{position:relative;background:var(--dark)}
+.scene{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.film.held{height:100vh;height:100svh}
+.film.held .scene{position:absolute;inset:0;min-height:0}
+.scene .bg{will-change:transform}
 
 /* ---------- scenes: photographs lit only by candles ----------
    Each scene fills the screen; the type sits in the dark the photograph
@@ -149,7 +156,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- close: under the chandelier ---------- */
 .pf{position:relative;min-height:100vh;min-height:100svh;background:var(--dark);text-align:center;overflow:hidden}
 .pf .bg{position:absolute;inset:-4% 0 0;background:url(/art/chandelier.webp) 50% 100%/cover}
-.pf .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--dark) 0%,rgba(8,18,17,0) 18%)}
 .pf .tx{position:absolute;left:28px;right:28px;top:38%}
 .pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
