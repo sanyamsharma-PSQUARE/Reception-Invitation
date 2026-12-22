@@ -159,7 +159,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- close: under the chandelier ---------- */
 .pf{text-align:center}
 .pf .bg{background-image:url(/art/chandelier.webp)}
-.pf{height:100vh;height:100svh;min-height:560px;padding:0;justify-content:center}
+/* The ending fills the screen exactly, whatever the phone's toolbars are
+   doing: dvh follows the address bar as it shows and hides, so no strip of
+   the scene before ever peeks in above the chandelier. */
+.pf{height:100vh;height:100dvh;min-height:520px;padding:0;justify-content:center}
 .pf .bg{position:absolute;inset:0;width:auto;aspect-ratio:auto;margin:0;background-position:50% 50%;
   -webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}
 /* the words hang in the dark between the chandelier and the roses */
