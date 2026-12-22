@@ -96,7 +96,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
    of the screen, below the names. It never drops more than 12% of the photo
    off the bottom, so the envelope and ribbon always stay in view. */
 .ph{--iw:min(100vw,480px);--ih:calc(var(--iw)*16/9)}
-.ph .frm{position:absolute;left:0;right:0;height:var(--ih);background:url(/art/night-hero.webp) 50% 0/100% auto no-repeat;
+.ph .frm{position:absolute;left:0;right:0;height:var(--ih);background:url(/art/hero-candles.webp) 50% 0/100% auto no-repeat;
   top:min(calc(54vh - var(--ih)*.38),calc(100vh - var(--ih)*.88));top:min(calc(54svh - var(--ih)*.38),calc(100svh - var(--ih)*.88))}
 .ph .tx{position:absolute;left:50%;top:8%;width:min(80%,340px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--champd);letter-spacing:.22em}
@@ -196,7 +196,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(180deg,#E6DAC4,#F1E8D8 45%,#EADFCB);background-size:180px 180px,auto;box-shadow:inset 0 0 0 1px rgba(120,95,60,.18)}
 .e3-back::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(180deg,rgba(90,65,35,.28),transparent)}
 .e3-card{left:5%;right:5%;top:3.5%;height:93%;z-index:1;border-radius:2px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(60,40,20,.25)}
-.e3-cardart{position:absolute;inset:0;background:url(/art/night-hero.webp) 50% 100%/cover}
+.e3-cardart{position:absolute;inset:0;background:url(/art/hero-candles.webp) 50% 100%/cover}
 .e3-cardtx{position:absolute;left:50%;top:21%;width:66%;translate:-50% 0;text-align:center}
 .e3-cardtx .lab{font-size:calc(var(--w) * .024)}
 .e3-cardtx .n{margin:8% 0 0;font:300 italic calc(var(--w) * .1)/1.05 var(--serif);color:var(--ink)}
