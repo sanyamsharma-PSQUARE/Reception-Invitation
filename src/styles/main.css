@@ -23,7 +23,7 @@
   --ink:#F3E9D6;--mut:#C7B99F;--soft:#9A8E79;
   --champ:#C9A765;--champd:#D9BB80;--champl:#E9D3A4;
   --line:rgba(217,187,128,.45);--line2:rgba(217,187,128,.22);--err:#E29A86;
-  --cink:#2F2A24;--cmut:#6B6156;--cline:rgba(150,124,82,.3);--wine:#7A2233;
+  --dark:#081211;--cink:#2F2A24;--cmut:#6B6156;--cline:rgba(150,124,82,.3);--wine:#7A2233;
   --eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);
   --serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script",cursive;--sans:Jost,system-ui,sans-serif;
 
@@ -92,6 +92,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- hero: the card that came out of the envelope ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
 .ph .frm{position:absolute;inset:0;background:url(/art/night-hero.webp) 50% 100%/cover}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,var(--dark));pointer-events:none}
 .ph .tx{position:absolute;left:50%;top:13%;width:min(80%,340px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--champd);letter-spacing:.22em}
 .ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
@@ -100,66 +101,55 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .ph .rule{margin:var(--s4) auto 0;width:96px}
 .ph .inv{margin:var(--s3) 0 0;font:var(--f-lead);font-size:20px;color:var(--mut)}
 
-/* ---------- statement and the date, set editorially ---------- */
-.st{background:var(--paper);padding:var(--s8) 28px}
-.say{max-width:15ch;font:300 clamp(32px,9vw,40px)/1.18 var(--serif);color:var(--ink);text-wrap:pretty}
-.big{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:var(--s3);margin-top:var(--s7);padding-bottom:var(--s4)}
-.big .d{display:flex;overflow:hidden;font:300 clamp(150px,46vw,200px)/.82 var(--serif);letter-spacing:-.04em;color:var(--champd);padding-bottom:.02em}
-.big .d span{display:inline-block}
-.big .side{padding-bottom:10px}
-.big .m{font:var(--f-sub);font-size:30px;line-height:1.1;color:var(--ink)}
-.big .y{margin-top:2px;font:var(--f-label);letter-spacing:.3em;color:var(--mut)}
-.big .t{margin-top:var(--s3);font:var(--f-body);font-size:17px;line-height:1.35;color:var(--ink)}
-.big .t i{display:block;font-style:italic;color:var(--mut)}
-.big .bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:0 50%}
+/* ---------- scenes: photographs lit only by candles ----------
+   Each scene fills the screen; the type sits in the dark the photograph
+   leaves. Edges fade into one shared darkness so scenes run together. */
+.sc{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--dark);text-align:center;isolation:isolate}
+.sc .bg{position:absolute;inset:-5% 0;z-index:-2;background:50% 50%/cover no-repeat;will-change:transform}
+.sc::before,.sc::after{content:"";position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
+.sc::before{top:0;height:22%;background:linear-gradient(var(--dark),transparent)}
+.sc::after{bottom:0;height:22%;background:linear-gradient(transparent,var(--dark))}
+.sc .tx{position:absolute;left:28px;right:28px}
+.sc .lab{color:var(--champd)}
+.acts{margin-top:var(--s5);text-align:center}
 
-/* ---------- the band ---------- */
-.band{overflow:hidden;padding:var(--s4) 0;background:var(--paper2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.band .track{display:flex;width:max-content;animation:band 38s linear infinite}
-.band .track>div{display:flex;flex-shrink:0}
-.band span{display:inline-flex;align-items:center;white-space:nowrap;font:italic 300 30px/1 var(--serif);color:var(--ink)}
-.band i{font-style:normal;font-size:14px;color:var(--champd);margin:0 24px}
-@keyframes band{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.band .track{animation:none}}
+/* the table: words lit down its length */
+.s-table{margin-top:-1px}
+.s-table .bg{background-image:url(/art/table.webp);background-position:50% 100%}
+.s-table .tx{top:14%}
+.say{max-width:17ch;margin:var(--s4) auto 0;font:300 clamp(30px,8.4vw,38px)/1.22 var(--serif);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
 
-/* ---------- the evening pass ---------- */
-.pass{background:var(--paper);text-align:center}
-.pass .acts{margin-top:var(--s5)}
-.tk{position:relative;width:min(100%,330px);margin:var(--s6) auto 0;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(217,187,128,.12))}
-.tk-main,.tk-stub{position:relative;background:var(--grain),var(--card);background-size:180px 180px,auto;color:var(--cink)}
-.tk-main{padding:var(--s4) var(--s4) var(--s5);border-radius:6px 6px 0 0;text-align:left;
-  -webkit-mask:radial-gradient(circle 13px at 0 100%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 97%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 13px at 0 100%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 97%,#000) right/51% 100% no-repeat}
-.tk-top{display:flex;justify-content:space-between;font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
-.tk-nm{margin:var(--s5) 0 0;font:300 italic 40px/1.05 var(--serif);padding-bottom:.08em;
-  background:linear-gradient(100deg,#7A5C32 0%,#A88447 30%,#D2B373 45%,#977442 60%,#7A5C32 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.tk-nm span{display:block}
-.tk-nm i{font-size:.6em;margin-right:.1em}
-.tk-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin:var(--s5) 0 0;padding-top:var(--s4);border-top:1px solid var(--cline)}
-.tk-f .w{grid-column:1/-1}
-.tk-f dt{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
-.tk-f dd{margin:4px 0 0;font:500 19px/1.3 var(--serif);color:var(--cink)}
-.tk-f dd span{display:block;margin-top:2px;font:var(--f-meta);font-size:15px;color:var(--cmut)}
-.tk-for{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--cline)}
-.tk-for span{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
-.tk-for b{font:italic 400 18px var(--serif);color:var(--cink)}
-/* stub: perforated edge, notches matching the main part */
-.tk-stub{padding:var(--s4) var(--s4) var(--s4);border-radius:0 0 6px 6px;
-  -webkit-mask:radial-gradient(circle 13px at 0 0,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 97%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 13px at 0 0,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 97%,#000) right/51% 100% no-repeat}
-.tk-stub::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:2px dotted rgba(120,96,64,.4)}
-.tk-left{margin:0 0 var(--s3);font:var(--f-lead);font-size:17px;color:var(--cmut)}
-.tk-stub .btn{width:100%}
-.tk-tail{position:relative}
-.tk-after{position:absolute;inset:0;display:grid;place-content:center;gap:var(--s1);pointer-events:none}
-.tk.torn .tk-after{pointer-events:auto}
-.tk-after .s{font:var(--f-lead);color:var(--ink)}
-.tk-after .lnk{display:inline-block;margin-top:var(--s1);font:var(--f-meta);color:var(--champd);text-decoration:underline;text-underline-offset:4px}
+/* the date, on velvet between two candles */
+.s-date .bg{background-image:url(/art/velvet.webp)}
+.s-date .tx{top:50%;translate:0 -50%}
+.s-date .num{margin:var(--s1) 0 0;font:300 clamp(150px,44vw,190px)/.9 var(--serif);letter-spacing:-.03em;padding:0 .05em .04em;
+  background:linear-gradient(100deg,#B8955A 0%,#D9BB80 38%,#FFF1CF 50%,#D9BB80 62%,#B8955A 100%);background-size:250% 100%;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-date .mo{margin-top:var(--s1);font:var(--f-sub);font-size:28px;letter-spacing:.01em;color:var(--ink)}
+.s-date .rule{margin:var(--s4) auto var(--s3);width:84px}
+.s-date .tm{font:var(--f-script);font-size:46px}
+.s-date .tm span{display:inline-block;padding:0 .12em;background:linear-gradient(100deg,#B8955A,#EAD3A0 50%,#B8955A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-date .dw{margin-top:2px;font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
+.s-date .left{margin-top:var(--s4);font:var(--f-lead);font-size:18px;color:var(--mut)}
+.s-date .acts{margin-top:var(--s4)}
+/* the candles breathe: a warm glow over each flame, never quite still */
+.glow{position:absolute;z-index:-1;width:46vmin;height:46vmin;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,196,110,.34),rgba(255,170,80,.1) 40%,transparent 70%);animation:flick 3.2s ease-in-out infinite alternate}
+.glow.a{left:calc(18% - 23vmin);top:calc(13% - 23vmin)}
+.glow.b{left:calc(70% - 23vmin);top:calc(91% - 23vmin);animation-duration:2.7s;animation-delay:-1.1s}
+@keyframes flick{0%{opacity:.75;transform:scale(1)}30%{opacity:.95;transform:scale(1.04)}55%{opacity:.7;transform:scale(.98)}80%{opacity:1;transform:scale(1.03)}100%{opacity:.82;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none;opacity:.85}}
+
+/* the venue, at the head of a lantern path */
+.s-path .bg{background-image:url(/art/path.webp);background-position:50% 100%}
+.s-path .tx{top:15%}
+.s-path .vn{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(44px,13vw,56px);letter-spacing:-.01em;color:var(--ink)}
+.s-path .ad{margin-top:var(--s3);font:var(--f-lead);font-size:18px;color:var(--mut)}
+.s-path .acts{margin-top:var(--s4)}
 
 /* ---------- close: under the chandelier ---------- */
-.pf{position:relative;min-height:100vh;min-height:100svh;background:#0C1715;text-align:center;overflow:hidden}
+.pf{position:relative;min-height:100vh;min-height:100svh;background:var(--dark);text-align:center;overflow:hidden}
 .pf .bg{position:absolute;inset:-4% 0 0;background:url(/art/chandelier.webp) 50% 100%/cover}
-.pf .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--paper2) 0%,rgba(11,22,21,0) 14%)}
+.pf .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--dark) 0%,rgba(8,18,17,0) 18%)}
 .pf .tx{position:absolute;left:28px;right:28px;top:38%}
 .pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}

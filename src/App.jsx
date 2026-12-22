@@ -42,98 +42,87 @@ function timeLeft() {
   return d > 0 ? `${plural(d, 'day')} and ${plural(h, 'hour')} to go` : `${plural(h, 'hour')} to go`;
 }
 
-/* The words are lit one by one as they pass, like candles being lit;
-   then the date, set large and off-centre like a magazine page. */
-function Statement() {
+/* Each part of the evening is a scene: a photograph lit only by candles,
+   a few lines of type set in the dark space it leaves. The photographs
+   drift a little slower than the page, so the scenes feel deep. */
+function useDrift(ref) {
+  useGSAP(() => {
+    if (RM) return;
+    gsap.fromTo(ref.current.querySelector('.bg'), { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }, { scope: ref });
+}
+
+function Table() {
   const ref = useRef(null);
+  useDrift(ref);
   useGSAP(() => {
     document.fonts.ready.then(() => {
       const split = SplitText.create(ref.current.querySelector('.say'), { type: 'words' });
       if (RM) return;
-      gsap.fromTo(split.words, { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.say', start: 'top 82%', end: 'bottom 58%', scrub: 0.5 } });
-      gsap.timeline({ scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } })
-        .from('.big .d span', { yPercent: 105, duration: 1.4, stagger: 0.08, ease: 'expo.out' }, 0)
-        .from('.big .side > *', { autoAlpha: 0, x: -14, duration: 1, stagger: 0.1, ease: 'expo.out' }, 0.25)
-        .from('.big .bar', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0.2);
+      // the words are lit one by one, like candles down the table
+      gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.say', start: 'top 80%', end: 'bottom 52%', scrub: 0.5 } });
     });
   }, { scope: ref });
   return (
-    <section className="st" id="date" ref={ref}>
-      <p className="say">We are hosting a reception to celebrate our marriage, and the evening would not feel complete without you.</p>
-      <div className="big">
-        <p className="d" aria-label="1"><span>0</span><span>1</span></p>
-        <div className="side">
-          <p className="m">February</p>
-          <p className="y">2027</p>
-          <p className="t">Monday, <i>eight in the evening</i></p>
-        </div>
-        <span className="bar" aria-hidden="true" />
+    <section className="sc s-table" ref={ref}>
+      <div className="bg" role="img" aria-label="A long reception table set with ivory roses and lit candles" />
+      <div className="tx">
+        <span className="lab" data-r="">An evening together</span>
+        <p className="say">We are hosting a reception to celebrate our marriage, and the evening would not feel complete without you.</p>
       </div>
     </section>
   );
 }
 
-const BAND = ['Block your calendar', 'Monday 1 February 2027', 'AKM Resorts, Zirakpur'];
-function Band() {
-  const row = BAND.map((t, i) => <span key={i}>{t}<i aria-hidden="true">&#10022;</i></span>);
+function DateScene() {
+  const ref = useRef(null);
+  const [left, setLeft] = useState(timeLeft);
+  useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
+  useDrift(ref);
+  useGSAP(() => {
+    if (RM) return;
+    gsap.timeline({ scrollTrigger: { trigger: '.s-date .tx', start: 'top 72%', once: true } })
+      .from('.s-date .lab', { autoAlpha: 0, y: 8, duration: 0.9, ease: 'power3.out' }, 0)
+      .from('.s-date .num', { yPercent: 40, autoAlpha: 0, duration: 1.6, ease: 'expo.out' }, 0.1)
+      // a single sweep of light across the gold numeral, as a candle passes
+      .fromTo('.s-date .num', { backgroundPosition: '120% 50%' }, { backgroundPosition: '-20% 50%', duration: 2.2, ease: 'power2.inOut' }, 0.3)
+      .from('.s-date .mo, .s-date .rule, .s-date .tm, .s-date .dw', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.09, ease: 'power3.out' }, 0.7)
+      .from('.s-date .left, .s-date .acts', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.1, ease: 'power3.out' }, 1.2);
+  }, { scope: ref });
   return (
-    <div className="band" aria-label={BAND.join(', ')}>
-      <div className="track" aria-hidden="true"><div>{row}</div><div>{row}</div></div>
-    </div>
+    <section className="sc s-date" id="date" ref={ref}>
+      <div className="bg" role="img" aria-label="Midnight velvet with ivory roses and two candles" />
+      <i className="glow a" aria-hidden="true" /><i className="glow b" aria-hidden="true" />
+      <div className="tx">
+        <span className="lab">Monday</span>
+        <p className="num" aria-label="1 February 2027">1</p>
+        <p className="mo">February 2027</p>
+        <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
+        <p className="tm"><span>8 pm</span></p>
+        <p className="dw">The reception</p>
+        <p className="left">{left}</p>
+        <div className="acts"><a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener">Add to calendar</a></div>
+      </div>
+    </section>
   );
 }
 
-/* The evening pass: an ivory ticket, perforated, with a stub to tear off.
-   Tearing it adds the evening to the guest's calendar. */
-function Pass() {
+function Path() {
   const ref = useRef(null);
-  const [torn, setTorn] = useState(false);
-  const [left, setLeft] = useState(timeLeft);
-  useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
-  const { contextSafe } = useGSAP(() => {
+  useDrift(ref);
+  useGSAP(() => {
     if (RM) return;
-    gsap.timeline({ scrollTrigger: { trigger: '.tk', start: 'top 75%', once: true } })
-      .from('.tk', { y: 60, rotation: -3, autoAlpha: 0, duration: 1.5, ease: 'expo.out' }, 0)
-      .from('.tk-main > *', { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.07, ease: 'power3.out' }, 0.35);
-    // the gold foil catches the light as the pass moves through the screen
-    gsap.fromTo('.tk .foil', { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%', ease: 'none', scrollTrigger: { trigger: '.tk', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.s-path .tx > *', { autoAlpha: 0, y: 12, duration: 1.1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.s-path .tx', start: 'top 75%', once: true } });
   }, { scope: ref });
-  const tear = contextSafe(() => {
-    // the link opens the calendar itself; this only animates the stub away
-    if (torn) return;
-    setTorn(true);
-    if (navigator.vibrate) navigator.vibrate(12);
-    if (RM) { gsap.set('.tk-stub', { autoAlpha: 0 }); return; }
-    gsap.timeline()
-      .to('.tk-stub', { rotation: -2, x: -3, duration: 0.12, ease: 'power1.inOut', yoyo: true, repeat: 1 })
-      .to('.tk-stub', { y: 140, rotation: 9, x: 24, autoAlpha: 0, duration: 0.9, ease: 'power2.in' })
-      .from('.tk-after > *', { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.3');
-  });
   return (
-    <section className="sec pass" ref={ref}>
-      <div className="hd"><h2 data-split="">Your evening pass</h2><p data-r="">Keep it, then tear off the stub to save the date</p></div>
-      <div className={`tk${torn ? ' torn' : ''}`}>
-        <div className="tk-main">
-          <div className="tk-top"><span>The reception</span><span>No. 0102</span></div>
-          <p className="tk-nm foil"><span>Prabhsimran</span><span><i>&amp;</i> Aarzoo</span></p>
-          <dl className="tk-f">
-            <div><dt>Date</dt><dd>Mon, 1 Feb 2027</dd></div>
-            <div><dt>Time</dt><dd>8 PM</dd></div>
-            <div className="w"><dt>Venue</dt><dd>{R.venue}<span>{R.address[0]}<br />{R.address[1]}</span></dd></div>
-          </dl>
-          <div className="tk-for"><span>Admit</span><b>You &amp; your family</b></div>
-        </div>
-        <div className="tk-tail">
-        <div className="tk-stub">
-          <p className="tk-left">{left}</p>
-          <a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener" onClick={tear}>Add to calendar</a>
-        </div>
-        <div className="tk-after" aria-live="polite">
-          {torn && <><p className="s">See you on the evening of 1 February</p><a className="lnk" href={R.calendarUrl} target="_blank" rel="noopener">Open the calendar again</a></>}
-        </div>
-        </div>
+    <section className="sc s-path" ref={ref}>
+      <div className="bg" role="img" aria-label="A garden path lined with lanterns leading to a lit archway" />
+      <div className="tx">
+        <span className="lab">The venue</span>
+        <h2 className="vn">{R.venue}</h2>
+        <p className="ad">{R.address[0]}<br />{R.address[1]}</p>
+        <div className="acts"><a className="btn" href={R.maps} target="_blank" rel="noopener">Directions</a></div>
       </div>
-      <div className="acts" data-r=""><a className="btn" href={R.maps} target="_blank" rel="noopener">Directions to AKM Resorts</a></div>
     </section>
   );
 }
@@ -191,9 +180,9 @@ export default function App() {
       <canvas id="fx" aria-hidden="true" />
       <main id="app" ref={app}>
         <Hero play={phase === 'open'} />
-        <Statement />
-        <Band />
-        <Pass />
+        <Table />
+        <DateScene />
+        <Path />
         <Close />
       </main>
     </>
