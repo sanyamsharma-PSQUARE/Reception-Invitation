@@ -42,51 +42,98 @@ function timeLeft() {
   return d > 0 ? `${plural(d, 'day')} and ${plural(h, 'hour')} to go` : `${plural(h, 'hour')} to go`;
 }
 
-// February 2027 starts on a Monday and is exactly four weeks long.
-const DAYS = Array.from({ length: 28 }, (_, i) => i + 1);
-
-function Calendar() {
+/* The words are lit one by one as they pass, like candles being lit;
+   then the date, set large and off-centre like a magazine page. */
+function Statement() {
   const ref = useRef(null);
-  const [left, setLeft] = useState(timeLeft);
-  useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
   useGSAP(() => {
-    if (RM) return;
-    gsap.timeline({ scrollTrigger: { trigger: '.rcal', start: 'top 70%', once: true } })
-      .from('.rcal', { y: 30, autoAlpha: 0, duration: 1.2, ease: 'power3.out' }, 0)
-      .from('.rcal .cg span', { autoAlpha: 0, duration: 0.5, stagger: 0.015, ease: 'power1.out' }, 0.35)
-      // the date is circled by hand, in ink
-      .fromTo('.rcal .ink path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1)
-      .from('.rcal .when > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.6);
+    document.fonts.ready.then(() => {
+      const split = SplitText.create(ref.current.querySelector('.say'), { type: 'words' });
+      if (RM) return;
+      gsap.fromTo(split.words, { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.say', start: 'top 82%', end: 'bottom 58%', scrub: 0.5 } });
+      gsap.timeline({ scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } })
+        .from('.big .d span', { yPercent: 105, duration: 1.4, stagger: 0.08, ease: 'expo.out' }, 0)
+        .from('.big .side > *', { autoAlpha: 0, x: -14, duration: 1, stagger: 0.1, ease: 'expo.out' }, 0.25)
+        .from('.big .bar', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0.2);
+    });
   }, { scope: ref });
   return (
-    <section className="sec rsec" id="date" ref={ref}>
-      <div className="hd"><h2 data-split="">Monday, 1 February</h2><p data-r="">An evening to celebrate together</p></div>
-      <div className="rcal">
-        <p className="mo">February 2027</p>
-        <div className="cw" aria-hidden="true">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
-        <div className="cg" role="img" aria-label="February 2027 calendar with Monday the 1st circled">
-          {DAYS.map((d) => <span key={d} className={d === 1 ? 'on' : undefined}>{d}</span>)}
-          <svg className="ink" viewBox="0 0 100 84" aria-hidden="true"><path pathLength="1" d="M70 12 C48 1 18 8 11 32 C4 58 26 77 54 75 C82 73 96 54 90 34 C85 16 62 6 36 11" /></svg>
+    <section className="st" id="date" ref={ref}>
+      <p className="say">We are hosting a reception to celebrate our marriage, and the evening would not feel complete without you.</p>
+      <div className="big">
+        <p className="d" aria-label="1"><span>0</span><span>1</span></p>
+        <div className="side">
+          <p className="m">February</p>
+          <p className="y">2027</p>
+          <p className="t">Monday, <i>eight in the evening</i></p>
         </div>
-        <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
-        <div className="when">
-          <p className="tm"><span>8 pm</span></p>
-          <p className="dw">The reception</p>
-        </div>
+        <span className="bar" aria-hidden="true" />
       </div>
-      <p className="left" data-r="">{left}</p>
-      <div className="acts" data-r=""><a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener">Add to calendar</a></div>
     </section>
   );
 }
 
-function Venue() {
+const BAND = ['Block your calendar', 'Monday 1 February 2027', 'AKM Resorts, Zirakpur'];
+function Band() {
+  const row = BAND.map((t, i) => <span key={i}>{t}<i aria-hidden="true">&#10022;</i></span>);
   return (
-    <section className="sec rven">
-      <div className="hd"><h2 data-split="">The venue</h2><p data-r="">Where we will celebrate</p></div>
-      <h3 data-r="">{R.venue}</h3>
-      <p className="ven" data-r="">{R.address[0]}<br />{R.address[1]}</p>
-      <div className="acts" data-r=""><a className="btn" href={R.maps} target="_blank" rel="noopener">Directions</a></div>
+    <div className="band" aria-label={BAND.join(', ')}>
+      <div className="track" aria-hidden="true"><div>{row}</div><div>{row}</div></div>
+    </div>
+  );
+}
+
+/* The evening pass: an ivory ticket, perforated, with a stub to tear off.
+   Tearing it adds the evening to the guest's calendar. */
+function Pass() {
+  const ref = useRef(null);
+  const [torn, setTorn] = useState(false);
+  const [left, setLeft] = useState(timeLeft);
+  useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
+  const { contextSafe } = useGSAP(() => {
+    if (RM) return;
+    gsap.timeline({ scrollTrigger: { trigger: '.tk', start: 'top 75%', once: true } })
+      .from('.tk', { y: 60, rotation: -3, autoAlpha: 0, duration: 1.5, ease: 'expo.out' }, 0)
+      .from('.tk-main > *', { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.07, ease: 'power3.out' }, 0.35);
+    // the gold foil catches the light as the pass moves through the screen
+    gsap.fromTo('.tk .foil', { backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%', ease: 'none', scrollTrigger: { trigger: '.tk', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }, { scope: ref });
+  const tear = contextSafe(() => {
+    // the link opens the calendar itself; this only animates the stub away
+    if (torn) return;
+    setTorn(true);
+    if (navigator.vibrate) navigator.vibrate(12);
+    if (RM) { gsap.set('.tk-stub', { autoAlpha: 0 }); return; }
+    gsap.timeline()
+      .to('.tk-stub', { rotation: -2, x: -3, duration: 0.12, ease: 'power1.inOut', yoyo: true, repeat: 1 })
+      .to('.tk-stub', { y: 140, rotation: 9, x: 24, autoAlpha: 0, duration: 0.9, ease: 'power2.in' })
+      .from('.tk-after > *', { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.3');
+  });
+  return (
+    <section className="sec pass" ref={ref}>
+      <div className="hd"><h2 data-split="">Your evening pass</h2><p data-r="">Keep it, then tear off the stub to save the date</p></div>
+      <div className={`tk${torn ? ' torn' : ''}`}>
+        <div className="tk-main">
+          <div className="tk-top"><span>The reception</span><span>No. 0102</span></div>
+          <p className="tk-nm foil"><span>Prabhsimran</span><span><i>&amp;</i> Aarzoo</span></p>
+          <dl className="tk-f">
+            <div><dt>Date</dt><dd>Mon, 1 Feb 2027</dd></div>
+            <div><dt>Time</dt><dd>8 PM</dd></div>
+            <div className="w"><dt>Venue</dt><dd>{R.venue}<span>{R.address[0]}<br />{R.address[1]}</span></dd></div>
+          </dl>
+          <div className="tk-for"><span>Admit</span><b>You &amp; your family</b></div>
+        </div>
+        <div className="tk-tail">
+        <div className="tk-stub">
+          <p className="tk-left">{left}</p>
+          <a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener" onClick={tear}>Add to calendar</a>
+        </div>
+        <div className="tk-after" aria-live="polite">
+          {torn && <><p className="s">See you on the evening of 1 February</p><a className="lnk" href={R.calendarUrl} target="_blank" rel="noopener">Open the calendar again</a></>}
+        </div>
+        </div>
+      </div>
+      <div className="acts" data-r=""><a className="btn" href={R.maps} target="_blank" rel="noopener">Directions to AKM Resorts</a></div>
     </section>
   );
 }
@@ -144,8 +191,9 @@ export default function App() {
       <canvas id="fx" aria-hidden="true" />
       <main id="app" ref={app}>
         <Hero play={phase === 'open'} />
-        <Calendar />
-        <Venue />
+        <Statement />
+        <Band />
+        <Pass />
         <Close />
       </main>
     </>

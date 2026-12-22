@@ -100,30 +100,61 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .ph .rule{margin:var(--s4) auto 0;width:96px}
 .ph .inv{margin:var(--s3) 0 0;font:var(--f-lead);font-size:20px;color:var(--mut)}
 
-/* ---------- the date: one ivory card, lit on a dark table ---------- */
-.rsec{background:var(--paper);text-align:center}
-.rcal{position:relative;margin:var(--s6) auto 0;width:min(100%,320px);padding:var(--s5) var(--s4);border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;color:var(--cink);
-  box-shadow:0 1px 2px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.7),0 0 90px -10px rgba(217,187,128,.18)}
-.rcal::after{content:"";position:absolute;inset:9px;border:1px solid var(--cline);border-radius:2px;pointer-events:none}
-.rcal .mo{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--cink)}
-.rcal .cw,.rcal .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.rcal .cw{margin-top:var(--s3);padding-bottom:var(--s1);border-bottom:1px solid var(--cline);font:var(--f-label);letter-spacing:.1em;color:#7E7262}
-.rcal .cg{position:relative;margin-top:var(--s1);font:400 18px/40px var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--cink)}
-.rcal .cg span{display:block}
-.rcal .cg .on{font-weight:600;font-size:22px;color:var(--wine)}
-.rcal .ink{position:absolute;left:calc(100% / 14 - 21px);top:-1px;width:42px;height:42px;overflow:visible;pointer-events:none}
-.rcal .ink path{fill:none;stroke:var(--wine);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.rcal .rule{margin:var(--s4) auto var(--s2);width:72px;color:#B8996A}
-.rcal .tm{font:var(--f-script);font-size:44px}
-.rcal .tm span{display:inline-block;padding:0 .1em;background:linear-gradient(100deg,#957446,#C4A365 45%,#A5834C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rcal .dw{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--cink)}
-.rsec .left{margin:var(--s5) 0 0;font:var(--f-lead);color:var(--mut)}
-.acts{margin-top:var(--s4);text-align:center}
+/* ---------- statement and the date, set editorially ---------- */
+.st{background:var(--paper);padding:var(--s8) 28px}
+.say{max-width:15ch;font:300 clamp(32px,9vw,40px)/1.18 var(--serif);color:var(--ink);text-wrap:pretty}
+.big{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:var(--s3);margin-top:var(--s7);padding-bottom:var(--s4)}
+.big .d{display:flex;overflow:hidden;font:300 clamp(150px,46vw,200px)/.82 var(--serif);letter-spacing:-.04em;color:var(--champd);padding-bottom:.02em}
+.big .d span{display:inline-block}
+.big .side{padding-bottom:10px}
+.big .m{font:var(--f-sub);font-size:30px;line-height:1.1;color:var(--ink)}
+.big .y{margin-top:2px;font:var(--f-label);letter-spacing:.3em;color:var(--mut)}
+.big .t{margin-top:var(--s3);font:var(--f-body);font-size:17px;line-height:1.35;color:var(--ink)}
+.big .t i{display:block;font-style:italic;color:var(--mut)}
+.big .bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:0 50%}
 
-/* ---------- the venue ---------- */
-.rven{background:var(--paper2);text-align:center}
-.rven h3{margin:var(--s6) 0 0;font:var(--f-sub);color:var(--ink)}
-.rven .ven{margin:var(--s1) 0 0;font:var(--f-meta);color:var(--mut)}
+/* ---------- the band ---------- */
+.band{overflow:hidden;padding:var(--s4) 0;background:var(--paper2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.band .track{display:flex;width:max-content;animation:band 38s linear infinite}
+.band .track>div{display:flex;flex-shrink:0}
+.band span{display:inline-flex;align-items:center;white-space:nowrap;font:italic 300 30px/1 var(--serif);color:var(--ink)}
+.band i{font-style:normal;font-size:14px;color:var(--champd);margin:0 24px}
+@keyframes band{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band .track{animation:none}}
+
+/* ---------- the evening pass ---------- */
+.pass{background:var(--paper);text-align:center}
+.pass .acts{margin-top:var(--s5)}
+.tk{position:relative;width:min(100%,330px);margin:var(--s6) auto 0;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(217,187,128,.12))}
+.tk-main,.tk-stub{position:relative;background:var(--grain),var(--card);background-size:180px 180px,auto;color:var(--cink)}
+.tk-main{padding:var(--s4) var(--s4) var(--s5);border-radius:6px 6px 0 0;text-align:left;
+  -webkit-mask:radial-gradient(circle 13px at 0 100%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 13px at 0 100%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 100%,#0000 97%,#000) right/51% 100% no-repeat}
+.tk-top{display:flex;justify-content:space-between;font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
+.tk-nm{margin:var(--s5) 0 0;font:300 italic 40px/1.05 var(--serif);padding-bottom:.08em;
+  background:linear-gradient(100deg,#7A5C32 0%,#A88447 30%,#D2B373 45%,#977442 60%,#7A5C32 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk-nm span{display:block}
+.tk-nm i{font-size:.6em;margin-right:.1em}
+.tk-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin:var(--s5) 0 0;padding-top:var(--s4);border-top:1px solid var(--cline)}
+.tk-f .w{grid-column:1/-1}
+.tk-f dt{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
+.tk-f dd{margin:4px 0 0;font:500 19px/1.3 var(--serif);color:var(--cink)}
+.tk-f dd span{display:block;margin-top:2px;font:var(--f-meta);font-size:15px;color:var(--cmut)}
+.tk-for{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--cline)}
+.tk-for span{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:#7E7262}
+.tk-for b{font:italic 400 18px var(--serif);color:var(--cink)}
+/* stub: perforated edge, notches matching the main part */
+.tk-stub{padding:var(--s4) var(--s4) var(--s4);border-radius:0 0 6px 6px;
+  -webkit-mask:radial-gradient(circle 13px at 0 0,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 13px at 0 0,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 0,#0000 97%,#000) right/51% 100% no-repeat}
+.tk-stub::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:2px dotted rgba(120,96,64,.4)}
+.tk-left{margin:0 0 var(--s3);font:var(--f-lead);font-size:17px;color:var(--cmut)}
+.tk-stub .btn{width:100%}
+.tk-tail{position:relative}
+.tk-after{position:absolute;inset:0;display:grid;place-content:center;gap:var(--s1);pointer-events:none}
+.tk.torn .tk-after{pointer-events:auto}
+.tk-after .s{font:var(--f-lead);color:var(--ink)}
+.tk-after .lnk{display:inline-block;margin-top:var(--s1);font:var(--f-meta);color:var(--champd);text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- close: under the chandelier ---------- */
 .pf{position:relative;min-height:100vh;min-height:100svh;background:#0C1715;text-align:center;overflow:hidden}
