@@ -12,9 +12,8 @@ initTextures();
 
 /* Block your calendar: the wedding reception of Prabhsimran & Aarzoo.
    An evening companion to the wedding invitation. After the envelope, the
-   page is one film of five candlelit scenes held in a single frame: the
-   screen stays still and scrolling, freely, dissolves one scene into the
-   next, so there is never an edge between them. */
+   page is five candlelit scenes that scroll freely, each photograph fading
+   in over the last so there is never an edge between them. */
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function timeLeft() {
@@ -30,57 +29,29 @@ function Film({ play }) {
   useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
   useEffect(() => { if (play && !RM) FX.motes(true); }, [play]);
 
+  // An ordinary page that scrolls freely. Each scene's photograph overlaps
+  // the one before and fades in from transparent (CSS), so they melt into
+  // each other. Words appear once as each scene arrives; nothing is pinned
+  // or tied to the scroll position, so it stays smooth on phones.
   useGSAP(() => {
-    if (RM) return; // reduced motion: the scenes simply follow one another
+    if (RM) return;
     const film = ref.current;
-    const scenes = gsap.utils.toArray('.scene', film);
-    film.classList.add('held');
-    gsap.set(scenes.slice(1), { autoAlpha: 0 });
-
-    let words = [];
-    const build = () => {
-      const tl = gsap.timeline({ defaults: { ease: 'none' } });
-      // every scene change is the same length, so each scroll lands on one scene
-      const SEG = 1.8, REST = 1.45;
-      tl.addLabel('s0', 0);
-      scenes.forEach((sc, i) => {
-        if (!i) return;
-        const prev = scenes[i - 1], at = 0.3 + (i - 1) * SEG;
-        // the outgoing scene drifts back into the dark
-        tl.to(prev.querySelector('.bg'), { scale: 1.08, duration: 1, ease: 'power1.in' }, at)
-          .to(prev.querySelector('.tx'), { autoAlpha: 0, y: -36, duration: 0.55, ease: 'power2.in' }, at)
-          .to(prev, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, at + 0.3)
-          // the next settles in from slightly close, like a camera finding focus
-          .fromTo(sc, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: 'power1.inOut' }, at + 0.15)
-          .fromTo(sc.querySelector('.bg'), { scale: 1.14 }, { scale: 1, duration: 1.2, ease: 'power2.out' }, at + 0.15)
-          .fromTo(sc.querySelectorAll('.tx > *'), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out' }, at + 0.55);
-        if (sc.classList.contains('s-table') && words.length) {
-          tl.fromTo(words, { opacity: 0.14 }, { opacity: 1, duration: 0.4, stagger: { amount: 0.4 } }, at + 0.6);
-        }
-        if (sc.classList.contains('s-date')) {
-          tl.fromTo(sc.querySelector('.num'), { backgroundPosition: '120% 50%' }, { backgroundPosition: '-20% 50%', duration: 0.7, ease: 'power1.inOut' }, at + 0.7);
-        }
-        tl.addLabel(`s${i}`, at + REST).set({}, {}, at + SEG);
-      });
-      return tl;
-    };
-
-    let st;
-    const start = () => {
-      const tl = build();
-      const per = innerHeight * 0.9; // scroll distance for each scene change
-      st = ScrollTrigger.create({
-        trigger: film, start: 'top top', end: () => `+=${per * (scenes.length - 1)}`,
-        pin: true, scrub: 0.5, animation: tl, anticipatePin: 1, invalidateOnRefresh: true,
-      });
-    };
-    document.fonts.ready.then(() => {
-      words = SplitText.create(film.querySelector('.say'), { type: 'words' }).words;
-      start();
-      ScrollTrigger.refresh();
-      if (/[?&]debugfilm/.test(location.search)) window.__film = st;
+    const once = (trigger, fn, start = 'top 72%') => ScrollTrigger.create({ trigger, start, once: true, onEnter: fn });
+    gsap.utils.toArray('.sc', film).forEach((sc) => {
+      const items = sc.querySelectorAll('.tx > *');
+      gsap.set(items, { autoAlpha: 0, y: 22 });
+      once(sc.querySelector('.tx'), () => {
+        gsap.to(items, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out' });
+        if (sc.classList.contains('s-date')) gsap.fromTo(sc.querySelector('.num'), { backgroundPosition: '120% 50%' }, { backgroundPosition: '-20% 50%', duration: 2.2, delay: 0.3, ease: 'power2.inOut' });
+      }, 'top 80%');
     });
-    return () => { st && st.kill(); film.classList.remove('held'); };
+    document.fonts.ready.then(() => {
+      const words = SplitText.create(film.querySelector('.say'), { type: 'words' }).words;
+      gsap.set(words, { opacity: 0.14 });
+      // the words are lit one by one, like candles down the table
+      once(film.querySelector('.say'), () => gsap.to(words, { opacity: 1, duration: 0.6, stagger: 0.07, ease: 'power1.out', delay: 0.4 }), 'top 78%');
+      ScrollTrigger.refresh();
+    });
   }, { scope: ref });
 
   return (
@@ -105,7 +76,7 @@ function Film({ play }) {
 
       <section className="scene sc s-date" id="date" aria-label="Monday, 1 February 2027 at 8 pm">
         <div className="bg" role="img" aria-label="Midnight velvet with ivory roses and two candles" />
-        <i className="glow a" aria-hidden="true" /><i className="glow b" aria-hidden="true" />
+        <i className="glow b" aria-hidden="true" />
         <div className="tx">
           <span className="lab">Monday</span>
           <p className="num" aria-label="1 February 2027">1</p>

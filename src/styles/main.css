@@ -100,35 +100,27 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .ph .rule{margin:var(--s4) auto 0;width:96px}
 .ph .inv{margin:var(--s3) 0 0;font:var(--f-lead);font-size:20px;color:var(--mut)}
 
-/* ---------- the film: one held frame, scenes crossfade within it ----------
-   Without motion (or before the script runs) scenes simply stack. */
+/* ---------- the film: scenes that melt into each other ----------
+   Each scene after the first starts 30svh up, over the end of the one
+   before, and its photograph fades in from transparent across that overlap.
+   Plain scrolling, no pinning: smooth and stable on phones. */
 .film{position:relative;background:var(--dark)}
-.scene{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
-.film.held{height:100vh;height:100svh}
-.film.held .scene{position:absolute;inset:0;min-height:0}
-.scene .bg{will-change:transform}
-
-/* ---------- scenes: photographs lit only by candles ----------
-   Each scene fills the screen; the type sits in the dark the photograph
-   leaves. Edges fade into one shared darkness so scenes run together. */
-.sc{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--dark);text-align:center;isolation:isolate}
-.sc .bg{position:absolute;inset:-5% 0;z-index:-2;background:50% 50%/cover no-repeat;will-change:transform}
-.sc::before,.sc::after{content:"";position:absolute;left:0;right:0;z-index:-1;pointer-events:none}
-.sc::before{top:0;height:22%;background:linear-gradient(var(--dark),transparent)}
-.sc::after{bottom:0;height:22%;background:linear-gradient(transparent,var(--dark))}
+.scene{position:relative}
+.sc{min-height:120vh;min-height:120svh;margin-top:-30vh;margin-top:-30svh;overflow:hidden;text-align:center;isolation:isolate}
+.sc .bg{position:absolute;inset:0;z-index:-2;background:50% 50%/cover no-repeat;
+  -webkit-mask:linear-gradient(transparent 0,#000 25%);mask:linear-gradient(transparent 0,#000 25%)}
 .sc .tx{position:absolute;left:28px;right:28px}
 .sc .lab{color:var(--champd)}
 .acts{margin-top:var(--s5);text-align:center}
 
 /* the table: words lit down its length */
-.s-table{margin-top:-1px}
 .s-table .bg{background-image:url(/art/table.webp);background-position:50% 100%}
-.s-table .tx{top:14%}
+.s-table .tx{top:30%}
 .say{max-width:17ch;margin:var(--s4) auto 0;font:300 clamp(30px,8.4vw,38px)/1.22 var(--serif);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
 
 /* the date, on velvet between two candles */
 .s-date .bg{background-image:url(/art/velvet.webp)}
-.s-date .tx{top:50%;translate:0 -50%}
+.s-date .tx{top:60%;translate:0 -50%}
 .s-date .num{margin:var(--s1) 0 0;font:300 clamp(150px,44vw,190px)/.9 var(--serif);letter-spacing:-.03em;padding:0 .05em .04em;
   background:linear-gradient(100deg,#B8955A 0%,#D9BB80 38%,#FFF1CF 50%,#D9BB80 62%,#B8955A 100%);background-size:250% 100%;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .s-date .mo{margin-top:var(--s1);font:var(--f-sub);font-size:28px;letter-spacing:.01em;color:var(--ink)}
@@ -139,24 +131,24 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .s-date .left{margin-top:var(--s4);font:var(--f-lead);font-size:18px;color:var(--mut)}
 .s-date .acts{margin-top:var(--s4)}
 /* the candles breathe: a warm glow over each flame, never quite still */
-.glow{position:absolute;z-index:-1;width:46vmin;height:46vmin;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(circle,rgba(255,196,110,.34),rgba(255,170,80,.1) 40%,transparent 70%);animation:flick 3.2s ease-in-out infinite alternate}
-.glow.a{left:calc(18% - 23vmin);top:calc(13% - 23vmin)}
-.glow.b{left:calc(70% - 23vmin);top:calc(91% - 23vmin);animation-duration:2.7s;animation-delay:-1.1s}
-@keyframes flick{0%{opacity:.75;transform:scale(1)}30%{opacity:.95;transform:scale(1.04)}55%{opacity:.7;transform:scale(.98)}80%{opacity:1;transform:scale(1.03)}100%{opacity:.82;transform:scale(1)}}
+.glow{position:absolute;z-index:-1;width:46vmin;height:46vmin;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,196,110,.2),rgba(255,170,80,.06) 40%,transparent 70%);animation:flick 3.2s ease-in-out infinite alternate}
+.glow.a{left:calc(18% - 23vmin);top:calc(36% - 23vmin)}
+.glow.b{left:calc(70% - 23vmin);top:calc(93% - 23vmin);animation-duration:2.7s;animation-delay:-1.1s}
+@keyframes flick{0%{opacity:.7}30%{opacity:.95}55%{opacity:.65}80%{opacity:1}100%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){.glow{animation:none;opacity:.85}}
 
 /* the venue, at the head of a lantern path */
 .s-path .bg{background-image:url(/art/path.webp);background-position:50% 100%}
-.s-path .tx{top:15%}
+.s-path .tx{top:30%}
 .s-path .vn{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(44px,13vw,56px);letter-spacing:-.01em;color:var(--ink)}
 .s-path .ad{margin-top:var(--s3);font:var(--f-lead);font-size:18px;color:var(--mut)}
 .s-path .acts{margin-top:var(--s4)}
 
 /* ---------- close: under the chandelier ---------- */
-.pf{position:relative;min-height:100vh;min-height:100svh;background:var(--dark);text-align:center;overflow:hidden}
-.pf .bg{position:absolute;inset:-4% 0 0;background:url(/art/chandelier.webp) 50% 100%/cover}
-.pf .tx{position:absolute;left:28px;right:28px;top:38%}
+.pf{text-align:center}
+.pf .bg{background-image:url(/art/chandelier.webp);background-position:50% 100%}
+.pf .tx{position:absolute;left:28px;right:28px;top:50%}
 .pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .pf .fy{margin-top:var(--s3);font:var(--f-lead);color:var(--mut)}
