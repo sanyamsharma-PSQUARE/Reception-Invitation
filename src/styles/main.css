@@ -91,8 +91,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ---------- hero: the card that came out of the envelope ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
-.ph .frm{position:absolute;inset:0;background:url(/art/night-hero.webp) 50% 100%/cover}
-.ph .tx{position:absolute;left:50%;top:13%;width:min(80%,340px);translate:-50% 0;text-align:center}
+/* The hero photograph is shown at its own 9:16 shape, sized to the card's
+   width, and lowered until its candle flames (38% down the photo) sit at 54%
+   of the screen, below the names. It never drops more than 12% of the photo
+   off the bottom, so the envelope and ribbon always stay in view. */
+.ph{--iw:min(100vw,480px);--ih:calc(var(--iw)*16/9)}
+.ph .frm{position:absolute;left:0;right:0;height:var(--ih);background:url(/art/night-hero.webp) 50% 0/100% auto no-repeat;
+  top:min(calc(54vh - var(--ih)*.38),calc(100vh - var(--ih)*.88));top:min(calc(54svh - var(--ih)*.38),calc(100svh - var(--ih)*.88))}
+.ph .tx{position:absolute;left:50%;top:8%;width:min(80%,340px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--champd);letter-spacing:.22em}
 .ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
 .ph .nm .w{display:block}
@@ -115,7 +121,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
   -webkit-mask:linear-gradient(transparent,#000 30%,#000 86%,transparent);mask:linear-gradient(transparent,#000 30%,#000 86%,transparent)}
 .sc .lab{color:var(--champd)}
 .acts{margin-top:var(--s5);text-align:center}
-.ph .frm{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.ph .frm{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+.ph::after{content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,var(--paper));pointer-events:none}
 
 /* the table: words lit down its length */
 .s-table .bg{background-image:url(/art/table.webp);background-position:50% 100%}
@@ -152,10 +159,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- close: under the chandelier ---------- */
 .pf{text-align:center}
 .pf .bg{background-image:url(/art/chandelier.webp)}
-.pf{padding-top:clamp(40px,8svh,80px)}
-.pf .bg{order:0;margin-top:0;-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+.pf{height:100vh;height:100svh;min-height:560px;padding:0;justify-content:center}
+.pf .bg{position:absolute;inset:0;width:auto;aspect-ratio:auto;margin:0;background-position:50% 50%;
+  -webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}
 /* the words hang in the dark between the chandelier and the roses */
-.pf .tx{position:absolute;left:50%;translate:-50% 0;top:calc(clamp(40px,8svh,80px) + var(--w)*1.778*.27)}
+.pf .tx{position:relative;margin-top:4svh}
 .pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .pf .fy{margin-top:var(--s3);font:var(--f-lead);color:var(--mut)}

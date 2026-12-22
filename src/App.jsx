@@ -57,7 +57,7 @@ function Film({ play }) {
   return (
     <div className="film" ref={ref}>
       <section className="scene ph" id="hero" aria-label="Block your calendar">
-        <div className="frm bg" role="img" aria-label="Painting of a lit haveli at night under floating lanterns" />
+        <div className="frm bg" role="img" aria-label="Ivory roses, lit candles and a wax-sealed envelope on a dark table" />
         <div className="tx">
           <span className="lab">Please block your calendar</span>
           <h1 className="nm"><span className="w">Prabhsimran</span><span className="amp">&amp;</span><span className="w">Aarzoo</span></h1>
