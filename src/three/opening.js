@@ -32,7 +32,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   renderer.setSize(vw, vh);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
-  renderer.setClearColor('#1E2422');
+  renderer.setClearColor('#DCD2C2');
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.92;
   host.appendChild(renderer.domElement);
@@ -40,7 +40,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   // soft fall-off of the light toward the corners, like a single window
   const vig = document.createElement('div');
-  vig.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 46% 44%,rgba(4,10,9,0) 40%,rgba(4,10,9,.55) 100%)';
+  vig.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 46% 44%,rgba(40,28,14,0) 48%,rgba(40,28,14,.2) 100%)';
   host.appendChild(vig);
   const dof = document.createElement('div');
   const m = 'linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 14%,transparent 30%,transparent 70%,rgba(0,0,0,.6) 86%,#000 100%)';
@@ -91,7 +91,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   /* ---------------- table ---------------- */
   const ln = linen();
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#4E5652', map: ln.map, normalMap: ln.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.95 }));
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: ln.map, normalMap: ln.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.95 }));
   table.position.z = zTable; table.receiveShadow = true; scene.add(table);
   const cs = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.36, H * 1.2), new THREE.MeshBasicMaterial({ map: contactShadow(W, H), transparent: true, depthWrite: false }));
   cs.position.set(0.012, -0.012, zTable + 0.0004); rig.add(cs);
@@ -198,7 +198,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   rig.add(flapA, flapB, flapC);
 
   // paint the liners (flap inside + envelope inside) once the painting is in
-  loadImage('art/night.webp').then((img) => {
+  loadImage('art/env.webp').then((img) => {
     const lw = small ? 640 : 900;
     const lc = document.createElement('canvas'); lc.width = lw; lc.height = Math.round(lw * fd / W);
     const x = lc.getContext('2d'), px = lw / W;
