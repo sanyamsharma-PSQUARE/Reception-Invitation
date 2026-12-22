@@ -19,11 +19,11 @@
    COLOUR midnight green, ivory, champagne gold; ivory card with warm ink */
 
 :root{color-scheme:dark;
-  --paper:#0E1B1A;--paper2:#0B1615;--card:#F7EFE1;--linen:#081110;
+  --paper:#07100F;--paper2:#060D0C;--card:#F7EFE1;--linen:#081110;
   --ink:#F3E9D6;--mut:#C7B99F;--soft:#9A8E79;
   --champ:#C9A765;--champd:#D9BB80;--champl:#E9D3A4;
   --line:rgba(217,187,128,.45);--line2:rgba(217,187,128,.22);--err:#E29A86;
-  --dark:#081211;--cink:#2F2A24;--cmut:#6B6156;--cline:rgba(150,124,82,.3);--wine:#7A2233;
+  --dark:#07100F;--cink:#2F2A24;--cmut:#6B6156;--cline:rgba(150,124,82,.3);--wine:#7A2233;
   --eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);
   --serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script",cursive;--sans:Jost,system-ui,sans-serif;
 
@@ -51,6 +51,11 @@ html{-webkit-text-size-adjust:100%}
 html.lock,html.lock body{overflow:hidden;height:100%}
 body{background:var(--linen) radial-gradient(ellipse at 50% 0%,#142422,#060C0B 75%) fixed;color:var(--ink);font:var(--f-body);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #app{position:relative;max-width:480px;margin:0 auto;background:var(--paper);overflow:clip;box-shadow:0 0 0 1px rgba(217,187,128,.12),0 40px 120px rgba(0,0,0,.5)}
+/* film grain: a single fixed, non-interactive layer over the whole card. It
+   unifies the photographs with the night between them and hides the stepping
+   that phones show in long dark gradients. */
+body::after{content:'';position:fixed;inset:0;z-index:59;pointer-events:none;background:url(/art/grain.png);opacity:.07;mix-blend-mode:overlay}
+@media (prefers-reduced-transparency:reduce){body::after{display:none}}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 img{max-width:100%}
 p{margin:0}
@@ -114,25 +119,26 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
    (--pull), so the text can never reach the candles at any screen height. */
 .film{position:relative;background:var(--paper)}
 .scene{position:relative}
-.sc{--w:min(100vw,480px);--pull:calc(var(--w)*-.6);display:flex;flex-direction:column;align-items:center;text-align:center;
+.sc{--fade:linear-gradient(rgba(0,0,0,0) 0.0%,rgba(0,0,0,0.08) 7.0%,rgba(0,0,0,0.3) 14.1%,rgba(0,0,0,0.62) 21.1%,rgba(0,0,0,0.88) 27.2%,#000 32%,#000 82%,rgba(0,0,0,0.88) 84.7%,rgba(0,0,0,0.62) 88.1%,rgba(0,0,0,0.3) 92.1%,rgba(0,0,0,0.08) 96.0%,transparent 100%);--w:min(100vw,480px);--pull:calc(var(--w)*-.6);display:flex;flex-direction:column;align-items:center;text-align:center;
   padding-top:clamp(64px,11svh,120px)}
 .sc .tx{position:relative;z-index:1;width:min(100% - 56px,440px)}
 .sc .bg{order:2;position:relative;z-index:0;width:var(--w);aspect-ratio:9/16;margin-top:var(--pull);background:50% 100%/cover no-repeat;
-  -webkit-mask:linear-gradient(transparent,#000 30%,#000 86%,transparent);mask:linear-gradient(transparent,#000 30%,#000 86%,transparent)}
+  -webkit-mask:var(--fade);mask:var(--fade)}
 .sc .lab{color:var(--champd)}
 .acts{margin-top:var(--s5);text-align:center}
 .ph .frm{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
-.ph::after{content:'';position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.ph::after{content:'';position:absolute;inset:auto 0 0;height:22%;pointer-events:none;
+  background:linear-gradient(rgba(7,16,15,0),rgba(7,16,15,.12) 22%,rgba(7,16,15,.4) 44%,rgba(7,16,15,.72) 66%,rgba(7,16,15,.93) 85%,var(--paper))}
 
 /* the table: words lit down its length */
 .s-table .bg{background-image:url(/art/table.webp);background-position:50% 100%}
-.say{max-width:17ch;margin:var(--s4) auto 0;font:300 clamp(30px,8.4vw,38px)/1.22 var(--serif);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.say{max-width:17ch;margin:0 auto;font:300 clamp(30px,8.4vw,38px)/1.22 var(--serif);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
 
 /* the date, on velvet between two candles */
 .s-date .bg{background-image:url(/art/velvet.webp)}
 .s-date{isolation:isolate;min-height:100vh;min-height:100svh;justify-content:center;padding:clamp(72px,12svh,128px) 0}
 .s-date .bg{position:absolute;inset:0;width:auto;aspect-ratio:auto;margin:0;background-position:50% 50%;z-index:-1;
-  -webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+  --fade:linear-gradient(rgba(0,0,0,0) 0.0%,rgba(0,0,0,0.08) 3.5%,rgba(0,0,0,0.3) 7.0%,rgba(0,0,0,0.62) 10.6%,rgba(0,0,0,0.88) 13.6%,#000 16%,#000 84%,rgba(0,0,0,0.88) 86.4%,rgba(0,0,0,0.62) 89.4%,rgba(0,0,0,0.3) 93.0%,rgba(0,0,0,0.08) 96.5%,transparent 100%);-webkit-mask:var(--fade);mask:var(--fade)}
 .s-date .num{margin:var(--s1) 0 0;font:300 clamp(150px,44vw,190px)/.9 var(--serif);letter-spacing:-.03em;padding:0 .05em .04em;
   background:linear-gradient(100deg,#B8955A 0%,#D9BB80 38%,#FFF1CF 50%,#D9BB80 62%,#B8955A 100%);background-size:250% 100%;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .s-date .mo{margin-top:var(--s1);font:var(--f-sub);font-size:28px;letter-spacing:.01em;color:var(--ink)}
@@ -164,10 +170,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
    the scene before ever peeks in above the chandelier. */
 .pf{height:100vh;height:100dvh;min-height:520px;padding:0;justify-content:center}
 .pf .bg{position:absolute;inset:0;width:auto;aspect-ratio:auto;margin:0;background-position:50% 50%;
-  -webkit-mask:linear-gradient(transparent,#000 7%);mask:linear-gradient(transparent,#000 7%)}
+  -webkit-mask:linear-gradient(transparent,rgba(0,0,0,.5) 2%,#000 4%);mask:linear-gradient(transparent,rgba(0,0,0,.5) 2%,#000 4%)}
 /* the words hang in the dark between the chandelier and the roses */
 .pf .tx{position:relative;margin-top:4svh}
-.pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
+.pf .sign{display:block;font:var(--f-script);font-size:30px;letter-spacing:0;text-transform:none;color:var(--champd)}
+.pf .nm{margin:var(--s2) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .pf .fy{margin-top:var(--s3);font:var(--f-lead);color:var(--mut)}
 .pf .rule{margin:var(--s5) auto var(--s3);width:72px}

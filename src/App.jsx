@@ -69,7 +69,6 @@ function Film({ play }) {
       <section className="scene sc s-table" aria-label="An evening together">
         <div className="bg" role="img" aria-label="A long reception table set with ivory roses and lit candles" />
         <div className="tx">
-          <span className="lab">An evening together</span>
           <p className="say">We are hosting a reception to celebrate our marriage, and the evening would not feel complete without you.</p>
         </div>
       </section>
@@ -102,7 +101,7 @@ function Film({ play }) {
       <footer className="scene sc pf" id="fin">
         <div className="bg" role="img" aria-label="A lit crystal chandelier above ivory roses and candles" />
         <div className="tx">
-          <span className="lab">With love</span>
+          <span className="lab sign">With love</span>
           <p className="nm">Prabhsimran<span className="amp">&amp;</span>Aarzoo</p>
           <p className="fy">and the Singh &amp; Garg families</p>
           <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
