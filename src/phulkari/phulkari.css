@@ -1,0 +1,101 @@
+/* Phulkari: the reception card as a length of Punjabi embroidered cloth.
+   Two inks only: madder red and golden silk, on hand-woven ivory khaddar.
+   The embroidery is the only ornament; the type stays calm and exact. */
+:root{
+  --ink:#3A1A17;--mut:#765446;--madder:#7B1C20;--madder-d:#3A0D10;
+  --silk:#C4932F;--silk-l:#E8C57A;--ivory:#F7EFDF;
+  --serif:"Bodoni Moda Variable","Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --sans:Jost,system-ui,sans-serif;
+  --eo:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box;font-feature-settings:"lnum" 1}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--madder-d);color:var(--ink);font:400 18px/1.55 var(--serif);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+p,h1,h2{margin:0;font-weight:400}
+a{color:inherit}
+
+#app{position:relative;max-width:480px;margin:0 auto;overflow:clip;text-align:center;
+  background:#E9DFC8 url(/phulkari/cloth.webp) 0 0/320px;box-shadow:0 0 0 1px rgba(196,147,47,.25),0 40px 120px rgba(0,0,0,.45)}
+
+/* small type: one label style, used sparingly */
+.lab{font:500 10.5px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--madder)}
+
+/* ---------- motifs ---------- */
+.med{display:block;margin:0 auto;width:118px;height:118px;overflow:visible}
+.med.sm{width:72px;height:72px}
+.med .thread polygon{fill:none;stroke:var(--madder);stroke-width:2.3;stroke-dasharray:5 3.4;stroke-linecap:round}
+.med .silk polygon{fill:var(--silk)}
+.sew{stroke-dasharray:1 1;stroke-dashoffset:1}
+#app.done .sew{stroke-dashoffset:0}
+
+.bd{display:block;width:calc(100% - 36px);height:26px;margin:0 auto;overflow:visible}
+.bd.flip{transform:scaleY(-1)}
+.b-line{fill:none;stroke:var(--madder);stroke-width:1.3;stroke-dasharray:4 3}
+.b-silk{fill:var(--silk)}
+
+/* ---------- the opening: one screen, bordered top and bottom ---------- */
+.top{height:100vh;height:100dvh;min-height:600px;display:grid;grid-template-rows:auto 1fr auto;padding:18px 0}
+.top .tx{align-self:center;padding:0 28px}
+.top .lab{margin-top:26px}
+/* opsz 28 keeps the hairlines strong enough to read on a phone screen */
+.nm{margin-top:14px;font:italic 500 clamp(44px,13.2vw,60px)/1.02 var(--serif);font-variation-settings:"opsz" 28;letter-spacing:-.025em;color:var(--ink)}
+.nm span{display:block}
+.nm .amp{margin:.08em 0;font-size:.5em;line-height:1.3;color:var(--silk)}
+.for{margin-top:18px;font:italic 400 19px/1.4 var(--serif);letter-spacing:-.005em;color:var(--mut)}
+
+/* ---------- the running stitch between parts ---------- */
+.thr{position:relative;height:104px}
+.thr i{position:absolute;left:50%;top:0;width:1.6px;height:100%;margin-left:-.8px;transform-origin:50% 0;
+  background:repeating-linear-gradient(to bottom,var(--madder) 0 6px,transparent 6px 10px)}
+.thr b{position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-4.5px;background:var(--silk);rotate:45deg}
+
+/* ---------- the invitation ---------- */
+.say{padding:28px 32px}
+.say p{max-width:17ch;margin:0 auto;font:400 27px/1.3 var(--serif);font-variation-settings:"opsz" 18;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+
+/* ---------- the date, on embroidered red cloth ----------
+   The photograph is shown whole at 9:16; the words sit in its plain centre
+   column, between the borders of silk diamonds. */
+.date{position:relative;margin-top:28px;aspect-ratio:9/16;color:var(--ivory);
+  box-shadow:0 -1px 0 rgba(58,13,16,.25),0 1px 0 rgba(58,13,16,.25)}
+.date .cloth{position:absolute;inset:0;background:url(/phulkari/bagh.webp) 50% 50%/cover}
+.date .tx{position:absolute;left:22%;right:22%;top:7%}
+.day{font:italic 400 20px/1.3 var(--serif);color:var(--silk-l)}
+.num{font:500 clamp(120px,36vw,160px)/.92 var(--serif);font-variation-settings:"opsz" 11;letter-spacing:-.02em;color:var(--ivory)}
+.mo{margin-top:4px;font:400 24px/1.3 var(--serif);font-variation-settings:"opsz" 24}
+.dash{display:block;width:56px;margin:18px auto 14px;border-top:1.5px dashed var(--silk-l);opacity:.85}
+.tm{font:italic 400 38px/1.15 var(--serif);color:var(--silk-l)}
+.what{margin-top:4px;font:500 10.5px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.left{margin-top:16px;font:italic 400 16px/1.4 var(--serif);opacity:.85}
+.date .btn{margin-top:22px}
+
+/* ---------- the venue ---------- */
+.venue{padding:28px 32px}
+.vn{margin-top:14px;font:italic 500 clamp(40px,11.4vw,50px)/1.05 var(--serif);font-variation-settings:"opsz" 28;letter-spacing:-.02em;color:var(--ink)}
+.ad{margin-top:14px;font:italic 400 18px/1.5 var(--serif);color:var(--mut)}
+.venue .btn{margin-top:26px}
+
+/* ---------- buttons: square, like a cut of cloth ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;
+  font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  color:var(--madder);border:1.5px solid var(--madder);transition:transform 160ms var(--eo),background-color 200ms ease,color 200ms ease}
+.btn.ivory{background:var(--ivory);border-color:var(--ivory);color:var(--madder)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--madder);color:var(--ivory)}
+  .btn.ivory:hover{background:var(--silk-l);border-color:var(--silk-l);color:var(--madder-d)}
+}
+.btn:focus-visible{outline:2px solid var(--silk);outline-offset:3px}
+
+/* ---------- the close: exactly one screen ---------- */
+.end{height:100vh;height:100dvh;min-height:560px;display:grid;grid-template-rows:1fr auto;padding:0 0 18px}
+.end .tx{align-self:center;padding:0 28px}
+.sign{margin-top:22px;font:italic 400 24px/1.3 var(--serif);color:var(--madder)}
+.nm2{margin-top:10px;font:italic 500 clamp(32px,9.6vw,40px)/1.04 var(--serif);font-variation-settings:"opsz" 28;letter-spacing:-.02em;color:var(--ink)}
+.nm2 span{display:block}
+.nm2 .amp{font-size:.5em;line-height:1.5;color:var(--silk)}
+.fam{margin-top:12px;font:italic 400 18px/1.45 var(--serif);color:var(--mut)}
+.end .lab{margin-top:30px}
+
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
