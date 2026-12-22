@@ -88,7 +88,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ---------- hero: the card that came out of the envelope ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
-.ph .frm{position:absolute;inset:0;background:url(/art/frame-reception.webp) 50% 50%/cover}
+.ph .frm{position:absolute;inset:0;background:url(/art/hero-frame.webp) 50% 50%/cover}
 .ph .tx{position:absolute;left:50%;top:23%;width:min(76%,330px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--mut);letter-spacing:.22em}
 .ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
@@ -250,7 +250,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(180deg,#E6DAC4,#F1E8D8 45%,#EADFCB);background-size:180px 180px,auto;box-shadow:inset 0 0 0 1px rgba(120,95,60,.18)}
 .e3-back::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(180deg,rgba(90,65,35,.28),transparent)}
 .e3-card{left:5%;right:5%;top:3.5%;height:93%;z-index:1;border-radius:2px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(60,40,20,.25)}
-.e3-cardart{position:absolute;inset:0;background:url(/art/frame-reception.webp) 50% 50%/cover}
+.e3-cardart{position:absolute;inset:0;background:url(/art/hero-frame.webp) 50% 50%/cover}
 .e3-cardtx{position:absolute;left:50%;top:21%;width:66%;translate:-50% 0;text-align:center}
 .e3-cardtx .lab{font-size:calc(var(--w) * .024)}
 .e3-cardtx .n{margin:8% 0 0;font:300 italic calc(var(--w) * .1)/1.05 var(--serif);color:var(--ink)}
