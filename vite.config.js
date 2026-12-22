@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2019', assetsInlineLimit: 0, chunkSizeWarningLimit: 900,
-    // two pages: the candlelit card (/) and the Phulkari version (/phulkari)
-    rollupOptions: { input: { main: 'index.html', phulkari: 'phulkari.html' } },
+    // two pages: the candlelit card (/) and the Ivory & Gold Foil version (/ivory)
+    rollupOptions: { input: { main: 'index.html', ivory: 'ivory.html' } },
   },
 });
