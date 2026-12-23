@@ -333,3 +333,39 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .pf .tx{position:relative;z-index:1;padding:var(--s7) 28px 0}
 .pf .waves{position:absolute;left:0;right:0;bottom:0;height:min(48vw,230px,22vh);height:min(48vw,230px,22svh);background:url(/art/waves.webp) 50% 100%/cover;
   -webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);pointer-events:none}
+
+/* ================= desktop: the card opens out to the full width ================= */
+/* On wide screens the page is no longer a phone-width card in the middle:
+   every section runs edge to edge, the hero uses a wide painting of the same
+   scene, and the content sits in calm centred columns. */
+@media (min-width:900px){
+  #app{max-width:none;box-shadow:none}
+  .ph .frm{background-image:url(/art/hero-wide.webp);background-position:50% 100%}
+  .ph .tx{top:15%;width:min(44vw,560px)}
+  .ph .nm{font-size:clamp(60px,5.6vw,92px)}
+  .ph .nm .w{display:inline}
+  .ph .nm .amp{display:inline;margin:0 .32em;font-size:.55em;line-height:1}
+  .ph .inv{font-size:24px}
+  .ph .lab{font-size:12px}
+
+  .say{padding-top:var(--s8)}
+  .say .stm{max-width:26ch;font-size:32px}
+  .pw2.say::after{height:min(42vw,600px);max-width:1100px;margin:-24px auto 0;
+    -webkit-mask:radial-gradient(closest-side at 50% 60%,#000 45%,rgba(0,0,0,.5) 75%,transparent);mask:radial-gradient(closest-side at 50% 60%,#000 45%,rgba(0,0,0,.5) 75%,transparent)}
+
+  .dsec{padding-top:calc(var(--s8) * 1.25);padding-bottom:calc(var(--s8) * 1.25)}
+  .hd h2{font-size:52px}
+  .hd p{font-size:21px}
+  .dstage{width:380px}
+  .dcrd .dnum{font-size:120px}
+
+  .court{padding-bottom:calc(var(--s8) * 1.25)}
+  .court figure{max-width:1080px;margin-left:auto;margin-right:auto;padding:0 48px}
+  .court h3{font-size:36px}
+
+  .pf .chand{width:min(150px,17vh)}
+  .pf .tx{padding-top:calc(min(150px,17vh) * 1.2)}
+  .pf .nm{font-size:clamp(56px,5vw,80px)}
+  .pf .waves{height:min(18vw,240px,20vh);height:min(18vw,240px,20svh)}
+  .pf .tx{margin-bottom:8vh}
+}
