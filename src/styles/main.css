@@ -522,3 +522,34 @@ a.lnk{display:inline-flex;align-items:center}
   text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 .dsec .cal .lnk:hover{color:var(--ink);text-decoration-color:currentColor}
 @media (min-width:900px){.dsec .cd{width:380px}.dsec .cd b{font-size:38px}}
+
+/* ================= one type system =================
+   Cormorant for everything that is read; Jost only for the small label
+   (one size, one spacing, one colour); Pinyon only for the evening's time.
+   Roles: display names, title, place, statement, lead, body-italic,
+   numeral, label. Nothing else. */
+:root{--lbl:400 11px/1.5 var(--sans);--lbl-t:.24em}
+/* label: every small capital line on the page */
+.lab,.ph .lab,.pf .lab,.pf .ft,.dcrd .dd,.dcrd .dw,.o3 .lab{font:var(--lbl)!important;letter-spacing:var(--lbl-t)!important;text-transform:uppercase;color:var(--champd)}
+.dcrd .dw{color:var(--ink)}
+.btn{letter-spacing:var(--lbl-t)}
+/* display names: one size wherever they appear */
+.pf .nm{font-size:clamp(46px,13.4vw,62px);letter-spacing:-.005em}
+@media (min-width:900px){.pf .nm{font-size:clamp(56px,5vw,80px)}}
+/* place: the venue's name, same in the card and the venue section */
+.court h3,.dcrd .rvn{font:500 26px/1.25 var(--serif);letter-spacing:.01em;color:var(--ink)}
+@media (min-width:900px){.court h3{font-size:30px}}
+/* lead and body-italic */
+.ph .inv,.hd p,.say .grace{font:var(--f-lead);font-size:19px;color:var(--mut)}
+.court .ven,.dcrd .rct{font:italic 400 17px/1.5 var(--serif);color:#5E5243}
+.pf .ty{font:var(--f-lead);font-size:19px;color:var(--ink)}
+.dsec .cal .lnk{font-size:17px}
+
+/* the clock: set like a line of the invitation, not a dashboard.
+   Figures in the card's serif, words in its italic, no rules, no capitals. */
+.dsec .cd{gap:0;margin-top:36px}
+.dsec .cd span{gap:2px;padding:0}
+.dsec .cd span+span{border-left:0}
+.dsec .cd b{font:400 30px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.dsec .cd small{font:var(--f-lead)!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut)!important}
+@media (min-width:900px){.dsec .cd b{font-size:34px}}
