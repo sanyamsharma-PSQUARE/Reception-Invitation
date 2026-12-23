@@ -36,7 +36,9 @@ export async function heroCanvas(vw, vh, dpr) {
   if (frm) {
     const r = frm.getBoundingClientRect();
     const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(frm).backgroundImage);
-    if (m) { const img = await loadImage(m[1]); drawCover(ctx, img, r.left, r.top, r.width, r.height); }
+    // honour the page's background-position so the card and page line up exactly
+    const pos = getComputedStyle(frm).backgroundPosition.split(',')[0].trim().split(/\s+/).map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : 0.5));
+    if (m) { const img = await loadImage(m[1]); drawCover(ctx, img, r.left, r.top, r.width, r.height, pos[0] ?? 0.5, pos[1] ?? 0.5); }
   }
 
   const tx = hero.querySelector('.tx');
