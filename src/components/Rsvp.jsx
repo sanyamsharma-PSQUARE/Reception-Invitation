@@ -46,7 +46,7 @@ export default function Rsvp() {
 
   return (
     <section className="sec rsv" id="rsvp" aria-labelledby="rsvp-h">
-      <div className="hd"><h2 id="rsvp-h">Will you join us?</h2><p>Let us know by replying here</p></div>
+      <div className="hd"><h2 className="title" id="rsvp-h">Will you join us?</h2><p className="txt">Let us know by replying here</p></div>
       {done ? (
         <div className="rthx" role="status">
           <p className="rthx-h">Thank you, {done.name.split(' ')[0]}</p>

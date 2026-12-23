@@ -56,6 +56,7 @@ export default function Envelope({ active, onOpen, onGone }) {
           .to(card, { x: `+=${innerWidth / 2 - (r.left + r.width / 2)}`, y: `+=${innerHeight / 2 - (r.top + r.height / 2)}`, scale: s, borderRadius: 0, duration: 1.6, ease: 'expo.inOut' }, 0.1)
           .to(stage, { backgroundColor: '#F6F0E6', duration: 1, ease: 'sine.inOut' }, 0.6)
           .add(onOpen, 1.5)
+          .from('#hero .tx > *', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, 1.55)
           .to(stage, { autoAlpha: 0, duration: 0.8, ease: 'sine.inOut', onComplete: () => { onGone(); ScrollTrigger.refresh(); } }, 1.65);
       }, 3.85);
   });

@@ -1,45 +1,42 @@
-/* Prabhsimran & Aarzoo: the reception card, on the same system as the
-   wedding invitation (copied from it, so the two stay one suite).
+/* Prabhsimran & Aarzoo: the reception card.
 
-   TYPE (ten roles, each used for one job only)
-   names     Cormorant 300 italic   the couple's names, wherever they appear
-   title     Cormorant 300          section titles
-   sub       Cormorant 400          a heading inside a section
-   lead      Cormorant 400 italic   the line under a title; statements
-   body      Cormorant 400          reading text and form answers
-   meta      Cormorant 400 italic   venues, dates beside things, notes
-   caps      Cormorant 600 caps     names of celebrations and small titled lines
-   label     Jost 400 caps          tiny labels: form fields, "Where", "Dress"
-   button    Jost 400 caps          buttons and the skip link
-   script    Pinyon Script          times and the thank-you flourish
+   One theme (hazy golden light, ivory marble, baby's breath) and one set of
+   type roles. Every line on the card uses exactly one of these:
 
-   SPACE  8 / 12 / 16 / 24 / 32 / 48 / 64 / 96
-   RADIUS pill (buttons, chips) · 3px (paper) · arch (999 999 3 3)
-   COLOUR ivory paper, champagne foil, warm taupe ink */
+   name     Cinzel 600          the couple, same size at the top and the close
+   title    Cinzel 600 caps     section headings
+   sub      Cinzel 600 caps     date, venue name: the facts a guest needs
+   cap      Cinzel 600 caps     small lines that caption a sub, and buttons
+   text     Cormorant 500 it.   everything that is read as a sentence
+   figure   Cinzel 600          the date numeral and the countdown
+
+   Gold is for ornament only (rules, borders, the ampersand).
+   One ornament: the gold rule with a diamond.
+   SPACE 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96                              */
 
 :root{color-scheme:light;
-  --paper:#F6F0E6;--paper2:#F1E8DA;--card:#FBF7F0;--linen:#E7DECF;
-  --ink:#2F2A24;--mut:#6B6156;--soft:#8F8373;
-  --champ:#B8996A;--champd:#8E7049;--champl:#E3D3B0;
-  --line:rgba(150,124,82,.45);--line2:rgba(150,124,82,.24);--err:#9A3B2E;
-  --eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);
-  --serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script",cursive;--sans:Jost,system-ui,sans-serif;
+  --paper:#F7F0E6;--card:#FCF8F1;
+  --ink:#4A2A1E;--ink2:#5E4330;--text:#4F3A2C;--mut:#6B5443;--soft:#6B5443;
+  --gold:#B08A55;--gold2:#9C7A4C;--champ:var(--gold);--champd:var(--gold2);--champl:#E3D3B0;
+  --line:rgba(156,122,76,.5);--line2:rgba(156,122,76,.28);--err:#9A3B2E;
+  --eo:cubic-bezier(.23,1,.32,1);
+  --serif:"Cormorant Garamond",Georgia,serif;--cap:"Cinzel",Georgia,serif;
 
-  --f-names:300 italic clamp(42px,12vw,54px)/1.06 var(--serif);
-  --f-title:300 clamp(34px,9.4vw,42px)/1.12 var(--serif);
-  --f-sub:400 26px/1.25 var(--serif);
-  --f-lead:italic 400 19px/1.5 var(--serif);
-  --f-body:400 19px/1.6 var(--serif);
-  --f-meta:italic 400 16px/1.45 var(--serif);
-  --f-caps:600 13px/1.3 var(--serif);
-  --f-label:400 10.5px/1.5 var(--sans);
-  --f-button:400 11px/1 var(--sans);
-  --f-script:400 38px/1.3 var(--script);
-  --t-caps:.24em;--t-label:.26em;--t-button:.22em;
+  --z-name:clamp(33px,10vw,46px);--z-title:clamp(23px,6.5vw,29px);--z-sub:19px;--z-cap:12px;
+  --z-text:20px;--z-say:26px;--z-fig:29px;--z-one:104px;
+  --ls-title:.1em;--ls-sub:.1em;--ls-cap:.18em;
+
+  --f-text:italic 500 var(--z-text)/1.45 var(--serif);
+  --f-cap:600 var(--z-cap)/1.5 var(--cap);
+  --f-lead:var(--f-text);--f-names:600 var(--z-name)/1.08 var(--cap);
+  --f-label:var(--f-cap);--f-button:600 12px/1 var(--cap);--t-label:var(--ls-cap);
 
   --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;
-  --r-pill:999px;--r-paper:3px;--r-arch:999px 999px 3px 3px;
-  --sh-paper:0 1px 2px rgba(80,60,30,.08),0 24px 40px -26px rgba(80,60,30,.45)}
+  --sec:88px;
+  --r-pill:999px;--r-paper:3px}
+@media (min-width:900px){:root{
+  --z-name:clamp(54px,4.9vw,80px);--z-title:38px;--z-sub:24px;--z-cap:14px;
+  --z-text:24px;--z-say:36px;--z-fig:38px;--z-one:132px;--sec:128px}}
 
 *{box-sizing:border-box;min-width:0}
 /* full-height numerals everywhere: the font shorthand resets this, so it is set here for all */
@@ -47,182 +44,134 @@
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
 html.lock,html.lock body{overflow:hidden;height:100%}
-body{background:var(--linen) radial-gradient(ellipse at 50% 0%,#F3EDE2,#E3DACA 75%) fixed;color:var(--ink);font:var(--f-body);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-#app{position:relative;max-width:480px;margin:0 auto;background:var(--paper);overflow:clip;box-shadow:0 0 0 1px rgba(156,130,86,.15),0 40px 120px rgba(80,60,30,.18)}
+body{background:var(--paper);color:var(--text);font:500 19px/1.6 var(--serif);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#app{position:relative;background:var(--paper);overflow:clip;text-align:center}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
-img{max-width:100%}
-p{margin:0}
+img{max-width:100%;display:block}
+p,h1,h2,h3{margin:0}
+
+/* ---------- type roles ----------
+   text-indent equals the tracking, so spaced capitals sit truly centred */
+.nm{font:var(--f-names);letter-spacing:.04em;color:var(--ink)}
+.nm .w{display:block;text-indent:.04em}
+.nm .amp{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.44em 0 .36em;font:600 .62em/1 var(--cap);letter-spacing:0;color:var(--gold2)}
+.nm .hair{display:block;width:2.6em;height:1px;background:var(--gold)}
+.title{font:600 var(--z-title)/1.25 var(--cap);letter-spacing:var(--ls-title);text-indent:var(--ls-title);text-transform:uppercase;color:var(--ink)}
+.sub{font:600 var(--z-sub)/1.35 var(--cap);letter-spacing:var(--ls-sub);text-indent:var(--ls-sub);text-transform:uppercase;color:var(--ink)}
+.cap,.lab{display:block;font:var(--f-cap);letter-spacing:var(--ls-cap);text-indent:var(--ls-cap);text-transform:uppercase;color:var(--ink2)}
+/* letters split for the reveal must measure exactly like the plain line */
+.sw,.sc{text-indent:0}
+.txt{font:var(--f-text);color:var(--text);text-wrap:balance}
+.txt span{display:block}
+.rule{display:block;width:128px;height:12.8px;margin:var(--s3) auto;color:var(--gold2)}
+@media (min-width:900px){.rule{width:168px;height:16.8px;margin:20px auto}}
 
 /* ---------- shared pieces ---------- */
-.lab{display:block;font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--champd)}
-.sec{position:relative;padding:var(--s8) 28px}
-.hd{text-align:center}
-.hd h2{margin:0;font:var(--f-title);letter-spacing:.02em;color:var(--ink);text-wrap:balance}
-.hd p{margin:var(--s2) auto 0;max-width:30ch;font:var(--f-lead);color:var(--mut);text-wrap:balance}
-.rule{display:block;width:96px;height:10px;margin:var(--s4) auto;color:var(--champ)}
-.note{margin:var(--s5) 0 0;font:var(--f-meta);font-size:15px;color:var(--soft);text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 28px;border-radius:var(--r-pill);border:1px solid var(--champd);background:transparent;color:var(--ink);font:var(--f-button);letter-spacing:var(--t-button);text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .25s var(--eo),color .25s var(--eo),transform .16s var(--eo)}
+.sec{position:relative;padding:var(--sec) 24px 0}
+.hd .rule{margin:14px auto 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:var(--r-pill);border:1px solid var(--gold2);background:transparent;color:var(--ink);font:var(--f-button);letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform 160ms var(--eo),background-color 240ms ease,border-color 240ms ease,color 240ms ease}
 .btn:active{transform:scale(.97)}
-.btn.fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.sm{min-height:42px;padding:0 20px}
+.btn.fill{background:var(--ink);border-color:var(--ink);color:#FBF5EB}
 .btn:disabled{opacity:.6;cursor:default}
-@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--ink);color:var(--paper)}.btn.fill:hover{background:#221D18}}
-button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px solid var(--champd);outline-offset:4px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;translate:-50% 0;padding:14px 24px;border-radius:var(--r-pill);background:var(--ink);color:var(--paper);font:var(--f-button);letter-spacing:var(--t-button);text-transform:uppercase;opacity:0;transition:opacity .35s var(--eo);pointer-events:none}
-.toast.on{opacity:1}
-.savedate{margin-top:var(--s4);text-align:center}
-.js [data-r]{opacity:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1}}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:rgba(156,122,76,.12)}.btn.fill:hover{background:#5B3627;border-color:#5B3627}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px solid var(--gold2);outline-offset:4px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;font:italic 500 18px/1.4 var(--serif);color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer;transition:text-decoration-color 200ms ease}
+.lnk:hover{text-decoration-color:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- preloader ---------- */
-#pre{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#FBF8F2,var(--paper) 70%)}
+#pre{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#FDF9F2,var(--paper) 70%)}
 #pre .in{display:grid;justify-items:center;gap:var(--s3);text-align:center}
 #pre .ps{position:relative;width:128px;height:128px;margin-bottom:var(--s1)}
 #pre .ps svg{position:absolute;inset:-14px;width:156px;height:156px;overflow:visible}
-#pre .ps svg circle{fill:none;stroke:var(--champ);stroke-width:.8}
+#pre .ps svg circle{fill:none;stroke:var(--gold);stroke-width:.8}
 #pre .ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(120,95,55,.2))}
-#pre .nm{font:var(--f-caps);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
-#pre .nm i{font:var(--f-lead);font-size:20px;letter-spacing:0;text-transform:none;color:var(--champd);margin:0 .45em}
+#pre .nm{font:600 14px/1.5 var(--cap);letter-spacing:var(--ls-cap);text-transform:uppercase;color:var(--ink)}
+#pre .nm i{font-style:normal;color:var(--gold2);margin:0 .5em}
 #pre .bar{width:112px;height:1px;background:var(--line2);overflow:hidden}
-#pre .bar i{display:block;height:100%;background:var(--champ);transform:scaleX(0);transform-origin:left}
+#pre .bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
 
-/* ---------- hero: the card that came out of the envelope ---------- */
-.ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
-.ph .frm{position:absolute;inset:0;background:url(/art/rx-hero3.webp) 50% 50%/cover}
-.ph .tx{position:absolute;left:50%;top:23%;width:min(76%,330px);translate:-50% 0;text-align:center}
-.ph .lab{color:var(--mut);letter-spacing:.22em}
-.ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
-.ph .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
-.ph .rule{margin:var(--s4) auto 0;width:96px}
-.ph .inv{margin:var(--s3) 0 0;font:var(--f-lead);font-size:20px;color:var(--mut)}
+/* ---------- hero ---------- */
+.ph{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.ph .frm{position:absolute;inset:0;background:url(/art/rx-hero5.webp) 32% 50%/cover;transform-origin:50% 40%}
+.ph .grn{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply}
+.ph .fade{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:0;pointer-events:none;background:linear-gradient(rgba(247,240,230,0),rgba(247,240,230,.6) 55%,var(--paper))}
+.ph .tx{position:absolute;z-index:1;left:50%;top:43%;translate:-50% -50%;width:min(88%,380px)}
+@media (max-width:899px){.ph .tx>.cap:first-child{letter-spacing:.13em;text-indent:.13em}}
+.ph .tx .txt{margin-top:2px}
+.ph .tx .cap:not(:first-child){margin-top:4px}
+@media (min-width:900px){
+  .ph .frm{background-image:url(/art/rx-hero-wide2.webp);background-position:50% 60%}
+  .ph .tx{top:46%;width:min(52vw,720px)}
+}
+/* candle and lantern light, breathing slowly */
+.glow{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:soft-light}
+.ph .glow{background:radial-gradient(46% 22% at 96% 86%,rgba(255,196,110,.95),rgba(255,196,110,0))}
+.pf .glow{background:radial-gradient(70% 24% at 50% 84%,rgba(255,196,110,.95),rgba(255,196,110,0))}
 
-/* ---------- the wording ---------- */
-.pw2{padding:var(--s8) 28px 0;text-align:center;background:var(--paper)}
-.pw2 .wrap{position:relative;padding:var(--s7) var(--s3)}
-.pw2 .wrap::before,.pw2 .wrap::after{content:"";position:absolute;left:50%;width:1px;height:40px;translate:-50% 0}
-.pw2 .wrap::before{top:0;background:linear-gradient(transparent,var(--champ))}
-.pw2 .wrap::after{bottom:0;background:linear-gradient(var(--champ),transparent)}
-.pw2 .grace{max-width:24ch;margin:0 auto;font:var(--f-lead);color:var(--mut)}
-.pw2 .par{margin:0 auto;font:400 21px/1.45 var(--serif);color:var(--ink)}
-.pw2 .par b{display:block;font-weight:500}
-.pw2 .req{max-width:26ch;margin:var(--s3) auto 0;font:var(--f-body);color:var(--mut)}
-.pw2 .inm{margin:var(--s5) 0 0;font:var(--f-names);color:var(--ink)}
-.pw2 .with{margin:var(--s1) 0;font:var(--f-lead);font-size:20px;color:var(--champd)}
-.pw2 .inm+.req{margin-top:var(--s5)}
-.pw2 .req+.par{margin-top:var(--s1)}
-.pw2 .note{margin-top:var(--s6)}
-.pw2::after{content:"";display:block;height:min(118vw,560px);margin:-24px -28px 0;background:url(/art/poppy.webp) 50% 100%/cover;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+/* ---------- the invitation line ---------- */
+.say{padding-top:calc(var(--sec) * .8)}
+.say .stm{max-width:19ch;margin:0 auto;font:italic 500 var(--z-say)/1.42 var(--serif);color:var(--ink);text-wrap:balance}
+@media (min-width:900px){.say .stm{max-width:27ch}}
 
-/* ---------- the venue ---------- */
-.court{padding:var(--s8) 0;background:var(--paper2);text-align:center}
-.court .hd{padding:0 28px}
-.court figure{margin:var(--s6) 0 0;padding:0 8px;overflow:hidden}
-.court figure img{width:100%;display:block;filter:saturate(.84);will-change:transform}
-.court h3{margin:var(--s5) 28px 0;font:var(--f-sub);color:var(--ink)}
-.court .ven{margin:var(--s1) 28px 0;font:var(--f-meta);color:var(--mut)}
+/* ---------- date ---------- */
+.dstage{margin:40px auto 0;width:min(100%,326px)}
+.dcrd{position:relative;overflow:hidden;padding:36px 20px 40px;border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:0 1px 2px rgba(90,60,30,.06),0 30px 60px -30px rgba(110,78,40,.42)}
+.dcrd::before,.dcrd::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:2px;pointer-events:none}
+.dcrd::before{inset:14px;border-color:var(--line2)}
+.dcrd .shine{position:absolute;inset:-20% -40%;z-index:2;opacity:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,249,236,.5) 50%,transparent 60%)}
+.vig{width:74%;margin:0 auto;aspect-ratio:.86;border-radius:999px 999px 3px 3px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--card),0 0 0 7px var(--line2)}
+.vig img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.dcrd .cap.day{margin-top:30px}
+.dnum{display:flex;justify-content:center;overflow:hidden;margin:2px 0 6px;font:600 var(--z-one)/.94 var(--cap);color:var(--ink)}
+.dnum span{display:block}
+.dcrd .txt{margin-top:4px;font-size:18px;white-space:nowrap}
+.dcrd .cap.at{margin-top:4px}
+@media (min-width:900px){.dstage{margin-top:56px;width:440px}.dcrd{padding:48px 32px 52px}.dcrd::before{inset:16px}.dcrd .txt{font-size:22px}.dcrd .cap.day{margin-top:36px}}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);margin:40px auto 0;width:min(100%,326px)}
+.cd span{display:grid;justify-items:center;gap:6px}
+.cd b{font:600 var(--z-fig)/1 var(--cap);color:var(--ink)}
+.cd small{font:600 11px/1.4 var(--cap);letter-spacing:.08em;text-indent:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (min-width:900px){.cd{width:440px;margin-top:48px}.cd small{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s var(--eo)}}
+@keyframes tick{from{opacity:.35;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.dsec .left{margin-top:var(--s5)}
+.cal{display:grid;justify-items:center;gap:6px;margin-top:36px}
+
+/* ---------- venue: the photograph melts into the paper, like the hero and the close ---------- */
+.court figure{margin:28px -24px 0;overflow:hidden;aspect-ratio:1.12;
+  -webkit-mask:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
+.court figure img{width:100%;height:112%;margin-top:-6%;object-fit:cover;object-position:62% 50%}
+.court .sub{margin-top:20px}
+.court .txt{margin-top:4px}
 .court .btn{margin-top:var(--s4)}
+@media (min-width:900px){
+  .court figure{aspect-ratio:auto;height:min(78vh,54vw);margin-top:20px}
+  .court figure img{object-position:50% 58%}
+  .court .btn{margin-top:var(--s5)}
+}
 
-/* ---------- save the date ---------- */
-.dsec{background:var(--paper);text-align:center}
-.dstage{position:relative;margin:var(--s6) auto 0;width:min(100%,312px)}
-.dcrd{position:relative;padding:var(--s4) var(--s4) var(--s5);border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:var(--sh-paper)}
-.dcrd::after{content:"";position:absolute;inset:9px;border:1px solid var(--line2);border-radius:2px;pointer-events:none}
-.vig{width:72%;margin:var(--s1) auto 0;aspect-ratio:.86;border-radius:var(--r-arch);overflow:hidden;box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--card),0 0 0 6px var(--line2)}
-.vig img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.82)}
-.dcrd .dd{margin:var(--s4) 0 0;font:var(--f-label);letter-spacing:.32em;text-transform:uppercase;color:var(--champd)}
-.dcrd .dnum{display:flex;justify-content:center;margin:2px 0 0;overflow:hidden;font:300 96px/1 var(--serif);font-feature-settings:"lnum" 1;color:var(--ink);padding-bottom:.04em}
-.dcrd .dnum span{display:inline-block}
-.dcrd .dmy{margin:2px 0 0;font:400 22px/1.3 var(--serif);color:var(--mut)}
-.dcrd .dw{margin:var(--s1) 0 0;font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
-.dcrd .rule{margin:var(--s4) auto var(--s3);width:72px}
-.dcrd .rcd{font:400 22px/1.3 var(--serif);color:var(--ink)}
-.dcrd .rct{margin-top:var(--s1);font:var(--f-meta);color:var(--mut)}
-.dsec .left{margin:var(--s5) 0 0;font:var(--f-lead);color:var(--mut)}
-
-/* ---------- celebrations: a printed programme ---------- */
-.tls{background:var(--paper2)}
-.prog{position:relative;margin:var(--s6) auto 0;max-width:440px}
-.prog ol{list-style:none;margin:0;padding:0}
-.rail3{position:absolute;left:50%;top:40px;bottom:60px;width:1px;margin-left:-.5px;background:var(--line2)}
-.rfill3{position:absolute;inset:0;background:linear-gradient(var(--champl),var(--champ) 25%,var(--champ));transform-origin:50% 0}
-.pg{position:relative;display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;padding-bottom:var(--s7)}
-.pg:last-child{padding-bottom:0}
-.pg .nd{grid-column:2;grid-row:1;justify-self:center;width:11px;height:11px;border-radius:50%;background:var(--paper2);box-shadow:0 0 0 1px var(--champ);transition:background .6s var(--eo),box-shadow .6s var(--eo)}
-.pg[data-on] .nd{background:var(--champd);box-shadow:0 0 0 1px var(--champd),0 0 0 5px rgba(184,153,106,.16)}
-.pg .art{grid-row:1;margin:0;display:flex;align-items:center;justify-content:center}
-.pg .art img{display:block;width:min(100%,136px);height:auto;max-height:148px;object-fit:contain}
-.pg .tx{grid-row:1}
-.pg.l .art{grid-column:1}
-.pg.l .tx{grid-column:3;text-align:left}
-.pg.r .art{grid-column:3}
-.pg.r .tx{grid-column:1;text-align:right}
-.pd{font:var(--f-meta);color:var(--mut)}
-.pt{margin:2px 0 0;font:var(--f-script);padding:0 .1em}
-.pt span{display:inline-block;background:linear-gradient(100deg,#957446,#C4A365 45%,#A5834C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pn3{margin:0;font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
-.pv{margin:2px 0 0;font:var(--f-meta);color:var(--mut)}
-.pl{display:flex;gap:var(--s3);margin:var(--s1) 0 0}
-.pg.r .pl{justify-content:flex-end}
-.pl a,.pl button{min-height:36px;display:inline-flex;align-items:center;padding:0;border:0;background:none;cursor:pointer;font:var(--f-meta);color:var(--ink);text-decoration:underline;text-decoration-color:var(--champ);text-underline-offset:4px;text-decoration-thickness:1px}
-.pg .dx{grid-column:1/-1;grid-row:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--eo);position:relative;z-index:1}
-.pg.open .dx{grid-template-rows:1fr}
-.pg .dx .in{overflow:hidden}
-.dcard{margin:var(--s4) 2px 2px;padding:var(--s4);text-align:center;border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:0 0 0 1px var(--line2),var(--sh-paper)}
-.dcard dl{display:grid;gap:var(--s3);margin:0}
-.dcard dt{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--champd)}
-.dcard dd{margin:4px 0 0;font:400 17px/1.45 var(--serif);color:var(--ink)}
-.sch3{list-style:none;margin:var(--s4) auto 0;padding:var(--s3) 0 0;max-width:260px;border-top:1px solid var(--line2);display:grid;gap:var(--s1)}
-.sch3 li{display:grid;grid-template-columns:84px 1fr;text-align:left;font:400 17px/1.4 var(--serif);color:var(--ink)}
-.sch3 li span:first-child{color:var(--mut);font-variant-numeric:lining-nums tabular-nums}
-.nt3{margin:var(--s3) auto 0;max-width:30ch;font:var(--f-meta);color:var(--mut)}
-.acts3{display:flex;justify-content:center;margin-top:var(--s4)}
-.tls .note{margin-top:var(--s6)}
-@media (max-width:370px){.pg{grid-template-columns:1fr 22px 1fr}.pt{font-size:33px}.pn3{letter-spacing:.18em}.pg .art img{width:min(100%,118px)}}
-
-/* ---------- reply ---------- */
-.rsvp{background:var(--paper);padding-bottom:0}
-.form,.thx{position:relative;margin:var(--s6) auto 0;padding:0 var(--s4) var(--s5);border-radius:150px 150px var(--r-paper) var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:var(--sh-paper)}
-.form::before,.thx::before{content:"";position:absolute;inset:9px;border-radius:141px 141px 2px 2px;border:1px solid var(--line2);pointer-events:none}
-.form .emb{display:block;width:76px;height:76px;margin:46px auto 40px;filter:drop-shadow(0 6px 8px rgba(110,85,45,.28))}
-.fl{margin:0 0 var(--s5);border:0;padding:0;min-inline-size:0}
-.fl>label,.fl legend{display:flex;align-items:baseline;justify-content:space-between;width:100%;padding:0;margin-bottom:2px;font:400 19px/1.35 var(--serif);color:var(--ink)}
-.fl .opt{font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--soft)}
-.fl input[type=text],.fl input[type=tel],.fl textarea{width:100%;min-height:46px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:var(--f-body);color:var(--ink)}
-.fl textarea{min-height:84px;resize:vertical}
-.fl input::placeholder,.fl textarea::placeholder{color:#AFA392;font-style:italic;font-size:17px}
-.fl input:focus,.fl textarea:focus{outline:none;border-bottom:1.5px solid var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:4px}
-.chip{position:relative}
-.chip input{position:absolute;inset:0;z-index:1;margin:0;opacity:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line);font:400 17px var(--serif);color:var(--ink);transition:background-color .25s var(--eo),color .25s var(--eo),border-color .25s var(--eo)}
-.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.chip input:focus-visible+span{outline:1.5px solid var(--champd);outline-offset:2px}
-.step{display:inline-flex;align-items:center;gap:4px;margin-top:4px;border:1px solid var(--line);border-radius:var(--r-pill)}
-.step button{width:46px;height:46px;border:0;border-radius:50%;background:none;font:400 24px var(--serif);color:var(--ink);cursor:pointer}
-.step output{min-width:34px;text-align:center;font:400 22px var(--serif)}
-.err{display:none;margin-top:var(--s1);font:var(--f-meta);font-size:15px;color:var(--err)}
-.fl.bad .err{display:block}
-.fl.bad input[type=text]{border-bottom-color:var(--err)}
-.send{width:100%;margin-top:var(--s1)}
-.fine{margin:var(--s3) 0 0;text-align:center;font:var(--f-meta);font-size:14px;color:var(--soft)}
-.yes{animation:yesIn .5s var(--eo)}
-@keyframes yesIn{from{opacity:0;transform:translateY(10px)}}
-.thx{text-align:center}
-.thx .s{display:block;width:96px;margin:46px auto var(--s4);filter:drop-shadow(0 8px 12px rgba(110,85,45,.3))}
-.thx h3{margin:0;font:var(--f-script);font-size:44px;color:var(--ink)}
-.thx p{margin:var(--s2) auto var(--s4);max-width:28ch;font:var(--f-lead);color:var(--mut)}
-.rsvp::after{content:"";display:block;height:min(60vw,280px);margin:var(--s4) -28px 0;background:url(/art/waves.webp) 50% 100%/cover;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
-
-/* ---------- close ---------- */
-.pf{position:relative;min-height:125vh;min-height:125svh;background:var(--paper);color:var(--ink);text-align:center;overflow:hidden}
-.pf .bg{position:absolute;inset:-6% 0 0;background:url(/art/night.webp) 50% 100%/cover;filter:saturate(.5) sepia(.18) brightness(1.04)}
-.pf .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 22%,rgba(246,240,230,.7) 40%,rgba(246,240,230,0) 64%)}
-.pf .tx{position:relative;padding:calc(env(safe-area-inset-top) + var(--s8)) 28px 0}
-.pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
-.pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
-.pf .fy{margin-top:var(--s3);font:var(--f-lead);color:var(--mut)}
-.pf .ft{margin-top:var(--s5);font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--champd)}
-.pf .top{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--s6));translate:-50% 0;z-index:2;background:rgba(28,24,20,.55);border-color:rgba(227,211,176,.6);color:var(--paper);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* ---------- close: exactly one screen ---------- */
+.pf{position:relative;height:100vh;height:100dvh;margin-top:calc(var(--sec) * .6);overflow:hidden}
+.pf .bg{position:absolute;inset:0;background:url(/art/rx-close.webp) 50% 100%/cover;transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+.pf .tx{position:relative;z-index:1;padding:calc(env(safe-area-inset-top) + 11vh) 24px 0;padding-top:calc(env(safe-area-inset-top) + 11svh)}
+.pf .nm{margin-top:var(--s3)}
+.pf .fam{margin-top:var(--s3)}
+.pf .ft{margin-top:var(--s3)}
+@media (min-width:900px){.pf .bg{background-image:url(/art/rx-close-wide.webp)}.pf .tx{padding-top:9svh}}
+/* short screens: tighten, never shrink the small lines */
+@media (max-height:780px) and (max-width:899px){
+  :root{--z-name:clamp(29px,9.2vw,40px)}
+  .ph .tx{top:44%}.ph .rule{margin:8px auto}.ph .rule:last-of-type{margin:7px auto}.ph .nm .amp{margin:.3em 0 .24em}
+  .ph .tx .cap:not(:first-child),.ph .tx .txt{margin-top:0}.ph .tx .txt{line-height:1.3}.pf .tx{padding-top:8svh}.pf .rule{margin:10px auto}
+}
+@media (max-height:760px) and (min-width:900px){
+  :root{--z-name:clamp(46px,8vh,60px)}
+  .ph .rule,.pf .rule{margin:12px auto}.pf .tx{padding-top:7svh}
+}
+@media (max-width:350px){:root{--z-text:18px;--ls-cap:.12em}.dcrd .txt{font-size:16.5px}.dcrd{padding-left:14px;padding-right:14px}}
 
 /* ---------- 3D opening overlay ---------- */
 .o3{position:fixed;inset:0;z-index:70;background:#DCD2C2;overflow:hidden}
@@ -231,8 +180,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .o3-tap:focus-visible{outline:1.5px solid var(--champd);outline-offset:-12px}
 .o3-top{position:absolute;z-index:3;top:max(5vh,calc(env(safe-area-inset-top) + 20px));left:0;right:0;text-align:center;pointer-events:none;visibility:hidden}
 .o3-hint{position:absolute;z-index:3;left:0;right:0;bottom:max(5vh,calc(env(safe-area-inset-bottom) + 20px));text-align:center;pointer-events:none;visibility:hidden}
-.o3 .lab{color:#6F604C}
-.o3-skip{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 8px);right:10px;min-height:44px;padding:0 12px;border:0;background:none;font:400 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7B6C58;cursor:pointer}
+.o3-skip{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 8px);right:10px;min-height:44px;padding:0 12px;border:0;background:none;font:600 12px var(--cap);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
 
 /* ---------- CSS envelope (fallback without WebGL) ---------- */
 @keyframes sheen{0%{background-position:120% 0}45%,100%{background-position:-20% 0}}
@@ -241,19 +189,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-stage::before{content:"";position:absolute;inset:0;background:var(--grain);background-size:180px 180px;opacity:.9;mix-blend-mode:multiply;pointer-events:none}
 .e3-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(120,95,60,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,95,60,.03) 0 1px,transparent 1px 4px)}
 .e3-top{position:absolute;z-index:3;top:max(7vh,calc(env(safe-area-inset-top) + 26px));left:0;right:0;text-align:center}
-.e3-top p{margin:6px 0 0;font:italic 400 20px/1.3 var(--serif);color:var(--mut)}
+.e3-top p{margin:6px 0 0;font:var(--f-text);color:var(--text)}
 .e3-hint{position:absolute;z-index:3;left:0;right:0;bottom:max(7vh,calc(env(safe-area-inset-bottom) + 24px));text-align:center}
-.e3-skip{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 8px);right:10px;min-height:44px;padding:0 12px;border:0;background:none;font:400 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.e3-skip{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + 8px);right:10px;min-height:44px;padding:0 12px;border:0;background:none;font:600 12px var(--cap);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
 .e3{--w:min(80vw,340px,calc((100svh - 230px) / 1.36));position:relative;z-index:2;width:var(--w);height:calc(var(--w) * 1.36);perspective:1100px;perspective-origin:50% 0%;margin-top:3vh}
 .e3>*{position:absolute}
 .e3-shadow{left:3%;right:3%;bottom:-3.5%;height:9%;border-radius:50%;background:rgba(70,50,25,.42);filter:blur(16px)}
 .e3-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(180deg,#E6DAC4,#F1E8D8 45%,#EADFCB);background-size:180px 180px,auto;box-shadow:inset 0 0 0 1px rgba(120,95,60,.18)}
 .e3-back::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(180deg,rgba(90,65,35,.28),transparent)}
 .e3-card{left:5%;right:5%;top:3.5%;height:93%;z-index:1;border-radius:2px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(60,40,20,.25)}
-.e3-cardart{position:absolute;inset:0;background:url(/art/rx-hero3.webp) 50% 50%/cover}
+.e3-cardart{position:absolute;inset:0;background:url(/art/rx-hero5.webp) 50% 50%/cover}
 .e3-cardtx{position:absolute;left:50%;top:21%;width:66%;translate:-50% 0;text-align:center}
-.e3-cardtx .lab{font-size:calc(var(--w) * .024)}
-.e3-cardtx .n{margin:8% 0 0;font:300 italic calc(var(--w) * .1)/1.05 var(--serif);color:var(--ink)}
+.e3-cardtx .lab{font-size:calc(var(--w) * .024);letter-spacing:.12em}
+.e3-cardtx .n{margin:8% 0 0;font:600 calc(var(--w) * .082)/1.1 var(--cap);letter-spacing:.04em;color:var(--ink)}
 .e3-cardtx .n span{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .e3-pocket{inset:0;z-index:4;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(60,40,20,.18)) drop-shadow(0 3px 6px rgba(60,40,20,.14))}
 .e3-pocket i{position:absolute;inset:0;display:block;border-radius:3px;background:url(/art/rx-liner.webp) 50% 55%/cover}
@@ -288,104 +236,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-half.b{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,54% 78%,44% 58%,55% 40%,46% 22%)}
 
 
-/* ---------- reception: block your calendar ---------- */
-.rsec{background:var(--paper2);text-align:center}
-.rcal{position:relative;margin:var(--s6) auto 0;width:min(100%,320px);padding:var(--s5) var(--s4) var(--s5);border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:var(--sh-paper)}
-.rcal::after{content:"";position:absolute;inset:9px;border:1px solid var(--line2);border-radius:2px;pointer-events:none}
-.rcal .mo{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
-.rcal .cw,.rcal .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.rcal .cw{margin-top:var(--s3);padding-bottom:var(--s1);border-bottom:1px solid var(--line2);font:var(--f-label);letter-spacing:.1em;color:var(--soft)}
-.rcal .cg{position:relative;font-variant-numeric:lining-nums tabular-nums;margin-top:var(--s1);font:400 18px/40px var(--serif);color:var(--ink)}
-.rcal .cg span{display:block}
-.rcal .cg .on{font-weight:600;font-size:22px;color:#7A2233}
-.rcal .ink{position:absolute;left:calc(100% / 14 - 21px);top:-1px;width:42px;height:42px;overflow:visible;pointer-events:none}
-.rcal .ink path{fill:none;stroke:#7A2233;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.rcal .rule{margin:var(--s4) auto var(--s2);width:72px}
-.rcal .tm{font:var(--f-script);font-size:44px}
-.rcal .tm span{display:inline-block;padding:0 .1em;background:linear-gradient(100deg,#957446,#C4A365 45%,#A5834C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rcal .dw{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
-.rsec .left{margin:var(--s5) 0 0;font:var(--f-lead);color:var(--mut)}
-.rven{background:var(--paper);text-align:center}
-.rven .chd{display:block;width:120px;margin:var(--s6) auto 0}
-.rven h3{margin:var(--s4) 0 0;font:var(--f-sub);color:var(--ink)}
-.rven .ven{margin:var(--s1) 0 0;font:var(--f-meta);color:var(--mut)}
-.rven .btn{margin-top:var(--s4)}
-
-
-/* ================= reception ================= */
-/* hero: the words sit in the painting's open paper, above the lawn */
-.ph .tx{top:21%;width:min(90%,400px)}
-.ph .inv{font-size:20px}
-
-/* the invitation line, set like the invitation's own wording */
-.say .wrap{padding-bottom:var(--s6)}
-.say .stm{max-width:21ch;margin:0 auto;font:400 italic 24px/1.42 var(--serif);color:var(--ink);text-wrap:balance}
-.say .rule{display:block;margin:var(--s3) auto var(--s4);width:72px}
-
-/* date card: one numeral, and the time in the script used for all times */
-.dcrd .rtm{font:var(--f-script);font-size:40px;line-height:1.1;color:var(--champd)}
-.dsec .btn{margin-top:var(--s4)}
-
-/* the close: exactly one screen. The gold chandelier hangs from the top
-   edge and the sculpted paper waves rise along the foot. */
-.pf{min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.pf .chand{position:absolute;top:0;left:50%;width:min(36vw,168px);translate:-50% 0;pointer-events:none}
-.pf .tx{position:relative;z-index:1;padding:var(--s7) 28px 0}
-.pf .waves{position:absolute;left:0;right:0;bottom:0;height:min(48vw,230px,22vh);height:min(48vw,230px,22svh);background:url(/art/waves.webp) 50% 100%/cover;
-  -webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);pointer-events:none}
-
-/* ================= desktop: the card opens out to the full width ================= */
-/* On wide screens the page is no longer a phone-width card in the middle:
-   every section runs edge to edge, the hero uses a wide painting of the same
-   scene, and the content sits in calm centred columns. */
-@media (min-width:900px){
-  #app{max-width:none;box-shadow:none}
-  .ph .frm{background-image:url(/art/hero-wide.webp);background-position:50% 100%}
-  .ph .tx{top:23%;width:min(90vw,1100px)}
-  .ph .nm{font-size:clamp(60px,5.6vw,92px)}
-  .ph .nm .w{display:inline}
-  .ph .nm .amp{display:inline;margin:0 .32em;font-size:.55em;line-height:1}
-  .ph .inv{font-size:24px}
-  .ph .lab{font-size:12px}
-
-  .say{padding-top:var(--s8)}
-  .say .stm{max-width:26ch;font-size:32px}
-  .pw2.say::after{height:min(42vw,600px);max-width:1100px;margin:-24px auto 0;
-    -webkit-mask:radial-gradient(closest-side at 50% 60%,#000 45%,rgba(0,0,0,.5) 75%,transparent);mask:radial-gradient(closest-side at 50% 60%,#000 45%,rgba(0,0,0,.5) 75%,transparent)}
-
-  .dsec{padding-top:calc(var(--s8) * 1.25);padding-bottom:calc(var(--s8) * 1.25)}
-  .hd h2{font-size:52px}
-  .hd p{font-size:21px}
-  .dstage{width:380px}
-  .dcrd .dnum{font-size:120px}
-
-  .court{padding-bottom:calc(var(--s8) * 1.25)}
-  .court figure{max-width:1080px;margin-left:auto;margin-right:auto;padding:0 48px}
-  .court h3{font-size:36px}
-
-  .pf .chand{width:min(150px,17vh)}
-  .pf .tx{padding-top:calc(min(150px,17vh) * 1.2)}
-  .pf .nm{font-size:clamp(56px,5vw,80px)}
-  .pf .waves{height:min(18vw,240px,20vh);height:min(18vw,240px,20svh)}
-  .pf .tx{margin-bottom:8vh}
-}
-
-/* ================= refinement pass ================= */
-/* event details */
-.dcrd .rvn{margin-top:var(--s1);font:400 22px/1.3 var(--serif);color:var(--ink)}
-.dcrd .rct{max-width:24ch;margin-left:auto;margin-right:auto}
-
-/* closing: a quiet word of thanks */
-.pf .chand{width:min(36vw,168px,17vh)}
-.pf .ty{margin-top:var(--s3);font:var(--f-lead);font-size:18px;color:var(--ink)}
-
-/* buttons and links: understated hover, firm press, visible focus */
-.btn{transition:transform 160ms var(--eo),background-color 240ms ease,border-color 240ms ease,color 240ms ease}
-@media (hover:hover) and (pointer:fine){
-  .btn:hover{background:rgba(169,138,90,.1);border-color:var(--champd)}
-  .btn.fill:hover{background:#3B342C;border-color:#3B342C}
-}
-
 /* RSVP */
 .rsv{background:var(--paper);text-align:center}
 .rform,.rthx{width:min(100%,380px);margin:var(--s6) auto 0;text-align:left}
@@ -397,7 +247,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .fld textarea{resize:vertical;min-height:96px}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--champd);box-shadow:0 0 0 3px rgba(169,138,90,.18)}
 .fld.bad input{border-color:var(--err)}
-.er{margin:var(--s1) 0 0;font:400 15px/1.4 var(--sans);color:var(--err)}
+.er{margin:var(--s1) 0 0;font:400 15px/1.4 var(--serif);color:var(--err)}
 .er.send{margin:0 0 var(--s3)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
 .seg label{margin:0;cursor:pointer}
@@ -416,9 +266,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .rthx{text-align:center}
 .rthx-h{font:var(--f-names);font-size:40px;color:var(--ink)}
 .rthx p{margin-top:var(--s2);font:var(--f-lead);color:var(--mut)}
-.lnk{margin-top:var(--s4);min-height:44px;border:0;background:none;font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--champd);
-  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;cursor:pointer;transition:text-decoration-color 200ms ease}
-.lnk:hover{text-decoration-color:currentColor}
 
 /* music: three hairlines that move only while playing */
 .mus{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:center;gap:3px;
@@ -429,331 +276,4 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @keyframes eq{to{scale:1 1}}
 @media (prefers-reduced-motion:reduce){.mus.on i{animation:none;scale:1 .8}}
 
-/* ---------- second pass: details, venue, close ---------- */
-/* countdown: four quiet figures, lining numerals, hairlines between */
-.cd{display:flex;justify-content:center;margin:var(--s5) auto 0;width:min(100%,340px)}
-.cd span{flex:1;display:grid;justify-items:center;gap:6px;padding:0 4px}
-.cd span+span{border-left:1px solid var(--line2)}
-.cd b{font:300 34px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
-.cd small{font:var(--f-label);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
-.cal{display:grid;justify-items:center;gap:var(--s1);margin-top:var(--s4)}
-.cal .btn{margin:0}
-a.lnk{display:inline-flex;align-items:center}
-
-/* the invitation line's ornament draws itself in */
-.say .rule{transform-origin:50% 50%}
-
-/* venue: the name leads, the address reads in full */
-.court h3{font-size:clamp(32px,9vw,40px);font-weight:400;letter-spacing:.01em}
-.court .ven{font-size:18px;line-height:1.55;color:#6B5E4D}
-.court figure{position:relative}
-.court figure img{transform-origin:50% 50%}
-
-/* a fine paper grain on the venue and closing grounds, nothing more */
-.court,.pf{background-image:var(--grain);background-size:180px 180px}
-
-@media (min-width:900px){
-  .cd{width:420px}.cd b{font-size:44px}
-  .court h3{font-size:46px}
-}
-
-/* ================= hero: depth, light and atmosphere ================= */
-/* .frm stays the single painting (it is what the envelope's card is drawn
-   from). Over it sit the same painting in three layers that recombine into
-   it exactly; only after the envelope opens do they begin to move. */
-.ph .hl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ph .hl i{position:absolute;inset:0;background-position:50% 50%;background-size:cover;background-repeat:no-repeat}
-.ph .hl .lg{background-image:url(/art/hero/p-base.webp)}
-.ph .hl .lt{background-image:url(/art/hero/p-top.webp)}
-.ph .hl .lf{background-image:url(/art/hero/p-fg.webp)}
-/* soft late sun over the horizon, breathing very slowly */
-.ph .hl .sun{opacity:0;mix-blend-mode:soft-light;
-  background:radial-gradient(42% 26% at 37% 71%,rgba(255,214,150,.9),rgba(255,214,150,0) 70%) !important}
-.ph .grn{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply}
-.ph .fade{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:0;pointer-events:none;
-  background:linear-gradient(rgba(246,240,230,0),rgba(246,240,230,.55) 55%,var(--paper))}
-.ph .tx{z-index:1}
-/* the names lead: a touch larger and tighter, the gold kept to the ampersand */
-.ph .nm{font-size:clamp(46px,13.4vw,62px);letter-spacing:-.005em}
-.ph .lab{letter-spacing:.26em}
-
-@media (prefers-reduced-motion:no-preference){
-  /* the blossoms above and the flowers in front each stir on their own slow
-     breath; the garden behind stays still */
-  .ph.alive .hl .lt{animation:stirT 11s ease-in-out infinite alternate}
-  .ph.alive .hl .lf{animation:stirF 9s ease-in-out infinite alternate}
-  .ph.alive .sun{animation:sun 14s ease-in-out infinite alternate}
-}
-@keyframes stirT{0%{translate:0 0;rotate:0deg}50%{translate:1.5px 2px;rotate:.12deg}100%{translate:-1px 1px;rotate:-.1deg}}
-@keyframes stirF{0%{translate:0 0}50%{translate:-1.5px -1.5px}100%{translate:1.5px -.5px}}
-@keyframes sun{from{filter:brightness(1)}to{filter:brightness(.82)}}
-
-@media (min-width:900px){
-  .ph .hl .lg{background-image:url(/art/hero/w-base.webp);background-position:50% 100%}
-  .ph .hl .lt{background-image:url(/art/hero/w-top.webp);background-position:50% 100%}
-  .ph .hl .lf{background-image:url(/art/hero/w-fg.webp);background-position:50% 100%}
-  .ph .hl .sun{background:radial-gradient(30% 30% at 61% 80%,rgba(255,214,150,.9),rgba(255,214,150,0) 70%) !important}
-  .ph .nm{font-size:clamp(64px,6vw,100px);letter-spacing:-.01em}
-}
-
-/* ---------- date card: typeset as one composition ----------
-   Day, numeral and month sit as a single date; the event title hangs from
-   it; the rule separates "when" from "where"; the time leads the venue. */
-.dcrd .dd{margin-top:26px;letter-spacing:.34em}
-.dcrd .dnum{margin-top:2px;line-height:.9;padding-bottom:.02em}
-.dcrd .dmy{margin-top:4px;line-height:1.2;color:#6B5E4D}
-.dcrd .dw{margin-top:12px}
-.dcrd .rule{margin:22px auto 18px;width:64px}
-.dcrd .rtm{font-size:38px;line-height:1;margin:0}
-.dcrd .rvn{margin-top:10px;font:500 24px/1.25 var(--serif);letter-spacing:.01em;color:var(--ink)}
-.dcrd .rct{max-width:none;margin-top:6px;font:italic 400 16.5px/1.5 var(--serif);color:#5E5243}
-.dcrd .rct span{display:block;white-space:nowrap}
-.dcrd{padding-bottom:30px}
-@media (max-width:359px){.dcrd .rct{font-size:15px}}
-
-/* ---------- date section: one system below the card ----------
-   The countdown takes the card's exact width, its labels use the card's own
-   label style (as MONDAY), the rhythm is one 32px step, and the calendar
-   file reads as a link that belongs to the button above it. */
-.dsec .cd{width:min(100%,312px);margin-top:32px}
-.dsec .cd small{font:var(--f-label);font-size:10px;letter-spacing:.2em;color:var(--champd)}
-.dsec .cal{margin-top:32px;gap:2px}
-.dsec .cal .lnk{margin:0;font:italic 400 16px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--mut);
-  text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
-.dsec .cal .lnk:hover{color:var(--ink);text-decoration-color:currentColor}
-@media (min-width:900px){.dsec .cd{width:380px}.dsec .cd b{font-size:38px}}
-
-/* ================= one type system =================
-   Cormorant for everything that is read; Jost only for the small label
-   (one size, one spacing, one colour); Pinyon only for the evening's time.
-   Roles: display names, title, place, statement, lead, body-italic,
-   numeral, label. Nothing else. */
-:root{--lbl:400 11px/1.5 var(--sans);--lbl-t:.24em}
-/* label: every small capital line on the page */
-.lab,.ph .lab,.pf .lab,.pf .ft,.dcrd .dd,.dcrd .dw,.o3 .lab{font:var(--lbl)!important;letter-spacing:var(--lbl-t)!important;text-transform:uppercase;color:var(--champd)}
-.dcrd .dw{color:var(--ink)}
-.btn{letter-spacing:var(--lbl-t)}
-/* display names: one size wherever they appear */
-.pf .nm{font-size:clamp(46px,13.4vw,62px);letter-spacing:-.005em}
-@media (min-width:900px){.pf .nm{font-size:clamp(56px,5vw,80px)}}
-/* place: the venue's name, same in the card and the venue section */
-.court h3,.dcrd .rvn{font:500 26px/1.25 var(--serif);letter-spacing:.01em;color:var(--ink)}
-@media (min-width:900px){.court h3{font-size:30px}}
-/* lead and body-italic */
-.ph .inv,.hd p,.say .grace{font:var(--f-lead);font-size:19px;color:var(--mut)}
-.court .ven,.dcrd .rct{font:italic 400 17px/1.5 var(--serif);color:#5E5243}
-.pf .ty{font:var(--f-lead);font-size:19px;color:var(--ink)}
-.dsec .cal .lnk{font-size:17px}
-
-/* the clock: set like a line of the invitation, not a dashboard.
-   Figures in the card's serif, words in its italic, no rules, no capitals. */
-.dsec .cd{gap:0;margin-top:36px}
-.dsec .cd span{gap:2px;padding:0}
-.dsec .cd span+span{border-left:0}
-.dsec .cd b{font:400 30px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
-.dsec .cd small{font:var(--f-lead)!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut)!important}
-@media (min-width:900px){.dsec .cd b{font-size:34px}}
-
-/* ======================================================================
-   RECEPTION THEME (groom's reference): hazy golden light, ivory marble,
-   baby's breath and roses. Classical capitals (Cinzel) in deep brown,
-   champagne gold for small capitals and rules, Cormorant italic for the
-   soft lines. Everything below overrides the earlier styles.
-   ====================================================================== */
-:root{
-  --paper:#F7F0E6;--paper2:#F3EADD;--card:#FBF6EE;
-  --ink:#4A2F22;--mut:#7A6352;--champ:#B89464;--champd:#9C7A4C;
-  --line:rgba(156,122,76,.5);--line2:rgba(156,122,76,.28);
-  --cap:"Cinzel",Georgia,serif;
-  --lbl:400 11px/1.5 var(--cap);--lbl-t:.3em;
-}
-body{background:var(--paper)}
-#app{background:var(--paper)}
-
-/* small capitals everywhere: Cinzel, gold, widely spaced */
-.lab,.ph .lab,.pf .lab,.pf .ft,.dcrd .dd,.o3 .lab{font:var(--lbl)!important;letter-spacing:var(--lbl-t)!important;color:var(--champd)!important}
-.dcrd .dw{font:500 12px/1.4 var(--cap)!important;letter-spacing:.3em!important;color:var(--ink)!important}
-.btn{font:500 11px/1 var(--cap);letter-spacing:.24em!important}
-.btn.fill{background:var(--ink);border-color:var(--ink)}
-.btn:not(.fill){border-color:var(--champ);color:var(--ink)}
-
-/* ---------- hero: the photograph, names in classical capitals ---------- */
-.ph .hl{display:none}
-.ph .frm{background-image:url(/art/rx-hero3.webp)}
-.ph .tx{top:22%;width:min(92%,420px)}
-.ph .nm{margin-top:18px;font:400 clamp(30px,9.4vw,44px)/1.12 var(--cap);letter-spacing:.06em;color:var(--ink)}
-.ph .nm .w{display:block}
-.ph .nm .amp{display:block;margin:.35em 0;font:500 .42em/1 var(--cap);letter-spacing:.3em;color:var(--champd)}
-.ph .rule{margin-top:22px;width:110px}
-.ph .inv{margin-top:14px;font:italic 400 19px/1.45 var(--serif);color:var(--mut)}
-.ph .fade{background:linear-gradient(rgba(247,240,230,0),rgba(247,240,230,.6) 55%,var(--paper))}
-@media (min-width:900px){
-  .ph .frm{background-image:url(/art/rx-hero-wide2.webp);background-position:50% 60%}
-  .ph .tx{top:18%;width:min(46vw,620px)}
-  .ph .nm{font-size:clamp(46px,4.4vw,72px)}
-  .ph .nm .w{display:block}
-  .ph .nm .amp{display:block;margin:.3em 0;font-size:.38em}
-  .ph .inv{font-size:22px}
-}
-
-/* ---------- headings ---------- */
-.hd h2{font:400 clamp(24px,7vw,30px)/1.25 var(--cap)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.hd p,.say .grace{font:italic 400 18px/1.45 var(--serif)!important;color:var(--mut)}
-@media (min-width:900px){.hd h2{font-size:38px!important}.hd p{font-size:20px!important}}
-
-/* ---------- the invitation line: words and ornament only ---------- */
-.pw2.say::after,.say::after{display:none!important}
-.say{padding-bottom:var(--s7)}
-.say .stm{font:italic 400 24px/1.5 var(--serif);color:var(--ink)}
-
-/* ---------- date card ---------- */
-.dcrd .dnum{font:400 92px/1 var(--cap)!important;color:var(--ink)}
-.dcrd .dmy{font:400 18px/1.3 var(--cap)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.dcrd .rtm{font:500 22px/1.2 var(--cap)!important;letter-spacing:.18em;text-transform:uppercase;color:var(--champd)}
-.dcrd .rvn,.court h3{font:400 22px/1.3 var(--cap)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.dcrd .rct,.court .ven{font:italic 400 17px/1.5 var(--serif)!important;color:var(--mut)}
-.dsec .cd b{font:400 28px/1 var(--cap)!important;color:var(--ink)}
-@media (min-width:900px){.dcrd .dnum{font-size:112px!important}.court h3{font-size:28px!important}}
-
-/* ---------- venue: the photograph with soft, hazy edges ---------- */
-.court{background:var(--paper2)}
-.court figure{padding:0}
-.court figure img{filter:none;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
-@media (min-width:900px){.court figure{max-width:1100px}}
-
-/* ---------- closing: exactly one screen, words in the haze above the roses ---------- */
-.pf{--bgy:0%;background:var(--paper) url(/art/rx-close.webp) 50% calc(100% + var(--bgy))/cover no-repeat;justify-content:flex-start}
-.pf .tx{padding:calc(env(safe-area-inset-top) + 14vh) 28px 0;padding:calc(env(safe-area-inset-top) + 14svh) 28px 0}
-.pf .nm{margin-top:18px;font:400 clamp(28px,8.6vw,40px)/1.15 var(--cap)!important;letter-spacing:.06em;color:var(--ink)}
-.pf .nm .w{display:block}
-.pf .nm .amp{display:block;margin:.35em 0;font:500 .42em/1 var(--cap);letter-spacing:.3em;color:var(--champd)}
-.pf .fy,.pf .ty{font:italic 400 18px/1.45 var(--serif)!important;color:var(--mut)}
-.pf .ty{color:var(--ink)}
-.pf .chand,.pf .waves{display:none}
-@media (min-width:900px){.pf{background-position:50% 100%}.pf .tx{padding-top:16vh}.pf .nm{font-size:clamp(40px,3.6vw,58px)!important}}
-@media (min-width:900px){.pf{background-image:url(/art/rx-close-wide.webp);background-position:50% 100%}.pf .tx{padding-top:12vh;padding-top:12svh}}
-/* the closing photograph rises out of the paper above it, no hard edge */
-.pf::before{content:'';position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(var(--paper2),rgba(243,234,221,0));pointer-events:none}
-.pf .tx{position:relative;z-index:1}
-
-/* hero: the whole block sits centred in the arch's open haze, details beneath */
-.ph .tx{top:47%;translate:-50% -50%}
-.ph .hdt{margin-top:26px;font:500 13px/1.5 var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
-.ph .hdt2{margin-top:6px;font:400 11px/1.5 var(--cap);letter-spacing:.24em;text-transform:uppercase;color:var(--champd)}
-@media (min-width:900px){.ph .tx{top:46%}.ph .hdt{font-size:15px;margin-top:30px}.ph .hdt2{font-size:12px}}
-@media (max-width:899px){
-  .ph .frm{background-position:32% 50%}
-  .ph .tx{top:42%;width:min(84%,360px)}
-  .ph .lab{letter-spacing:.24em!important}
-  .ph .hdt{margin-top:20px;font-size:12px;letter-spacing:.18em}
-  .ph .hdt2{font-size:10.5px;letter-spacing:.18em}
-}
-@media (max-width:899px){.ph .tx{width:min(80%,350px)}}
-@media (max-width:899px) and (max-height:720px){.ph .nm{font-size:clamp(28px,8.6vw,38px)}.ph .tx{top:35%}.ph .hdt{margin-top:16px}}
-/* hero legibility: darker small lines, slightly larger */
-.ph .lab{color:#7A5A36!important;font-size:11.5px!important}
-.ph .inv{color:#5A4334}
-.ph .hdt{color:var(--ink)}
-.ph .hdt2{color:#7A5A36}
-@media (max-width:899px){.ph .lab{letter-spacing:.18em!important}.ph .hdt2{font-size:11px}}
-@media (max-width:899px){.ph .lab{letter-spacing:.12em!important;font-size:11px!important}}
-
-/* ---------- date card: printed-card detail ---------- */
-.dcrd{overflow:hidden;will-change:transform;box-shadow:0 1px 2px rgba(90,60,30,.06),0 30px 60px -30px rgba(110,78,40,.42)}
-/* a second, finer gold line inside the first: the double border of the reference */
-.dcrd::before{content:"";position:absolute;inset:14px;border:.5px solid rgba(156,122,76,.4);border-radius:1px;pointer-events:none;z-index:1}
-.dcrd::after{border-color:rgba(156,122,76,.5)}
-/* one pass of soft light across the paper as the card arrives */
-.dcrd .shine{position:absolute;inset:-20% -40%;z-index:2;pointer-events:none;transform:translateX(-120%);
-  background:linear-gradient(105deg,transparent 40%,rgba(255,249,236,.75) 50%,transparent 60%);mix-blend-mode:soft-light}
-/* the arch window: a hairline gold frame offset from the picture */
-.dcrd .vig{box-shadow:0 0 0 1px rgba(156,122,76,.55),0 0 0 6px var(--card),0 0 0 7px rgba(156,122,76,.3)}
-/* THE RECEPTION, held between two gold hairlines like the reference */
-.dcrd .dw{display:flex;align-items:center;justify-content:center;gap:12px}
-.dcrd .dw i{display:block;width:34px;height:1px;background:var(--champ);transform-origin:var(--o,right)}
-.dcrd .dw i:last-child{--o:left}
-.dcrd .rtm{margin-top:4px}
-/* live seconds: the newest figure settles in */
-@media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s cubic-bezier(.23,1,.32,1)}}
-@keyframes tick{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.cd span+span{border-left:1px solid rgba(156,122,76,.22)}
-
-/* ---------- hero typography, set like the reference ----------
-   Blocks separated by gold rules; names in weighted classical capitals
-   (Cinzel's lowercase are true small capitals, so the initials stand tall);
-   "&" held between gold hairlines; the date larger than its caption. */
-.ph .tx{display:flex;flex-direction:column;align-items:center}
-.ph .lab{font:600 11.5px/1.5 var(--cap)!important;letter-spacing:.32em!important;color:#5E4330!important}
-.ph .rule{display:block;width:120px;margin:14px auto 0;color:var(--champd)}
-.ph .rule.sm{width:80px;margin-top:12px}
-.ph .nm{margin-top:14px;font:600 clamp(32px,10vw,46px)/1.08 var(--cap);letter-spacing:.04em;color:#4A2A1E}
-.ph .nm .w{display:block}
-.ph .nm .amp{display:flex;align-items:center;justify-content:center;gap:12px;margin:.28em 0;font:500 .4em/1 var(--cap);letter-spacing:0;color:var(--champd)}
-.ph .nm .amp .hair{display:block;width:44px;height:1px;background:var(--champ)}
-.ph .hdt{margin-top:16px;font:600 16px/1.35 var(--cap);letter-spacing:.16em;text-transform:uppercase;color:#4A2A1E}
-.ph .hdt2{margin-top:4px;font:600 10.5px/1.5 var(--cap);letter-spacing:.3em;text-transform:uppercase;color:#7A5A36}
-.ph .hplc{margin-top:12px;font:600 11px/1.5 var(--cap);letter-spacing:.26em;text-transform:uppercase;color:#5E4330}
-.ph .inv{margin-top:12px;font:italic 500 18px/1.4 var(--serif);color:#5A4334}
-@media (min-width:900px){
-  .ph .nm{font-size:clamp(50px,4.6vw,76px)}
-  .ph .lab{font-size:13px!important}
-  .ph .hdt{font-size:20px;margin-top:20px}.ph .hdt2{font-size:12px}.ph .hplc{font-size:13px}.ph .inv{font-size:21px}
-  .ph .rule{width:150px}
-}
-@media (max-width:899px) and (max-height:720px){.ph .nm{font-size:clamp(28px,8.8vw,38px)}.ph .rule{margin-top:10px}.ph .hdt{margin-top:12px}}
-@media (max-width:899px){.ph .lab{letter-spacing:.14em!important;font-size:10.5px!important}}
-
-/* ==========================================================
-   TYPE SYSTEM — one set of roles for the whole card.
-   Display  : Cinzel 600, ink            (names, headings, numerals)
-   Caption  : Cinzel 600 caps, >=12px, ink-2 (labels, buttons, units)
-   Body     : Cormorant 500 italic, >=19px, body ink
-   Gold is ornament only (rules, ampersand hairlines), never small text.
-   All text >= 7:1 on the paper.
-   ========================================================== */
-:root{--t-ink:#4A2A1E;--t-ink2:#5E4330;--t-body:#4F3A2C;--t-cap:600 12px/1.5 var(--cap);--t-cap-ls:.22em}
-
-/* captions */
-.lab,.ph .lab,.pf .lab,.pf .ft,.dcrd .dd,.o3 .lab,.dcrd .dw,.pf .fy+.lab{
-  font:var(--t-cap)!important;letter-spacing:var(--t-cap-ls)!important;color:var(--t-ink2)!important;text-transform:uppercase}
-.btn{font:600 12px/1 var(--cap)!important;letter-spacing:.2em!important}
-.btn:not(.fill){color:var(--t-ink);border-color:var(--champd)}
-.cd small,.cd span>i,.cd em{font:600 11.5px/1.4 var(--cap)!important;font-style:normal!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--t-ink2)!important}
-
-/* display */
-.hd h2{font:600 clamp(24px,7vw,30px)/1.25 var(--cap)!important;letter-spacing:.14em;color:var(--t-ink)}
-.dcrd .dnum,.dsec .cd b{font-weight:600!important;color:var(--t-ink)!important}
-.dcrd .dmy{font:600 17px/1.3 var(--cap)!important;letter-spacing:.16em;color:var(--t-ink)!important}
-.dcrd .rtm{font:600 22px/1.2 var(--cap)!important;letter-spacing:.16em;color:var(--t-ink)!important}
-.dcrd .rvn,.court h3{font:600 22px/1.3 var(--cap)!important;letter-spacing:.1em;color:var(--t-ink)}
-.pf .nm{font:600 clamp(30px,9vw,42px)/1.1 var(--cap)!important;letter-spacing:.04em;color:var(--t-ink)}
-.pf .nm .amp,.ph .nm .amp{display:flex;align-items:center;justify-content:center;gap:12px;font:500 .4em/1 var(--cap);letter-spacing:0;color:var(--champd)}
-
-/* body */
-.hd p,.say .grace,.dcrd .rct,.court .ven,.pf .fy,.pf .ty,.cal a:not(.btn),.cal p,.ph .inv{
-  font:italic 500 19px/1.5 var(--serif)!important;color:var(--t-body)!important}
-.say .stm{font:italic 500 25px/1.5 var(--serif);color:var(--t-ink)}
-
-/* hero: same roles, phone minimums raised */
-.ph .hdt{color:var(--t-ink)}
-.ph .hdt2,.ph .hplc{font:var(--t-cap);letter-spacing:.2em;color:var(--t-ink2)}
-@media (max-width:899px){
-  .ph .lab{font-size:11.5px!important;letter-spacing:.16em!important}
-  .ph .hdt2,.ph .hplc{font-size:11.5px;letter-spacing:.16em}
-}
-@media (min-width:900px){
-  .lab,.ph .lab,.pf .lab,.dcrd .dd,.dcrd .dw{font-size:13px!important}
-  .hd h2{font-size:38px!important}
-  .hd p,.dcrd .rct,.court .ven,.pf .fy,.pf .ty,.ph .inv{font-size:21px!important}
-  .court h3{font-size:28px!important}
-  .ph .hdt2,.ph .hplc{font-size:13px}
-  .pf .nm{font-size:clamp(46px,4vw,64px)!important}
-}
-/* closing sits on bright haze: a soft paper halo keeps it legible without a box */
-.pf .tx{background:radial-gradient(closest-side,rgba(247,240,230,.78),rgba(247,240,230,.5) 60%,rgba(247,240,230,0));padding-bottom:6vh}
-.pf .nm .amp .hair{display:block;width:44px;height:1px;background:var(--champ)}
-.say{padding-bottom:0!important}.say .wrap{padding-bottom:var(--s5)!important}
-.dsec{padding-top:var(--s6)!important}
-section.dsec .cd span small,section.dsec .cd small{font:600 11px/1.4 var(--cap)!important;font-style:normal!important;letter-spacing:.18em!important;text-transform:uppercase;color:var(--t-ink2)!important;margin-top:8px}
-@media (min-width:900px){section.dsec .cd small{font-size:12px!important}}
-.say .wrap{padding-bottom:64px!important}
+@media (max-width:350px){.ph .tx>.cap:first-child{letter-spacing:.05em;text-indent:.05em}.ph .tx .cap{font-size:11px;letter-spacing:.08em;text-indent:.08em}}
