@@ -495,3 +495,18 @@ a.lnk{display:inline-flex;align-items:center}
   .ph .hl .sun{background:radial-gradient(30% 30% at 61% 80%,rgba(255,214,150,.9),rgba(255,214,150,0) 70%) !important}
   .ph .nm{font-size:clamp(64px,6vw,100px);letter-spacing:-.01em}
 }
+
+/* ---------- date card: typeset as one composition ----------
+   Day, numeral and month sit as a single date; the event title hangs from
+   it; the rule separates "when" from "where"; the time leads the venue. */
+.dcrd .dd{margin-top:26px;letter-spacing:.34em}
+.dcrd .dnum{margin-top:2px;line-height:.9;padding-bottom:.02em}
+.dcrd .dmy{margin-top:4px;line-height:1.2;color:#6B5E4D}
+.dcrd .dw{margin-top:12px}
+.dcrd .rule{margin:22px auto 18px;width:64px}
+.dcrd .rtm{font-size:38px;line-height:1;margin:0}
+.dcrd .rvn{margin-top:10px;font:500 24px/1.25 var(--serif);letter-spacing:.01em;color:var(--ink)}
+.dcrd .rct{max-width:none;margin-top:6px;font:italic 400 16.5px/1.5 var(--serif);color:#5E5243}
+.dcrd .rct span{display:block;white-space:nowrap}
+.dcrd{padding-bottom:30px}
+@media (max-width:359px){.dcrd .rct{font-size:15px}}

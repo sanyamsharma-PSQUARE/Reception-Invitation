@@ -130,7 +130,7 @@ function Film({ play }) {
             <p className="dmy">February 2027</p>
             <p className="dw">The reception</p>
             <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
-            <div className="rc"><p className="rtm">8 pm</p><p className="rvn">{R.venue}</p><p className="rct">{R.address[0]}, {R.address[1]}</p></div>
+            <div className="rc"><p className="rtm">8 pm</p><p className="rvn">{R.venue}</p><p className="rct"><span>{R.address[0]}</span><span>{R.address[1]}</span></p></div>
           </div>
         </div>
         {left ? (
