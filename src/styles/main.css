@@ -677,3 +677,28 @@ body{background:var(--paper)}
 @media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s cubic-bezier(.23,1,.32,1)}}
 @keyframes tick{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .cd span+span{border-left:1px solid rgba(156,122,76,.22)}
+
+/* ---------- hero typography, set like the reference ----------
+   Blocks separated by gold rules; names in weighted classical capitals
+   (Cinzel's lowercase are true small capitals, so the initials stand tall);
+   "&" held between gold hairlines; the date larger than its caption. */
+.ph .tx{display:flex;flex-direction:column;align-items:center}
+.ph .lab{font:600 11.5px/1.5 var(--cap)!important;letter-spacing:.32em!important;color:#5E4330!important}
+.ph .rule{display:block;width:120px;margin:14px auto 0;color:var(--champd)}
+.ph .rule.sm{width:80px;margin-top:12px}
+.ph .nm{margin-top:14px;font:600 clamp(32px,10vw,46px)/1.08 var(--cap);letter-spacing:.04em;color:#4A2A1E}
+.ph .nm .w{display:block}
+.ph .nm .amp{display:flex;align-items:center;justify-content:center;gap:12px;margin:.28em 0;font:500 .4em/1 var(--cap);letter-spacing:0;color:var(--champd)}
+.ph .nm .amp .hair{display:block;width:44px;height:1px;background:var(--champ)}
+.ph .hdt{margin-top:16px;font:600 16px/1.35 var(--cap);letter-spacing:.16em;text-transform:uppercase;color:#4A2A1E}
+.ph .hdt2{margin-top:4px;font:600 10.5px/1.5 var(--cap);letter-spacing:.3em;text-transform:uppercase;color:#7A5A36}
+.ph .hplc{margin-top:12px;font:600 11px/1.5 var(--cap);letter-spacing:.26em;text-transform:uppercase;color:#5E4330}
+.ph .inv{margin-top:12px;font:italic 500 18px/1.4 var(--serif);color:#5A4334}
+@media (min-width:900px){
+  .ph .nm{font-size:clamp(50px,4.6vw,76px)}
+  .ph .lab{font-size:13px!important}
+  .ph .hdt{font-size:20px;margin-top:20px}.ph .hdt2{font-size:12px}.ph .hplc{font-size:13px}.ph .inv{font-size:21px}
+  .ph .rule{width:150px}
+}
+@media (max-width:899px) and (max-height:720px){.ph .nm{font-size:clamp(28px,8.8vw,38px)}.ph .rule{margin-top:10px}.ph .hdt{margin-top:12px}}
+@media (max-width:899px){.ph .lab{letter-spacing:.14em!important;font-size:10.5px!important}}

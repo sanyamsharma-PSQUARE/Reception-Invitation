@@ -71,14 +71,19 @@ export async function heroCanvas(vw, vh, dpr) {
     }
   }
 
-  // ornamental rule (an <svg><use href="#rule"></svg>)
-  const rule = tx.querySelector('svg.rule');
+  // ornamental rules (<svg><use href="#rule"></svg>) and plain gold hairlines (<i class="hair">)
   const sym = document.getElementById('rule');
-  if (rule && sym) {
+  for (const rule of tx.querySelectorAll('svg.rule')) {
+    if (!sym) break;
     const r = rule.getBoundingClientRect(), col = getComputedStyle(rule).color;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute('viewBox')}" width="${r.width}" height="${r.height}" style="color:${col}">${sym.innerHTML.replace(/currentColor/g, col)}</svg>`;
     const img = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
     ctx.drawImage(img, r.left, r.top, r.width, r.height);
+  }
+  for (const h of tx.querySelectorAll('i.hair')) {
+    const r = h.getBoundingClientRect();
+    ctx.fillStyle = getComputedStyle(h).backgroundColor;
+    ctx.fillRect(r.left, r.top, r.width, r.height);
   }
   return c;
 }

@@ -116,11 +116,14 @@ function Film({ play }) {
         <i className="fade" aria-hidden="true" />
         <div className="tx">
           <span className="lab">Please block your calendar</span>
-          <h1 className="nm"><span className="w">Prabhsimran</span><span className="amp">&amp;</span><span className="w">Aarzoo</span></h1>
           <svg className="rule" viewBox="0 0 200 20" aria-hidden="true"><use href="#rule" /></svg>
+          <h1 className="nm"><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Aarzoo</span></h1>
+          <svg className="rule" viewBox="0 0 200 20" aria-hidden="true"><use href="#rule" /></svg>
+          <p className="hdt">01 February 2027</p>
+          <p className="hdt2">The reception &middot; 8 PM</p>
+          <svg className="rule sm" viewBox="0 0 200 20" aria-hidden="true"><use href="#rule" /></svg>
+          <p className="hplc">AKM Resorts, Zirakpur</p>
           <p className="inv">for our wedding reception</p>
-          <p className="hdt">Monday, 1 February 2027</p>
-          <p className="hdt2">8 PM &middot; AKM Resorts, Zirakpur</p>
         </div>
       </section>
 
