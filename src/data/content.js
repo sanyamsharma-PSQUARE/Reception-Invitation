@@ -1,5 +1,6 @@
 // Everything a non-developer may want to change lives in this one file.
 
+// full address: used only by the directions link and the calendar entries
 const place = 'AKM Resorts, Patiala Road, near Swastik Vihar, Zirakpur, Punjab 140603';
 
 export const RECEPTION = {
@@ -14,7 +15,7 @@ export const RECEPTION = {
 
   at: '2027-02-01T19:00:00+05:30', // countdown target, India time
   venue: 'AKM Resorts',
-  address: ['Patiala Road, near Swastik Vihar', 'Zirakpur, Punjab 140603'],
+  city: 'Zirakpur', // all the card shows; the full address stays in directions and calendar entries
   maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`,
   // the same event, as a file for Apple Calendar, Outlook and others
   ics: [

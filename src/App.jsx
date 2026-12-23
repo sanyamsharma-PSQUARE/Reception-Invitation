@@ -133,7 +133,7 @@ function Film({ play }) {
           <p className="cap">Monday &middot; 7 PM</p>
           <Rule />
           <p className="sub">{R.venue}</p>
-          <p className="cap">Zirakpur, Punjab</p>
+          <p className="cap">{R.city}</p>
         </div>
       </section>
 
@@ -155,7 +155,7 @@ function Film({ play }) {
             <p className="cap at" data-cv="capitals">The reception &middot; 7 PM</p>
             <Rule cv="rule" />
             <p className="sub" data-cv="capitals">{R.venue}</p>
-            <p className="txt" data-cv="rise"><span>{R.address[0]}</span><span>{R.address[1]}</span></p>
+            <p className="txt" data-cv="rise">{R.city}</p>
           </div>
         </div>
         <div className="cal" data-seq="">
@@ -171,7 +171,7 @@ function Film({ play }) {
         <figure><img src="art/rx-venue.webp" alt="A resort lawn at dusk with a draped pavilion and fairy lights" loading="lazy" /></figure>
         <div data-seq="">
           <h3 className="sub" data-rv="capitals">{R.venue}</h3>
-          <p className="txt" data-rv="lines"><span>{R.address[0]}</span><span>{R.address[1]}</span></p>
+          <p className="txt" data-rv="lines">{R.city}</p>
           <a className="btn" data-rv="rise" href={R.maps} target="_blank" rel="noopener" aria-label="Get directions to AKM Resorts in Google Maps (opens a new tab)">Get directions</a>
         </div>
       </section>
