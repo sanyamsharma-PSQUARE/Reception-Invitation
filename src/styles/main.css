@@ -3,12 +3,12 @@
    One theme (hazy golden light, ivory marble, baby's breath) and one set of
    type roles. Every line on the card uses exactly one of these:
 
-   name     Cinzel 600          the couple, same size at the top and the close
-   title    Cinzel 600 caps     section headings
-   sub      Cinzel 600 caps     date, venue name: the facts a guest needs
+   name     Cinzel 500          the couple, same size at the top and the close
+   title    Cinzel 500 caps     section headings
+   sub      Cinzel 500 caps     date, venue name: the facts a guest needs
    cap      Cinzel 600 caps     small lines that caption a sub, and buttons
    text     Cormorant 500 it.   everything that is read as a sentence
-   figure   Cinzel 600          the date numeral and the countdown
+   figure   Cinzel 500          the date numeral and the countdown
 
    Gold is for ornament only (rules, borders, the ampersand).
    One ornament: the gold rule with a diamond.
@@ -28,7 +28,7 @@
 
   --f-text:italic 500 var(--z-text)/1.45 var(--serif);
   --f-cap:600 var(--z-cap)/1.5 var(--cap);
-  --f-lead:var(--f-text);--f-names:600 var(--z-name)/1.08 var(--cap);
+  --f-lead:var(--f-text);--f-names:500 var(--z-name)/1.08 var(--cap);
   --f-label:var(--f-cap);--f-button:600 12px/1 var(--cap);--t-label:var(--ls-cap);
 
   --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;
@@ -54,10 +54,10 @@ p,h1,h2,h3{margin:0}
    text-indent equals the tracking, so spaced capitals sit truly centred */
 .nm{font:var(--f-names);letter-spacing:.04em;color:var(--ink)}
 .nm .w{display:block;text-indent:.04em}
-.nm .amp{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.44em 0 .36em;font:600 .62em/1 var(--cap);letter-spacing:0;color:var(--gold2)}
+.nm .amp{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.44em 0 .36em;font:500 .62em/1 var(--cap);letter-spacing:0;color:var(--gold2)}
 .nm .hair{display:block;width:2.6em;height:1px;background:var(--gold)}
-.title{font:600 var(--z-title)/1.25 var(--cap);letter-spacing:var(--ls-title);text-indent:var(--ls-title);text-transform:uppercase;color:var(--ink)}
-.sub{font:600 var(--z-sub)/1.35 var(--cap);letter-spacing:var(--ls-sub);text-indent:var(--ls-sub);text-transform:uppercase;color:var(--ink)}
+.title{font:500 var(--z-title)/1.25 var(--cap);letter-spacing:var(--ls-title);text-indent:var(--ls-title);text-transform:uppercase;color:var(--ink)}
+.sub{font:500 var(--z-sub)/1.35 var(--cap);letter-spacing:var(--ls-sub);text-indent:var(--ls-sub);text-transform:uppercase;color:var(--ink)}
 .cap,.lab{display:block;font:var(--f-cap);letter-spacing:var(--ls-cap);text-indent:var(--ls-cap);text-transform:uppercase;color:var(--ink2)}
 /* letters split for the reveal must measure exactly like the plain line */
 .sw,.sc{text-indent:0}
@@ -86,23 +86,23 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 #pre .ps svg{position:absolute;inset:-14px;width:156px;height:156px;overflow:visible}
 #pre .ps svg circle{fill:none;stroke:var(--gold);stroke-width:.8}
 #pre .ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(120,95,55,.2))}
-#pre .nm{font:600 14px/1.5 var(--cap);letter-spacing:var(--ls-cap);text-transform:uppercase;color:var(--ink)}
+#pre .nm{font:500 14px/1.5 var(--cap);letter-spacing:var(--ls-cap);text-transform:uppercase;color:var(--ink)}
 #pre .nm i{font-style:normal;color:var(--gold2);margin:0 .5em}
 #pre .bar{width:112px;height:1px;background:var(--line2);overflow:hidden}
 #pre .bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
 
 /* ---------- hero ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
-.ph .frm{position:absolute;inset:0;background:url(/art/rx-hero5.webp) 32% 50%/cover;transform-origin:50% 40%}
+.ph .frm{position:absolute;inset:0;background:url(/art/rx-hero6.webp) 32% 50%/cover;transform-origin:50% 40%}
 .ph .grn{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply}
 .ph .fade{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:0;pointer-events:none;background:linear-gradient(rgba(247,240,230,0),rgba(247,240,230,.6) 55%,var(--paper))}
-.ph .tx{position:absolute;z-index:1;left:50%;top:43%;translate:-50% -50%;width:min(88%,380px)}
+.ph .tx{position:absolute;z-index:1;left:50%;top:47.5%;translate:-50% -50%;width:min(88%,380px)}
 @media (max-width:899px){.ph .tx>.cap:first-child{letter-spacing:.13em;text-indent:.13em}}
 .ph .tx .txt{margin-top:2px}
 .ph .tx .cap:not(:first-child){margin-top:4px}
 @media (min-width:900px){
   .ph .frm{background-image:url(/art/rx-hero-wide2.webp);background-position:50% 60%}
-  .ph .tx{top:46%;width:min(52vw,720px)}
+  .ph .tx{top:49%;width:min(52vw,720px)}
 }
 /* candle and lantern light, breathing slowly */
 .glow{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:soft-light}
@@ -123,7 +123,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .vig{width:74%;margin:0 auto;aspect-ratio:.86;border-radius:999px 999px 3px 3px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--card),0 0 0 7px var(--line2)}
 .vig img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .dcrd .cap.day{margin-top:30px}
-.dnum{display:flex;justify-content:center;overflow:hidden;margin:2px 0 6px;font:600 var(--z-one)/.94 var(--cap);color:var(--ink)}
+.dnum{display:flex;justify-content:center;overflow:hidden;margin:2px 0 6px;font:500 var(--z-one)/.94 var(--cap);color:var(--ink)}
 .dnum span{display:block}
 .dcrd .txt{margin-top:4px;font-size:18px;white-space:nowrap}
 .dcrd .cap.at{margin-top:4px}
@@ -131,7 +131,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 .cd{display:grid;grid-template-columns:repeat(4,1fr);margin:40px auto 0;width:min(100%,326px)}
 .cd span{display:grid;justify-items:center;gap:6px}
-.cd b{font:600 var(--z-fig)/1 var(--cap);color:var(--ink)}
+.cd b{font:500 var(--z-fig)/1 var(--cap);color:var(--ink)}
 .cd small{font:600 11px/1.4 var(--cap);letter-spacing:.08em;text-indent:.08em;text-transform:uppercase;color:var(--ink2)}
 @media (min-width:900px){.cd{width:440px;margin-top:48px}.cd small{font-size:13px}}
 @media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s var(--eo)}}
@@ -164,7 +164,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* short screens: tighten, never shrink the small lines */
 @media (max-height:780px) and (max-width:899px){
   :root{--z-name:clamp(29px,9.2vw,40px)}
-  .ph .tx{top:44%}.ph .rule{margin:8px auto}.ph .rule:last-of-type{margin:7px auto}.ph .nm .amp{margin:.3em 0 .24em}
+  .ph .tx{top:46%}.ph .rule{margin:8px auto}.ph .rule:last-of-type{margin:7px auto}.ph .nm .amp{margin:.3em 0 .24em}
   .ph .tx .cap:not(:first-child),.ph .tx .txt{margin-top:0}.ph .tx .txt{line-height:1.3}.pf .tx{padding-top:8svh}.pf .rule{margin:10px auto}
 }
 @media (max-height:760px) and (min-width:900px){
@@ -198,10 +198,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(180deg,#E6DAC4,#F1E8D8 45%,#EADFCB);background-size:180px 180px,auto;box-shadow:inset 0 0 0 1px rgba(120,95,60,.18)}
 .e3-back::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(180deg,rgba(90,65,35,.28),transparent)}
 .e3-card{left:5%;right:5%;top:3.5%;height:93%;z-index:1;border-radius:2px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(60,40,20,.25)}
-.e3-cardart{position:absolute;inset:0;background:url(/art/rx-hero5.webp) 50% 50%/cover}
+.e3-cardart{position:absolute;inset:0;background:url(/art/rx-hero6.webp) 50% 50%/cover}
 .e3-cardtx{position:absolute;left:50%;top:21%;width:66%;translate:-50% 0;text-align:center}
 .e3-cardtx .lab{font-size:calc(var(--w) * .024);letter-spacing:.12em}
-.e3-cardtx .n{margin:8% 0 0;font:600 calc(var(--w) * .082)/1.1 var(--cap);letter-spacing:.04em;color:var(--ink)}
+.e3-cardtx .n{margin:8% 0 0;font:500 calc(var(--w) * .082)/1.1 var(--cap);letter-spacing:.04em;color:var(--ink)}
 .e3-cardtx .n span{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .e3-pocket{inset:0;z-index:4;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(60,40,20,.18)) drop-shadow(0 3px 6px rgba(60,40,20,.14))}
 .e3-pocket i{position:absolute;inset:0;display:block;border-radius:3px;background:url(/art/rx-liner.webp) 50% 55%/cover}

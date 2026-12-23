@@ -6,7 +6,7 @@ import { gsap, RM, wait } from '../lib/gsap.js';
 export default function Preloader({ onDone }) {
   const ref = useRef(null);
   useGSAP(() => {
-    const img = new Image(); img.src = "art/rx-hero5.webp";
+    const img = new Image(); img.src = "art/rx-hero6.webp";
     const imgReady = new Promise((r) => { if (img.complete) r(); else { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); } });
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
     const bar = ref.current.querySelector('.bar i');
