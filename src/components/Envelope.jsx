@@ -76,7 +76,7 @@ export default function Envelope({ active, onOpen, onGone }) {
         <div className="e3-flap"><div className="f fr"><i /><b className="shade" /></div><div className="f bk" /></div>
         <div className="e3-knot">
           <button className="e3-seal" onClick={() => open()} aria-label="Open the invitation">
-            <img src="art/wax-sm.webp" alt="" draggable="false" /><i className="sheen" />
+            <img src="art/seal-poppy-sm.webp" alt="" draggable="false" /><i className="sheen" />
           </button>
         </div>
       </div>
