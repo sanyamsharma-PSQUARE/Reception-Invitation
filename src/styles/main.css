@@ -314,7 +314,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ================= reception ================= */
 /* hero: the words sit in the painting's open paper, above the lawn */
-.ph .tx{top:16%}
+.ph .tx{top:16%;width:min(90%,400px)}
 .ph .inv{font-size:20px}
 
 /* the invitation line, set like the invitation's own wording */
@@ -341,7 +341,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (min-width:900px){
   #app{max-width:none;box-shadow:none}
   .ph .frm{background-image:url(/art/hero-wide.webp);background-position:50% 100%}
-  .ph .tx{top:15%;width:min(44vw,560px)}
+  .ph .tx{top:15%;width:min(90vw,1100px)}
   .ph .nm{font-size:clamp(60px,5.6vw,92px)}
   .ph .nm .w{display:inline}
   .ph .nm .amp{display:inline;margin:0 .32em;font-size:.55em;line-height:1}
