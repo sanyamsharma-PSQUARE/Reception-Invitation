@@ -77,15 +77,25 @@ function Film({ play }) {
       gsap.fromTo(n, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 88%', once: true } });
     });
     // The date card, as in the invitation: the painting unveils, the numeral rises.
-    gsap.timeline({ scrollTrigger: { trigger: '.dcrd', start: 'top 72%', once: true } })
-      // the clip is removed once the painting is revealed, so it never cuts the arch's frame
-      .fromTo('.dcrd .vig', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power3.inOut', clearProps: 'clipPath' }, 0)
-      .fromTo('.dcrd .vig img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
-      .from('.dcrd .dd', { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.6)
-      .from('.dcrd .dnum span', { yPercent: 105, duration: 1.2, ease: 'expo.out' }, 0.7)
-      .from('.dcrd .dmy, .dcrd > .dw', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.95)
-      .from('.dcrd .rule', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.15)
-      .from('.dcrd .rc > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.3);
+    // The date card is presented like a printed card: it rises onto the page,
+    // the arch window opens, light passes across the paper, and the lines are
+    // set one after another, in reading order.
+    gsap.set('.dcrd', { transformPerspective: 900 });
+    gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.dstage', start: 'top 78%', once: true } })
+      .fromTo('.dcrd', { y: 56, rotationX: 8, scale: 0.96, autoAlpha: 0 }, { y: 0, rotationX: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: 'expo.out' }, 0)
+      .fromTo('.dcrd .vig', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 3px 3px)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 3px 3px)', duration: 1.5, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.25)
+      .fromTo('.dcrd .vig img', { scale: 1.18 }, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0.25)
+      .fromTo('.dcrd .shine', { xPercent: -120 }, { xPercent: 120, duration: 1.8, ease: 'power2.inOut' }, 0.9)
+      .from('.dcrd .dd', { autoAlpha: 0, letterSpacing: '0.9em', duration: 1.1 }, 0.9)
+      .from('.dcrd .dnum span', { yPercent: 110, duration: 1.3, ease: 'expo.out' }, 1.0)
+      .from('.dcrd .dmy', { autoAlpha: 0, y: 10, filter: 'blur(4px)', duration: 0.9 }, 1.25)
+      .from('.dcrd .dw', { autoAlpha: 0, duration: 0.8 }, 1.45)
+      .from('.dcrd .dw i', { scaleX: 0, duration: 1.0, ease: 'expo.out' }, 1.5)
+      .from('.dcrd .rule', { scaleX: 0, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 1.65)
+      .from('.dcrd .rtm', { autoAlpha: 0, letterSpacing: '0.6em', duration: 1.1 }, 1.8)
+      .from('.dcrd .rvn, .dcrd .rct', { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.12 }, 1.95);
+    // the countdown figures rise in, left to right
+    gsap.from('.cd > span', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: '.cd', start: 'top 88%', once: true } });
     // The chandelier lowers into the last screen, then the words follow it.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 60%', once: true } })
       .fromTo('.pf', { '--bgy': '6%' }, { '--bgy': '0%', duration: 2.4, ease: 'power3.out' }, 0)
@@ -126,19 +136,20 @@ function Film({ play }) {
         <div className="hd"><h2 data-r="">Save the evening</h2><p data-r="">Monday, the first of February</p></div>
         <div className="dstage">
           <div className="dcrd">
+            <i className="shine" aria-hidden="true" />
             <div className="vig"><img src="art/rx-table.webp" alt="A reception table with roses and candles under a marble colonnade" loading="lazy" /></div>
             <p className="dd">Monday</p>
             <p className="dnum" aria-label="1"><span>1</span></p>
             <p className="dmy">February 2027</p>
-            <p className="dw">The reception</p>
+            <p className="dw"><i aria-hidden="true" />The reception<i aria-hidden="true" /></p>
             <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
             <div className="rc"><p className="rtm">8 pm</p><p className="rvn">{R.venue}</p><p className="rct"><span>{R.address[0]}</span><span>{R.address[1]}</span></p></div>
           </div>
         </div>
         {left ? (
-          <div className="cd" data-r="" role="timer" aria-label={`${left.d} days, ${left.h} hours and ${left.m} minutes to the reception`}>
+          <div className="cd" role="timer" aria-label={`${left.d} days, ${left.h} hours and ${left.m} minutes to the reception`}>
             {[['d', 'days'], ['h', 'hours'], ['m', 'minutes'], ['s', 'seconds']].map(([k, w]) => (
-              <span key={k} aria-hidden="true"><b>{k === 'd' ? left.d : two(left[k])}</b><small>{w}</small></span>
+              <span key={k} aria-hidden="true"><b key={k === 's' ? left.s : undefined} className={k === 's' ? 'tick' : undefined}>{k === 'd' ? left.d : two(left[k])}</b><small>{w}</small></span>
             ))}
           </div>
         ) : <p className="left" data-r="">Thank you for celebrating with us</p>}

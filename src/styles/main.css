@@ -657,3 +657,23 @@ body{background:var(--paper)}
 .ph .hdt2{color:#7A5A36}
 @media (max-width:899px){.ph .lab{letter-spacing:.18em!important}.ph .hdt2{font-size:11px}}
 @media (max-width:899px){.ph .lab{letter-spacing:.12em!important;font-size:11px!important}}
+
+/* ---------- date card: printed-card detail ---------- */
+.dcrd{overflow:hidden;will-change:transform;box-shadow:0 1px 2px rgba(90,60,30,.06),0 30px 60px -30px rgba(110,78,40,.42)}
+/* a second, finer gold line inside the first: the double border of the reference */
+.dcrd::before{content:"";position:absolute;inset:14px;border:.5px solid rgba(156,122,76,.4);border-radius:1px;pointer-events:none;z-index:1}
+.dcrd::after{border-color:rgba(156,122,76,.5)}
+/* one pass of soft light across the paper as the card arrives */
+.dcrd .shine{position:absolute;inset:-20% -40%;z-index:2;pointer-events:none;transform:translateX(-120%);
+  background:linear-gradient(105deg,transparent 40%,rgba(255,249,236,.75) 50%,transparent 60%);mix-blend-mode:soft-light}
+/* the arch window: a hairline gold frame offset from the picture */
+.dcrd .vig{box-shadow:0 0 0 1px rgba(156,122,76,.55),0 0 0 6px var(--card),0 0 0 7px rgba(156,122,76,.3)}
+/* THE RECEPTION, held between two gold hairlines like the reference */
+.dcrd .dw{display:flex;align-items:center;justify-content:center;gap:12px}
+.dcrd .dw i{display:block;width:34px;height:1px;background:var(--champ);transform-origin:var(--o,right)}
+.dcrd .dw i:last-child{--o:left}
+.dcrd .rtm{margin-top:4px}
+/* live seconds: the newest figure settles in */
+@media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s cubic-bezier(.23,1,.32,1)}}
+@keyframes tick{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.cd span+span{border-left:1px solid rgba(156,122,76,.22)}
