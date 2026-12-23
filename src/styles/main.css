@@ -481,7 +481,7 @@ a.lnk{display:inline-flex;align-items:center}
   /* the blossoms above and the flowers in front each stir on their own slow
      breath; the garden behind stays still */
   .ph.alive .hl .lt{animation:stirT 11s ease-in-out infinite alternate}
-  .ph.alive .hl .lf{animation:stirF 9s ease-in-out -3s infinite alternate}
+  .ph.alive .hl .lf{animation:stirF 9s ease-in-out infinite alternate}
   .ph.alive .sun{animation:sun 14s ease-in-out infinite alternate}
 }
 @keyframes stirT{0%{translate:0 0;rotate:0deg}50%{translate:1.5px 2px;rotate:.12deg}100%{translate:-1px 1px;rotate:-.1deg}}

@@ -37,13 +37,12 @@ function Film({ play }) {
     if (RM || !play) return;
     const el = ref.current;
     // The hero words settle in once the card has opened.
-    // The card that left the envelope already shows the names, so they stay;
-    // the scene comes alive around them like the end of a title sequence.
+    // The card that left the envelope is a picture of this hero, so nothing in
+    // the lettering may move or change at the hand-off (it would show twice);
+    // only the atmosphere around the names comes alive.
     const hero = el.querySelector('#hero');
     hero.classList.add('alive');
     gsap.timeline({ delay: 0.15 })
-      .fromTo('#hero .nm', { letterSpacing: '0.02em' }, { letterSpacing: '-0.005em', duration: 2.4, ease: 'power3.out' }, 0)
-      .fromTo('#hero .rule', { scaleX: 0.4, autoAlpha: 0.4 }, { scaleX: 1, autoAlpha: 1, duration: 1.6, ease: 'expo.out' }, 0.5)
       .fromTo('#hero .sun', { autoAlpha: 0 }, { autoAlpha: 1, duration: 3, ease: 'sine.inOut' }, 0.3)
       .fromTo('#hero .grn', { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.4, ease: 'sine.inOut' }, 0.6);
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
