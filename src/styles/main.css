@@ -510,3 +510,15 @@ a.lnk{display:inline-flex;align-items:center}
 .dcrd .rct span{display:block;white-space:nowrap}
 .dcrd{padding-bottom:30px}
 @media (max-width:359px){.dcrd .rct{font-size:15px}}
+
+/* ---------- date section: one system below the card ----------
+   The countdown takes the card's exact width, its labels use the card's own
+   label style (as MONDAY), the rhythm is one 32px step, and the calendar
+   file reads as a link that belongs to the button above it. */
+.dsec .cd{width:min(100%,312px);margin-top:32px}
+.dsec .cd small{font:var(--f-label);font-size:10px;letter-spacing:.2em;color:var(--champd)}
+.dsec .cal{margin-top:32px;gap:2px}
+.dsec .cal .lnk{margin:0;font:italic 400 16px/1.4 var(--serif);letter-spacing:0;text-transform:none;color:var(--mut);
+  text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
+.dsec .cal .lnk:hover{color:var(--ink);text-decoration-color:currentColor}
+@media (min-width:900px){.dsec .cd{width:380px}.dsec .cd b{font-size:38px}}

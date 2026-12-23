@@ -143,7 +143,7 @@ function Film({ play }) {
         ) : <p className="left" data-r="">Thank you for celebrating with us</p>}
         <div className="cal" data-r="">
           <a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add the reception to Google Calendar (opens a new tab)">Add to Google Calendar</a>
-          <a className="lnk" href={icsHref} download="Prabhsimran-Aarzoo-reception.ics">Apple, Outlook and others</a>
+          <a className="lnk" href={icsHref} download="Prabhsimran-Aarzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
         </div>
       </section>
 
