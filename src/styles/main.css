@@ -129,14 +129,28 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .dcrd .cap.at{margin-top:4px}
 @media (min-width:900px){.dstage{margin-top:56px;width:440px}.dcrd{padding:48px 32px 52px}.dcrd::before{inset:16px}.dcrd .txt{font-size:22px}.dcrd .cap.day{margin-top:36px}}
 
-.cd{display:grid;grid-template-columns:repeat(4,1fr);margin:40px auto 0;width:min(100%,326px)}
+/* ---------- countdown: a scene of its own ---------- */
+.wait{overflow:hidden;margin-top:calc(var(--sec) * .5);padding-top:calc(var(--sec) * .6);padding-bottom:104px;
+  background:radial-gradient(58% 44% at 50% 56%,rgba(255,226,178,.55),rgba(255,226,178,0))}
+.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wait .hd,.arch{position:relative}
+.arch{margin:28px auto 0;width:min(100%,326px);aspect-ratio:340/430}
+.arch svg:not(.rule){position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  -webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.arch .ln{stroke:var(--gold);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.arch .ln.in{stroke-width:.8;opacity:.55}
+.fig{position:absolute;left:0;right:0;top:26%}
+.days{font:500 var(--z-one)/1 var(--cap);color:var(--ink)}
+.days b{font-weight:500}
+.fig>.cap{margin-top:2px}
+.fig .rule{margin:18px auto 20px}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto;width:78%}
 .cd span{display:grid;justify-items:center;gap:6px}
 .cd b{font:500 var(--z-fig)/1 var(--cap);color:var(--ink)}
 .cd small{font:600 11px/1.4 var(--cap);letter-spacing:.08em;text-indent:.08em;text-transform:uppercase;color:var(--ink2)}
-@media (min-width:900px){.cd{width:440px;margin-top:48px}.cd small{font-size:13px}}
+@media (min-width:900px){.wait{padding-bottom:128px}.arch{margin-top:40px;width:460px}.cd small{font-size:13px}.fig .rule{margin:26px auto 28px}}
 @media (prefers-reduced-motion:no-preference){.cd .tick{animation:tick .5s var(--eo)}}
-@keyframes tick{from{opacity:.35;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.dsec .left{margin-top:var(--s5)}
+@keyframes tick{from{opacity:.7;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .cal{display:grid;justify-items:center;gap:6px;margin-top:36px}
 
 /* ---------- venue: the photograph melts into the paper, like the hero and the close ---------- */

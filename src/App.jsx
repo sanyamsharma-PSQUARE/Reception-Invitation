@@ -7,6 +7,8 @@ import sprites from './components/sprites.js';
 import Preloader from './components/Preloader.jsx';
 import Opening3D from './components/Opening3D.jsx';
 import { RECEPTION as R } from './data/content.js';
+import Countdown from './components/Countdown.jsx';
+import Rule from './components/Rule.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Music from './components/Music.jsx';
 
@@ -16,27 +18,15 @@ initTextures();
    A companion to the wedding invitation, built from the same suite: the
    ivory paper, the gold seal, Cinzel and Cormorant, and one gold rule. After the envelope it reads as one bright card. */
 
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-// R.at carries its own +05:30 offset, so the countdown is exact in any time zone
-function parts() {
-  const ms = Date.parse(R.at) - Date.now();
-  if (ms <= 0) return null;
-  const t = Math.floor(ms / 1000);
-  return { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
-}
-const two = (n) => String(n).padStart(2, '0');
 const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(R.ics)}`;
 
-/* the one ornament, and the couple's names, each written once */
-const Rule = ({ rv, cv }) => <svg className="rule" viewBox="0 0 200 20" aria-hidden="true" data-rv={rv} data-cv={cv}><use href="#rule" /></svg>;
+/* the couple's names, written once */
 const Names = () => (
   <><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Aarzoo</span></>
 );
 
 function Film({ play }) {
   const ref = useRef(null);
-  const [left, setLeft] = useState(parts);
-  useEffect(() => { const id = setInterval(() => setLeft(parts()), 1000); return () => clearInterval(id); }, []);
 
   useGSAP(() => {
     if (RM || !play) return;
@@ -98,7 +88,16 @@ function Film({ play }) {
       .from('.dnum span', { yPercent: 105, duration: 1.2, ease: 'expo.out' }, 0.75);
     sequence(card, q('.dcrd [data-cv]').map((n) => { n.dataset.rv = n.dataset.cv; return n; }), 0.65, 0.13);
 
-    gsap.from('.cd > span', { opacity: 0, y: 18, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.cd', start: 'top 92%', once: true } });
+    // ---- Countdown: the gold arch is drawn up from its feet to its point, then
+    // the days rise inside it and the hours, minutes and seconds follow.
+    if (el.querySelector('.arch')) {
+      gsap.timeline({ scrollTrigger: { trigger: '.arch', start: 'top 78%', once: true } })
+        .from('.arch .ln', { drawSVG: '100% 100%', duration: 2, ease: 'power2.inOut', stagger: 0.18 }, 0)
+        .from('.arch .days', { opacity: 0, y: 34, duration: 1.3, ease: 'expo.out' }, 0.8)
+        .from('.arch .fig > .cap', { opacity: 0, y: 10, duration: 0.9, ease: 'power3.out' }, 1.0)
+        .from('.arch .rule', { scaleX: 0, opacity: 0, duration: 1.1, ease: 'expo.out' }, 1.1)
+        .from('.arch .cd > span', { opacity: 0, y: 16, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 1.25);
+    }
 
     // ---- Venue: the evening comes up out of the haze, then drifts as it passes.
     gsap.from('.court figure', { opacity: 0, scale: 1.06, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: '.court figure', start: 'top 85%', once: true } });
@@ -159,18 +158,13 @@ function Film({ play }) {
             <p className="txt" data-cv="rise"><span>{R.address[0]}</span><span>{R.address[1]}</span></p>
           </div>
         </div>
-        {left ? (
-          <div className="cd" role="timer" aria-label={`${left.d} days, ${left.h} hours and ${left.m} minutes to the reception`}>
-            {[['d', 'days'], ['h', 'hours'], ['m', 'minutes'], ['s', 'seconds']].map(([k, w]) => (
-              <span key={k} aria-hidden="true"><b key={k === 's' ? left.s : undefined} className={k === 's' ? 'tick' : undefined}>{k === 'd' ? left.d : two(left[k])}</b><small>{w}</small></span>
-            ))}
-          </div>
-        ) : <p className="txt left">Thank you for celebrating with us</p>}
         <div className="cal" data-seq="">
           <a className="btn fill" data-rv="rise" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Add to Google Calendar</a>
           <a className="lnk" data-rv="rise" href={icsHref} download="Prabhsimran-Aarzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
         </div>
       </section>
+
+      <Countdown />
 
       <section className="sec court">
         <div className="hd" data-seq=""><h2 className="title" data-rv="capitals">The venue</h2><Rule rv="rule" /><p className="txt" data-rv="lines">Where we will celebrate</p></div>
