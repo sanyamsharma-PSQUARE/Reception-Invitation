@@ -175,7 +175,7 @@ function Film({ play }) {
       <footer className="pf" id="fin">
         <div className="tx">
           <span className="lab">With love</span>
-          <p className="nm"><span className="w">Prabhsimran</span><span className="amp">&amp;</span><span className="w">Aarzoo</span></p>
+          <p className="nm"><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Aarzoo</span></p>
           <p className="fy">and the Singh &amp; Garg families</p>
           <p className="ty">Thank you for keeping the evening for us.</p>
           <p className="ft">Formal invitation to follow</p>
