@@ -456,3 +456,42 @@ a.lnk{display:inline-flex;align-items:center}
   .cd{width:420px}.cd b{font-size:44px}
   .court h3{font-size:46px}
 }
+
+/* ================= hero: depth, light and atmosphere ================= */
+/* .frm stays the single painting (it is what the envelope's card is drawn
+   from). Over it sit the same painting in three layers that recombine into
+   it exactly; only after the envelope opens do they begin to move. */
+.ph .hl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ph .hl i{position:absolute;inset:0;background-position:50% 50%;background-size:cover;background-repeat:no-repeat}
+.ph .hl .lg{background-image:url(/art/hero/p-base.webp)}
+.ph .hl .lt{background-image:url(/art/hero/p-top.webp)}
+.ph .hl .lf{background-image:url(/art/hero/p-fg.webp)}
+/* soft late sun over the horizon, breathing very slowly */
+.ph .hl .sun{opacity:0;mix-blend-mode:soft-light;
+  background:radial-gradient(42% 26% at 37% 71%,rgba(255,214,150,.9),rgba(255,214,150,0) 70%) !important}
+.ph .grn{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply}
+.ph .fade{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:0;pointer-events:none;
+  background:linear-gradient(rgba(246,240,230,0),rgba(246,240,230,.55) 55%,var(--paper))}
+.ph .tx{z-index:1}
+/* the names lead: a touch larger and tighter, the gold kept to the ampersand */
+.ph .nm{font-size:clamp(46px,13.4vw,62px);letter-spacing:-.005em}
+.ph .lab{letter-spacing:.26em}
+
+@media (prefers-reduced-motion:no-preference){
+  /* the blossoms above and the flowers in front each stir on their own slow
+     breath; the garden behind stays still */
+  .ph.alive .hl .lt{animation:stirT 11s ease-in-out infinite alternate}
+  .ph.alive .hl .lf{animation:stirF 9s ease-in-out -3s infinite alternate}
+  .ph.alive .sun{animation:sun 14s ease-in-out infinite alternate}
+}
+@keyframes stirT{0%{translate:0 0;rotate:0deg}50%{translate:1.5px 2px;rotate:.12deg}100%{translate:-1px 1px;rotate:-.1deg}}
+@keyframes stirF{0%{translate:0 0}50%{translate:-1.5px -1.5px}100%{translate:1.5px -.5px}}
+@keyframes sun{from{filter:brightness(1)}to{filter:brightness(.82)}}
+
+@media (min-width:900px){
+  .ph .hl .lg{background-image:url(/art/hero/w-base.webp);background-position:50% 100%}
+  .ph .hl .lt{background-image:url(/art/hero/w-top.webp);background-position:50% 100%}
+  .ph .hl .lf{background-image:url(/art/hero/w-fg.webp);background-position:50% 100%}
+  .ph .hl .sun{background:radial-gradient(30% 30% at 61% 80%,rgba(255,214,150,.9),rgba(255,214,150,0) 70%) !important}
+  .ph .nm{font-size:clamp(64px,6vw,100px);letter-spacing:-.01em}
+}
