@@ -111,7 +111,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ---------- the invitation line ---------- */
 .say{padding-top:calc(var(--sec) * .8)}
-.say .stm{max-width:19ch;margin:0 auto;font:italic 500 var(--z-say)/1.42 var(--serif);color:var(--ink);text-wrap:balance}
+.say .title{text-wrap:balance}
+.say .stm{max-width:24ch;margin:0 auto;font:italic 500 var(--z-say)/1.42 var(--serif);color:var(--ink);text-wrap:balance}
 @media (min-width:900px){.say .stm{max-width:27ch}}
 
 /* ---------- date ---------- */
@@ -167,14 +168,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 }
 
 /* ---------- close: exactly one screen ---------- */
-.pf{position:relative;height:100vh;height:100dvh;margin-top:calc(var(--sec) * .6);overflow:hidden}
-.pf .bg{position:absolute;inset:0;background:url(/art/rx-close.webp) 50% 100%/cover;transform-origin:50% 100%;
+.pf{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin-top:calc(var(--sec) * .6);overflow:hidden}
+/* the garden always begins below the last line: on a short screen it slides down
+   (losing only marble floor) instead of running up behind the words */
+.pf{--flowers:80vw}
+.pf .gar{position:relative;flex:1;min-height:110px}
+.pf .bg{position:absolute;left:0;right:0;height:100vh;height:100dvh;bottom:calc(-1 * max(0px, var(--flowers) + 12px - 100%));background:url(/art/rx-close.webp) 50% 100%/cover;transform-origin:50% 100%;
   -webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
 .pf .tx{position:relative;z-index:1;padding:calc(env(safe-area-inset-top) + 11vh) 24px 0;padding-top:calc(env(safe-area-inset-top) + 11svh)}
 .pf .nm{margin-top:var(--s3)}
 .pf .fam{margin-top:var(--s3)}
 .pf .ft{margin-top:var(--s3)}
-@media (min-width:900px){.pf .bg{background-image:url(/art/rx-close-wide.webp)}.pf .tx{padding-top:9svh}}
+@media (min-width:900px),(min-aspect-ratio:1/1){.pf{--flowers:max(19.2vw,34vh)}.pf .bg{background-image:url(/art/rx-close-wide.webp)}}
+@media (min-width:900px){.pf .tx{padding-top:9svh}}
 /* short screens: tighten, never shrink the small lines */
 @media (max-height:780px) and (max-width:899px){
   :root{--z-name:clamp(29px,9.2vw,40px)}

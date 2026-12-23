@@ -14,7 +14,7 @@ import Music from './components/Music.jsx';
 
 initTextures();
 
-/* Block your calendar: the wedding reception of Prabhsimran & Aarzoo.
+/* Block your calendar: the wedding reception of Prabhsimran & Arzoo.
    A companion to the wedding invitation, built from the same suite: the
    ivory paper, the gold seal, Cinzel and Cormorant, and one gold rule. After the envelope it reads as one bright card. */
 
@@ -22,7 +22,7 @@ const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(R.ics)}`;
 
 /* the couple's names, written once */
 const Names = () => (
-  <><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Aarzoo</span></>
+  <><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Arzoo</span></>
 );
 
 function Film({ play }) {
@@ -130,7 +130,7 @@ function Film({ play }) {
           <h1 className="nm"><Names /></h1>
           <Rule />
           <p className="sub">01 February 2027</p>
-          <p className="cap">Monday &middot; 8 PM</p>
+          <p className="cap">Monday &middot; 7 PM</p>
           <Rule />
           <p className="sub">{R.venue}</p>
           <p className="cap">Zirakpur, Punjab</p>
@@ -138,9 +138,9 @@ function Film({ play }) {
       </section>
 
       <section className="sec say" data-seq="">
-        <p className="txt" data-rv="lines">With joy in our hearts</p>
+        <h2 className="title" data-rv="capitals">A Celebration of Togetherness</h2>
         <Rule rv="rule" />
-        <p className="stm" data-rv="lines">We are hosting a reception to celebrate our marriage, and the evening would not feel complete without you.</p>
+        <p className="stm" data-rv="lines">Join us for an evening of love and celebration as we mark the beginning of our beautiful journey together.</p>
       </section>
 
       <section className="sec dsec" id="date">
@@ -152,7 +152,7 @@ function Film({ play }) {
             <p className="cap day" data-cv="capitals">Monday</p>
             <p className="dnum" aria-label="1"><span>1</span></p>
             <p className="sub" data-cv="capitals">February 2027</p>
-            <p className="cap at" data-cv="capitals">The reception &middot; 8 PM</p>
+            <p className="cap at" data-cv="capitals">The reception &middot; 7 PM</p>
             <Rule cv="rule" />
             <p className="sub" data-cv="capitals">{R.venue}</p>
             <p className="txt" data-cv="rise"><span>{R.address[0]}</span><span>{R.address[1]}</span></p>
@@ -160,7 +160,7 @@ function Film({ play }) {
         </div>
         <div className="cal" data-seq="">
           <a className="btn fill" data-rv="rise" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Add to Google Calendar</a>
-          <a className="lnk" data-rv="rise" href={icsHref} download="Prabhsimran-Aarzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
+          <a className="lnk" data-rv="rise" href={icsHref} download="Prabhsimran-Arzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
         </div>
       </section>
 
@@ -179,16 +179,16 @@ function Film({ play }) {
       <Rsvp />
 
       <footer className="pf" id="fin">
-        <div className="bg" aria-hidden="true" />
         <i className="glow" aria-hidden="true" />
         <div className="tx" data-seq="">
           <p className="cap" data-rv="capitals">With love</p>
           <p className="nm" data-rv="rise"><Names /></p>
-          <p className="txt fam" data-rv="lines">and the Singh &amp; Garg families</p>
+          <p className="sub fam" data-rv="capitals">IEE Lifts Pvt Ltd</p>
           <Rule rv="rule" />
           <p className="txt" data-rv="lines">Thank you for keeping the evening for us.</p>
           <p className="cap ft" data-rv="capitals">Formal invitation to follow</p>
         </div>
+        <div className="gar" aria-hidden="true"><div className="bg" /></div>
       </footer>
     </div>
   );

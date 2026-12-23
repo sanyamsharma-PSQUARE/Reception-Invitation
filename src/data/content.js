@@ -12,19 +12,19 @@ export const RECEPTION = {
   // (put the file in public/audio/). Empty = no music control is shown.
   music: '',
 
-  at: '2027-02-01T20:00:00+05:30', // countdown target, India time
+  at: '2027-02-01T19:00:00+05:30', // countdown target, India time
   venue: 'AKM Resorts',
   address: ['Patiala Road, near Swastik Vihar', 'Zirakpur, Punjab 140603'],
   maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`,
   // the same event, as a file for Apple Calendar, Outlook and others
   ics: [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Prabhsimran and Aarzoo//Reception//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Prabhsimran and Arzoo//Reception//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', 'UID:reception-20270201@prabhsimran-aarzoo', 'DTSTAMP:20261223T000000Z',
-    'DTSTART:20270201T143000Z', 'DTEND:20270201T183000Z',
-    'SUMMARY:Prabhsimran & Aarzoo: Wedding reception',
+    'DTSTART:20270201T133000Z', 'DTEND:20270201T183000Z',
+    'SUMMARY:Prabhsimran & Arzoo: Wedding reception',
     `LOCATION:${place.replace(/,/g, '\\,')}`,
-    'DESCRIPTION:Wedding reception of Prabhsimran and Aarzoo. Formal invitation to follow.',
+    'DESCRIPTION:Wedding reception of Prabhsimran and Arzoo. Formal invitation to follow.',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n'),
-  calendarUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Prabhsimran & Aarzoo: Wedding reception')}&dates=20270201T143000Z/20270201T183000Z&location=${encodeURIComponent(place)}`,
+  calendarUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Prabhsimran & Arzoo: Wedding reception')}&dates=20270201T133000Z/20270201T183000Z&location=${encodeURIComponent(place)}`,
 };

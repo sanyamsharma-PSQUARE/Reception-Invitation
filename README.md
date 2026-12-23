@@ -1,9 +1,9 @@
-# Prabhsimran & Aarzoo: Block your calendar
+# Prabhsimran & Arzoo: Block your calendar
 
 The evening companion to the wedding invitation: a short page asking guests to
 keep the reception free.
 
-- Wedding reception, Monday 1 February 2027, 8 PM
+- Wedding reception, Monday 1 February 2027, 7 PM
 - AKM Resorts, Patiala Road, near Swastik Vihar, Zirakpur, Punjab 140603
 
 The page opens with the same envelope and gold wax seal as the wedding
