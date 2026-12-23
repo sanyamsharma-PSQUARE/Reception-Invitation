@@ -7,6 +7,8 @@ import sprites from './components/sprites.js';
 import Preloader from './components/Preloader.jsx';
 import Opening3D from './components/Opening3D.jsx';
 import { RECEPTION as R } from './data/content.js';
+import Rsvp from './components/Rsvp.jsx';
+import Music from './components/Music.jsx';
 
 initTextures();
 
@@ -16,23 +18,32 @@ initTextures();
    sculpted paper. After the envelope it reads as one bright card. */
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-function timeLeft() {
-  const m = Math.floor((Date.parse(R.at) - Date.now()) / 60000);
-  if (m <= 0) return m > -6 * 60 ? 'Tonight is the night' : 'Thank you for celebrating with us';
-  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
-  return d > 0 ? `${plural(d, 'day')} and ${plural(h, 'hour')} to go` : `${plural(h, 'hour')} to go`;
+// R.at carries its own +05:30 offset, so the countdown is exact in any time zone
+function parts() {
+  const ms = Date.parse(R.at) - Date.now();
+  if (ms <= 0) return null;
+  const t = Math.floor(ms / 1000);
+  return { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
 }
+const two = (n) => String(n).padStart(2, '0');
+const icsHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(R.ics)}`;
 
 function Film({ play }) {
   const ref = useRef(null);
-  const [left, setLeft] = useState(timeLeft);
-  useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
+  const [left, setLeft] = useState(parts);
+  useEffect(() => { const id = setInterval(() => setLeft(parts()), 1000); return () => clearInterval(id); }, []);
 
   useGSAP(() => {
     if (RM || !play) return;
     const el = ref.current;
     // The hero words settle in once the card has opened.
     gsap.fromTo('#hero .tx > *', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'power3.out', delay: 0.2 });
+    // Paintings drift gently inside their frames as they pass.
+    gsap.utils.toArray('.court figure img', el).forEach((img) => {
+      gsap.fromTo(img, { yPercent: -4, scale: 1.08 }, { yPercent: 4, scale: 1.08, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    // The ornament under the invitation line draws itself, like ink spreading.
+    gsap.from('.say .rule', { scaleX: 0, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.say .rule', start: 'top 85%', once: true } });
     // Everything else arrives once, as it comes into view.
     gsap.utils.toArray('[data-r]', el).forEach((n) => {
       gsap.fromTo(n, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 88%', once: true } });
@@ -46,8 +57,10 @@ function Film({ play }) {
       .from('.dcrd .dmy, .dcrd > .dw', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.95)
       .from('.dcrd .rule', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.15)
       .from('.dcrd .rc > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.3);
-    // The chandelier lowers gently into the last screen.
-    gsap.fromTo('.pf .chand', { yPercent: -18, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.pf', start: 'top 60%', once: true } });
+    // The chandelier lowers into the last screen, then the words follow it.
+    gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 60%', once: true } })
+      .fromTo('.pf .chand', { yPercent: -18, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.8, ease: 'power3.out' }, 0)
+      .fromTo('.pf .tx > *', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.14, ease: 'power3.out' }, 0.5);
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }, { scope: ref, dependencies: [play] });
 
@@ -81,11 +94,20 @@ function Film({ play }) {
             <p className="dmy">February 2027</p>
             <p className="dw">The reception</p>
             <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
-            <div className="rc"><p className="rtm">8 pm</p><p className="rct">at AKM Resorts, Zirakpur</p></div>
+            <div className="rc"><p className="rtm">8 pm</p><p className="rvn">{R.venue}</p><p className="rct">{R.address[0]}, {R.address[1]}</p></div>
           </div>
         </div>
-        <p className="left" data-r="">{left}</p>
-        <a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener" data-r="">Add to calendar</a>
+        {left ? (
+          <div className="cd" data-r="" role="timer" aria-label={`${left.d} days, ${left.h} hours and ${left.m} minutes to the reception`}>
+            {[['d', 'days'], ['h', 'hours'], ['m', 'minutes'], ['s', 'seconds']].map(([k, w]) => (
+              <span key={k} aria-hidden="true"><b>{k === 'd' ? left.d : two(left[k])}</b><small>{w}</small></span>
+            ))}
+          </div>
+        ) : <p className="left" data-r="">Thank you for celebrating with us</p>}
+        <div className="cal" data-r="">
+          <a className="btn fill" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add the reception to Google Calendar (opens a new tab)">Add to Google Calendar</a>
+          <a className="lnk" href={icsHref} download="Prabhsimran-Aarzoo-reception.ics">Apple, Outlook and others</a>
+        </div>
       </section>
 
       <section className="court">
@@ -93,8 +115,10 @@ function Film({ play }) {
         <figure data-r=""><img src="art/lawn.webp" alt="Painting of the resort lawn at sunset with a draped pavilion and fairy lights" loading="lazy" /></figure>
         <h3 data-r="">{R.venue}</h3>
         <p className="ven" data-r="">{R.address[0]}<br />{R.address[1]}</p>
-        <a className="btn" href={R.maps} target="_blank" rel="noopener" data-r="">Directions</a>
+        <a className="btn" href={R.maps} target="_blank" rel="noopener" data-r="" aria-label="Get directions to AKM Resorts in Google Maps (opens a new tab)">Get directions</a>
       </section>
+
+      <Rsvp />
 
       <footer className="pf" id="fin">
         <img className="chand" src="art/ev-reception.webp" alt="" aria-hidden="true" />
@@ -102,6 +126,7 @@ function Film({ play }) {
           <span className="lab">With love</span>
           <p className="nm">Prabhsimran<span className="amp">&amp;</span>Aarzoo</p>
           <p className="fy">and the Singh &amp; Garg families</p>
+          <p className="ty">Thank you for keeping the evening for us.</p>
           <p className="ft">Formal invitation to follow</p>
         </div>
         <div className="waves" aria-hidden="true" />
@@ -128,6 +153,7 @@ export default function App() {
       <main id="app" ref={app}>
         <Film play={phase === 'open'} />
       </main>
+      <Music show={phase === 'open'} />
     </>
   );
 }
