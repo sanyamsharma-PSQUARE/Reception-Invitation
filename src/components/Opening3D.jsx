@@ -33,7 +33,7 @@ export default function Opening3D({ active, onOpen, onGone }) {
       if (wantOpen.current) made.open();
     }).catch((e) => { console.warn('3D opening unavailable', e); if (!dead) setFallback(true); });
     // the envelope's foil line is drawn with the script face, so load it first
-    Promise.all([document.fonts.ready, document.fonts.load('400 48px "Pinyon Script"').catch(() => null), document.fonts.load('italic 300 64px "Cormorant Garamond"').catch(() => null)]).then(start);
+    Promise.all([document.fonts.ready, document.fonts.load('400 48px "Pinyon Script"').catch(() => null), document.fonts.load('italic 300 64px "Cormorant Garamond"').catch(() => null), document.fonts.load('400 48px Cinzel').catch(() => null)]).then(start);
     // a rotation or resize before opening rebuilds the scene for the new shape
     let t;
     const onResize = () => {

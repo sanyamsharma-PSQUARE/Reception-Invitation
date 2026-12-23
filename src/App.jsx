@@ -88,7 +88,7 @@ function Film({ play }) {
       .from('.dcrd .rc > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.3);
     // The chandelier lowers into the last screen, then the words follow it.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 60%', once: true } })
-      .fromTo('.pf .chand', { yPercent: -18, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.8, ease: 'power3.out' }, 0)
+      .fromTo('.pf', { '--bgy': '6%' }, { '--bgy': '0%', duration: 2.4, ease: 'power3.out' }, 0)
       .fromTo('.pf .tx > *', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.14, ease: 'power3.out' }, 0.5);
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }, { scope: ref, dependencies: [play] });
@@ -96,7 +96,7 @@ function Film({ play }) {
   return (
     <div className="film" ref={ref}>
       <section className="ph" id="hero" aria-label="Block your calendar">
-        <div className="frm" role="img" aria-label="Painted bougainvillea above a resort lawn with a draped pavilion and fairy lights" />
+        <div className="frm" role="img" aria-label="An ivory marble arch with baby's breath, roses and candlelight" />
         {/* the same painting in layers: garden, blossoms above, flowers in front.
             At rest they recombine into the picture above, pixel for pixel. */}
         <div className="hl" aria-hidden="true">
@@ -124,7 +124,7 @@ function Film({ play }) {
         <div className="hd"><h2 data-r="">Save the evening</h2><p data-r="">Monday, the first of February</p></div>
         <div className="dstage">
           <div className="dcrd">
-            <div className="vig"><img src="art/pavilion.webp" alt="Painting of a draped reception pavilion with chandeliers at sunset" loading="lazy" /></div>
+            <div className="vig"><img src="art/rx-table.webp" alt="A reception table with roses and candles under a marble colonnade" loading="lazy" /></div>
             <p className="dd">Monday</p>
             <p className="dnum" aria-label="1"><span>1</span></p>
             <p className="dmy">February 2027</p>
@@ -148,7 +148,7 @@ function Film({ play }) {
 
       <section className="court">
         <div className="hd"><h2 data-r="">The venue</h2><p data-r="">Where we will celebrate</p></div>
-        <figure data-r=""><img src="art/lawn.webp" alt="Painting of the resort lawn at sunset with a draped pavilion and fairy lights" loading="lazy" /></figure>
+        <figure data-r=""><img src="art/rx-venue.webp" alt="A resort lawn at dusk with a draped pavilion and fairy lights" loading="lazy" /></figure>
         <h3 data-r="">{R.venue}</h3>
         <p className="ven" data-r="">{R.address[0]}<br />{R.address[1]}</p>
         <a className="btn" href={R.maps} target="_blank" rel="noopener" data-r="" aria-label="Get directions to AKM Resorts in Google Maps (opens a new tab)">Get directions</a>
@@ -157,15 +157,13 @@ function Film({ play }) {
       <Rsvp />
 
       <footer className="pf" id="fin">
-        <img className="chand" src="art/ev-reception.webp" alt="" aria-hidden="true" />
         <div className="tx">
           <span className="lab">With love</span>
-          <p className="nm">Prabhsimran<span className="amp">&amp;</span>Aarzoo</p>
+          <p className="nm"><span className="w">Prabhsimran</span><span className="amp">&amp;</span><span className="w">Aarzoo</span></p>
           <p className="fy">and the Singh &amp; Garg families</p>
           <p className="ty">Thank you for keeping the evening for us.</p>
           <p className="ft">Formal invitation to follow</p>
         </div>
-        <div className="waves" aria-hidden="true" />
       </footer>
     </div>
   );

@@ -198,7 +198,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   rig.add(flapA, flapB, flapC);
 
   // paint the liners (flap inside + envelope inside) once the painting is in
-  loadImage('art/env.webp').then((img) => {
+  loadImage('art/rx-liner.webp').then((img) => {
     const lw = small ? 640 : 900;
     const lc = document.createElement('canvas'); lc.width = lw; lc.height = Math.round(lw * fd / W);
     const x = lc.getContext('2d'), px = lw / W;

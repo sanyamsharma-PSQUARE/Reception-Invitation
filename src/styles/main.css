@@ -88,7 +88,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ---------- hero: the card that came out of the envelope ---------- */
 .ph{position:relative;min-height:100vh;min-height:100svh;background:var(--paper);overflow:hidden}
-.ph .frm{position:absolute;inset:0;background:url(/art/frame-reception.webp) 50% 50%/cover}
+.ph .frm{position:absolute;inset:0;background:url(/art/rx-hero.webp) 50% 50%/cover}
 .ph .tx{position:absolute;left:50%;top:23%;width:min(76%,330px);translate:-50% 0;text-align:center}
 .ph .lab{color:var(--mut);letter-spacing:.22em}
 .ph .nm{margin:var(--s3) 0 0;font:var(--f-names);font-size:clamp(42px,12.4vw,58px);color:var(--ink)}
@@ -250,13 +250,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-back{inset:0;border-radius:3px;background:var(--grain),linear-gradient(180deg,#E6DAC4,#F1E8D8 45%,#EADFCB);background-size:180px 180px,auto;box-shadow:inset 0 0 0 1px rgba(120,95,60,.18)}
 .e3-back::after{content:"";position:absolute;inset:0 0 45%;background:linear-gradient(180deg,rgba(90,65,35,.28),transparent)}
 .e3-card{left:5%;right:5%;top:3.5%;height:93%;z-index:1;border-radius:2px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(60,40,20,.25)}
-.e3-cardart{position:absolute;inset:0;background:url(/art/frame-reception.webp) 50% 50%/cover}
+.e3-cardart{position:absolute;inset:0;background:url(/art/rx-hero.webp) 50% 50%/cover}
 .e3-cardtx{position:absolute;left:50%;top:21%;width:66%;translate:-50% 0;text-align:center}
 .e3-cardtx .lab{font-size:calc(var(--w) * .024)}
 .e3-cardtx .n{margin:8% 0 0;font:300 italic calc(var(--w) * .1)/1.05 var(--serif);color:var(--ink)}
 .e3-cardtx .n span{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .e3-pocket{inset:0;z-index:4;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(60,40,20,.18)) drop-shadow(0 3px 6px rgba(60,40,20,.14))}
-.e3-pocket i{position:absolute;inset:0;display:block;border-radius:3px;background:url(/art/env.webp) 50% 55%/cover}
+.e3-pocket i{position:absolute;inset:0;display:block;border-radius:3px;background:url(/art/rx-liner.webp) 50% 55%/cover}
 .e3-pocket i::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply;opacity:.8}
 .e3-pocket .l{clip-path:polygon(0 0,52% 50%,0 100%);filter:saturate(.84) brightness(.95)}
 .e3-pocket .r{clip-path:polygon(100% 0,48% 50%,100% 100%);filter:saturate(.84) brightness(.97)}
@@ -265,7 +265,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-fshadow{left:0;right:0;top:0;height:50%;z-index:5;clip-path:polygon(0 0,100% 0,100% 3%,55% 97%,50% 102%,45% 97%,0 3%);background:rgba(50,30,10,.32);filter:blur(4px);transform:translateY(4px);pointer-events:none}
 .e3-flap .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .e3-flap .fr{clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%);overflow:hidden}
-.e3-flap .fr i{position:absolute;left:0;top:0;width:100%;height:200%;background:url(/art/env.webp) 50% 55%/cover;filter:saturate(.84) brightness(1.04)}
+.e3-flap .fr i{position:absolute;left:0;top:0;width:100%;height:200%;background:url(/art/rx-liner.webp) 50% 55%/cover;filter:saturate(.84) brightness(1.04)}
 .e3-flap .fr i::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:180px 180px;mix-blend-mode:multiply;opacity:.8}
 .e3-flap .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,10,.05),rgba(40,25,10,.4));opacity:0}
 .e3-flap .bk{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,100% 98%,55% 5%,50% 0,45% 5%,0 98%);background:var(--grain),linear-gradient(0deg,#E8DECB,#F7F1E6 40%);background-size:180px 180px,auto}
@@ -553,3 +553,85 @@ a.lnk{display:inline-flex;align-items:center}
 .dsec .cd b{font:400 30px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
 .dsec .cd small{font:var(--f-lead)!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut)!important}
 @media (min-width:900px){.dsec .cd b{font-size:34px}}
+
+/* ======================================================================
+   RECEPTION THEME (groom's reference): hazy golden light, ivory marble,
+   baby's breath and roses. Classical capitals (Cinzel) in deep brown,
+   champagne gold for small capitals and rules, Cormorant italic for the
+   soft lines. Everything below overrides the earlier styles.
+   ====================================================================== */
+:root{
+  --paper:#F7F0E6;--paper2:#F3EADD;--card:#FBF6EE;
+  --ink:#4A2F22;--mut:#7A6352;--champ:#B89464;--champd:#9C7A4C;
+  --line:rgba(156,122,76,.5);--line2:rgba(156,122,76,.28);
+  --cap:"Cinzel",Georgia,serif;
+  --lbl:400 11px/1.5 var(--cap);--lbl-t:.3em;
+}
+body{background:var(--paper)}
+#app{background:var(--paper)}
+
+/* small capitals everywhere: Cinzel, gold, widely spaced */
+.lab,.ph .lab,.pf .lab,.pf .ft,.dcrd .dd,.o3 .lab{font:var(--lbl)!important;letter-spacing:var(--lbl-t)!important;color:var(--champd)!important}
+.dcrd .dw{font:500 12px/1.4 var(--cap)!important;letter-spacing:.3em!important;color:var(--ink)!important}
+.btn{font:500 11px/1 var(--cap);letter-spacing:.24em!important}
+.btn.fill{background:var(--ink);border-color:var(--ink)}
+.btn:not(.fill){border-color:var(--champ);color:var(--ink)}
+
+/* ---------- hero: the photograph, names in classical capitals ---------- */
+.ph .hl{display:none}
+.ph .frm{background-image:url(/art/rx-hero.webp)}
+.ph .tx{top:22%;width:min(92%,420px)}
+.ph .nm{margin-top:18px;font:400 clamp(30px,9.4vw,44px)/1.12 var(--cap);letter-spacing:.06em;color:var(--ink)}
+.ph .nm .w{display:block}
+.ph .nm .amp{display:block;margin:.35em 0;font:500 .42em/1 var(--cap);letter-spacing:.3em;color:var(--champd)}
+.ph .rule{margin-top:22px;width:110px}
+.ph .inv{margin-top:14px;font:italic 400 19px/1.45 var(--serif);color:var(--mut)}
+.ph .fade{background:linear-gradient(rgba(247,240,230,0),rgba(247,240,230,.6) 55%,var(--paper))}
+@media (min-width:900px){
+  .ph .frm{background-image:url(/art/rx-hero-wide.webp);background-position:50% 60%}
+  .ph .tx{top:18%;width:min(46vw,620px)}
+  .ph .nm{font-size:clamp(46px,4.4vw,72px)}
+  .ph .nm .w{display:block}
+  .ph .nm .amp{display:block;margin:.3em 0;font-size:.38em}
+  .ph .inv{font-size:22px}
+}
+
+/* ---------- headings ---------- */
+.hd h2{font:400 clamp(24px,7vw,30px)/1.25 var(--cap)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.hd p,.say .grace{font:italic 400 18px/1.45 var(--serif)!important;color:var(--mut)}
+@media (min-width:900px){.hd h2{font-size:38px!important}.hd p{font-size:20px!important}}
+
+/* ---------- the invitation line: words and ornament only ---------- */
+.pw2.say::after,.say::after{display:none!important}
+.say{padding-bottom:var(--s7)}
+.say .stm{font:italic 400 24px/1.5 var(--serif);color:var(--ink)}
+
+/* ---------- date card ---------- */
+.dcrd .dnum{font:400 92px/1 var(--cap)!important;color:var(--ink)}
+.dcrd .dmy{font:400 18px/1.3 var(--cap)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.dcrd .rtm{font:500 22px/1.2 var(--cap)!important;letter-spacing:.18em;text-transform:uppercase;color:var(--champd)}
+.dcrd .rvn,.court h3{font:400 22px/1.3 var(--cap)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.dcrd .rct,.court .ven{font:italic 400 17px/1.5 var(--serif)!important;color:var(--mut)}
+.dsec .cd b{font:400 28px/1 var(--cap)!important;color:var(--ink)}
+@media (min-width:900px){.dcrd .dnum{font-size:112px!important}.court h3{font-size:28px!important}}
+
+/* ---------- venue: the photograph with soft, hazy edges ---------- */
+.court{background:var(--paper2)}
+.court figure{padding:0}
+.court figure img{filter:none;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+@media (min-width:900px){.court figure{max-width:1100px}}
+
+/* ---------- closing: exactly one screen, words in the haze above the roses ---------- */
+.pf{--bgy:0%;background:var(--paper) url(/art/rx-close.webp) 50% calc(100% + var(--bgy))/cover no-repeat;justify-content:flex-start}
+.pf .tx{padding:calc(env(safe-area-inset-top) + 14vh) 28px 0;padding:calc(env(safe-area-inset-top) + 14svh) 28px 0}
+.pf .nm{margin-top:18px;font:400 clamp(28px,8.6vw,40px)/1.15 var(--cap)!important;letter-spacing:.06em;color:var(--ink)}
+.pf .nm .w{display:block}
+.pf .nm .amp{display:block;margin:.35em 0;font:500 .42em/1 var(--cap);letter-spacing:.3em;color:var(--champd)}
+.pf .fy,.pf .ty{font:italic 400 18px/1.45 var(--serif)!important;color:var(--mut)}
+.pf .ty{color:var(--ink)}
+.pf .chand,.pf .waves{display:none}
+@media (min-width:900px){.pf{background-position:50% 100%}.pf .tx{padding-top:16vh}.pf .nm{font-size:clamp(40px,3.6vw,58px)!important}}
+@media (min-width:900px){.pf{background-image:url(/art/rx-close-wide.webp);background-position:50% 100%}.pf .tx{padding-top:12vh;padding-top:12svh}}
+/* the closing photograph rises out of the paper above it, no hard edge */
+.pf::before{content:'';position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(var(--paper2),rgba(243,234,221,0));pointer-events:none}
+.pf .tx{position:relative;z-index:1}
