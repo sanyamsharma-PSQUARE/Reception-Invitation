@@ -174,7 +174,7 @@ function Film({ play }) {
       <Countdown />
 
       <section className="sec court">
-        <div className="hd" data-seq=""><h2 className="title" data-rv="capitals">The venue</h2><Rule rv="rule" /><p className="txt" data-rv="lines">Where we will celebrate</p></div>
+        <div className="hd" data-seq=""><h2 className="title" data-rv="capitals">The venue</h2><Rule rv="rule" /><p className="txt" data-rv="lines">Where our forever begins</p></div>
         <figure><img src="art/rx-venue.webp" alt="A resort lawn at dusk with a draped pavilion and fairy lights" loading="lazy" /></figure>
         <div data-seq="">
           <h3 className="sub" data-rv="pop">{R.venue}</h3>
