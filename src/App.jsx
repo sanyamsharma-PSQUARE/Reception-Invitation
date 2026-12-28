@@ -29,7 +29,9 @@ function Film({ play }) {
   const ref = useRef(null);
 
   useGSAP(() => {
-    if (RM || !play) return;
+    if (RM) return;
+    // date and venue stay inside the card (and off the picture of it) until it is opened
+    if (!play) { gsap.set('#hero [data-pop]', { autoAlpha: 0 }); return; }
     const el = ref.current;
     const q = (sel) => gsap.utils.toArray(sel, el);
     // ---- Hero. The card that left the envelope is a picture of this hero, so
@@ -37,6 +39,11 @@ function Film({ play }) {
     gsap.timeline({ delay: 0.3 })
       .to('.ph .grn', { opacity: 1, duration: 2.4, ease: 'sine.inOut' }, 0)
       .to('.ph .glow', { opacity: 0.8, duration: 2.6, ease: 'sine.inOut' }, 0);
+    // Then, with the card open and still, the date and the venue pop out of it.
+    gsap.timeline({ delay: 0.75 })
+      .set('#hero [data-pop]', { autoAlpha: 0 }, 0)
+      .fromTo('#hero [data-pop]', { scale: 0.35, y: 22 }, { scale: 1, y: 0, duration: 1.05, ease: 'back.out(2.3)', stagger: 0.24, clearProps: 'transform' }, 0)
+      .to('#hero [data-pop]', { autoAlpha: 1, duration: 0.22, ease: 'none', stagger: 0.24 }, 0.02);
     // Leaving it, the palace comes a little closer and the words drift up into the haze.
     const leave = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.ph .frm', { scale: 1.07, ease: 'none', scrollTrigger: leave });
@@ -66,7 +73,9 @@ function Film({ play }) {
       tl.from(sp.lines, { yPercent: 105, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, onComplete: () => sp.revert() }, at);
     };
     const rise = (tl, n, at) => tl.from(n, { y: 16, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity' }, at);
-    const kinds = { capitals, rule, lines, rise };
+    //   the things a guest acts on (calendar, venue, directions) pop out of the page.
+    const pop = (tl, n, at) => tl.set(n, { transition: 'none' }, 0).from(n, { scale: 0.35, y: 22, duration: 1, ease: 'back.out(2.3)', clearProps: 'transform,transition' }, at + 0.1).from(n, { opacity: 0, duration: 0.22, ease: 'none', clearProps: 'opacity' }, at + 0.12);
+    const kinds = { capitals, rule, lines, rise, pop };
     const sequence = (tl, nodes, at = 0, step = 0.16) => nodes.forEach((n, i) => kinds[n.dataset.rv](tl, n, at + i * step));
 
     q('[data-seq]').forEach((box) => sequence(
@@ -129,11 +138,9 @@ function Film({ play }) {
           <Rule />
           <h1 className="nm"><Names /></h1>
           <Rule />
-          <p className="sub">01 February 2027</p>
-          <p className="cap">Monday &middot; 7 PM</p>
-          <Rule />
-          <p className="sub">{R.venue}</p>
-          <p className="cap">{R.city}</p>
+          <div data-pop=""><p className="sub">01 February 2027</p><p className="cap">Monday &middot; 7 PM</p></div>
+          <svg className="rule" viewBox="0 0 200 20" aria-hidden="true" data-pop=""><use href="#rule" /></svg>
+          <div data-pop=""><p className="sub">{R.venue}</p><p className="cap">{R.city}</p></div>
         </div>
       </section>
 
@@ -154,13 +161,13 @@ function Film({ play }) {
             <p className="sub" data-cv="capitals">February 2027</p>
             <p className="cap at" data-cv="capitals">The reception &middot; 7 PM</p>
             <Rule cv="rule" />
-            <p className="sub" data-cv="capitals">{R.venue}</p>
-            <p className="txt" data-cv="rise">{R.city}</p>
+            <p className="sub" data-cv="pop">{R.venue}</p>
+            <p className="txt" data-cv="pop">{R.city}</p>
           </div>
         </div>
         <div className="cal" data-seq="">
-          <a className="btn fill" data-rv="rise" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Add to Google Calendar</a>
-          <a className="lnk" data-rv="rise" href={icsHref} download="Prabhsimran-Arzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
+          <a className="btn fill" data-rv="pop" href={R.calendarUrl} target="_blank" rel="noopener" aria-label="Add to Google Calendar (opens a new tab)">Add to Google Calendar</a>
+          <a className="lnk" data-rv="pop" href={icsHref} download="Prabhsimran-Arzoo-reception.ics">or add to Apple Calendar, Outlook and others</a>
         </div>
       </section>
 
@@ -170,9 +177,9 @@ function Film({ play }) {
         <div className="hd" data-seq=""><h2 className="title" data-rv="capitals">The venue</h2><Rule rv="rule" /><p className="txt" data-rv="lines">Where we will celebrate</p></div>
         <figure><img src="art/rx-venue.webp" alt="A resort lawn at dusk with a draped pavilion and fairy lights" loading="lazy" /></figure>
         <div data-seq="">
-          <h3 className="sub" data-rv="capitals">{R.venue}</h3>
-          <p className="txt" data-rv="lines">{R.city}</p>
-          <a className="btn" data-rv="rise" href={R.maps} target="_blank" rel="noopener" aria-label="Get directions to AKM Resorts in Google Maps (opens a new tab)">Get directions</a>
+          <h3 className="sub" data-rv="pop">{R.venue}</h3>
+          <p className="txt" data-rv="pop">{R.city}</p>
+          <a className="btn" data-rv="pop" href={R.maps} target="_blank" rel="noopener" aria-label="Get directions to AKM Resorts in Google Maps (opens a new tab)">Get directions</a>
         </div>
       </section>
 

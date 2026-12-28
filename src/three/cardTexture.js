@@ -75,6 +75,7 @@ export async function heroCanvas(vw, vh, dpr) {
   const sym = document.getElementById('rule');
   for (const rule of tx.querySelectorAll('svg.rule')) {
     if (!sym) break;
+    if (getComputedStyle(rule).visibility === 'hidden') continue; // pops out after opening
     const r = rule.getBoundingClientRect(), col = getComputedStyle(rule).color;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute('viewBox')}" width="${r.width}" height="${r.height}" style="color:${col}">${sym.innerHTML.replace(/currentColor/g, col)}</svg>`;
     const img = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
