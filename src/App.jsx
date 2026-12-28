@@ -39,11 +39,12 @@ function Film({ play }) {
     gsap.timeline({ delay: 0.3 })
       .to('.ph .grn', { opacity: 1, duration: 2.4, ease: 'sine.inOut' }, 0)
       .to('.ph .glow', { opacity: 0.8, duration: 2.6, ease: 'sine.inOut' }, 0);
-    // Then, with the card open and still, the date and the venue pop out of it.
-    gsap.timeline({ delay: 0.75 })
+    // As the card lands, its movement carries straight on into the date and the venue
+    // popping out of it: no pause. (The flat envelope is still fading over the page then.)
+    gsap.timeline({ delay: document.getElementById('stage') ? 0.4 : 0 })
       .set('#hero [data-pop]', { autoAlpha: 0 }, 0)
-      .fromTo('#hero [data-pop]', { scale: 0.35, y: 22 }, { scale: 1, y: 0, duration: 1.05, ease: 'back.out(2.3)', stagger: 0.24, clearProps: 'transform' }, 0)
-      .to('#hero [data-pop]', { autoAlpha: 1, duration: 0.22, ease: 'none', stagger: 0.24 }, 0.02);
+      .fromTo('#hero [data-pop]', { scale: 0.55, y: 18 }, { scale: 1, y: 0, duration: 0.75, ease: 'back.out(1.9)', stagger: 0.1, clearProps: 'transform' }, 0)
+      .to('#hero [data-pop]', { autoAlpha: 1, duration: 0.16, ease: 'none', stagger: 0.1 }, 0);
     // Leaving it, the palace comes a little closer and the words drift up into the haze.
     const leave = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.ph .frm', { scale: 1.07, ease: 'none', scrollTrigger: leave });

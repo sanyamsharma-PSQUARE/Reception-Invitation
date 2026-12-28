@@ -25,7 +25,7 @@ export default function Opening3D({ active, onOpen, onGone }) {
       if (dead) return;
       made = m.createOpening(host.current, {
         onOpen: () => { scrollTo(0, 0); onOpen(); },
-        onGone: (o) => gsap.to(stage.current, { autoAlpha: 0, duration: 0.3, ease: 'sine.inOut', onComplete: () => { o.dispose(); onGone(); ScrollTrigger.refresh(); } }),
+        onGone: (o) => gsap.to(stage.current, { autoAlpha: 0, duration: 0.18, ease: 'none', onComplete: () => { o.dispose(); onGone(); ScrollTrigger.refresh(); } }),
         debug,
       });
       api.current = made;
