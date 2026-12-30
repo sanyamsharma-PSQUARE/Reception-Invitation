@@ -9,6 +9,7 @@ import Opening3D from './components/Opening3D.jsx';
 import { RECEPTION as R } from './data/content.js';
 import Countdown from './components/Countdown.jsx';
 import Rule from './components/Rule.jsx';
+import Invocation from './components/Invocation.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Music from './components/Music.jsx';
 
@@ -66,7 +67,11 @@ function Film({ play }) {
       const sp = SplitText.create(n, { type: 'words,chars', wordsClass: 'sw', charsClass: 'sc' });
       const at1 = sp.chars.map((c) => c.getBoundingClientRect().left);
       if (at0.length === at1.length) sp.chars.forEach((c, i) => { c.style.position = 'relative'; c.style.left = `${at0[i] - at1[i]}px`; });
-      tl.from(sp.chars, { opacity: 0, yPercent: 45, duration: 0.9, ease: 'expo.out', stagger: { each: 0.028, from: 'center' }, onComplete: () => sp.revert() }, at);
+      // a heading on two lines opens each line from its own centre
+      const rows = new Map();
+      sp.chars.forEach((c) => { const y = Math.round(c.getBoundingClientRect().top); rows.set(y, [...(rows.get(y) || []), c]); });
+      const all = [...rows.values()], longest = all.reduce((m, r2) => (r2.length > m.length ? r2 : m), []);
+      all.forEach((row) => tl.from(row, { opacity: 0, yPercent: 45, duration: 0.9, ease: 'expo.out', stagger: { each: 0.028, from: 'center' }, onComplete: row === longest ? () => sp.revert() : undefined }, at));
     };
     const rule = (tl, n, at) => tl.from(n, { scaleX: 0, opacity: 0, duration: 1.1, ease: 'expo.out' }, at);
     const lines = (tl, n, at) => {
@@ -139,9 +144,29 @@ function Film({ play }) {
           <Rule />
           <h1 className="nm"><Names /></h1>
           <Rule />
-          <div data-pop=""><p className="sub">01 February 2027</p><p className="cap">Monday &middot; 7 PM</p></div>
+          <div data-pop=""><p className="sub">01 February 2027</p><p className="cap">Monday &middot; 7 PM onwards</p></div>
           <svg className="rule" viewBox="0 0 200 20" aria-hidden="true" data-pop=""><use href="#rule" /></svg>
           <div data-pop=""><p className="sub">{R.venue}</p><p className="cap">{R.city}</p></div>
+        </div>
+      </section>
+
+      <section className="sec inv" aria-labelledby="inv-h">
+        <div data-seq="">
+          <Invocation rv="rise" />
+          <p className="sub" data-rv="capitals">{R.hosts[0]}</p>
+          <p className="and" data-rv="rise">&amp;</p>
+          <p className="sub" data-rv="capitals">{R.hosts[1]}</p>
+          <p className="txt ask" data-rv="lines">invite you to</p>
+          <h2 className="title" id="inv-h" data-rv="capitals"><span>The Wedding</span> <span>Reception</span></h2>
+          <p className="txt" data-rv="lines">of their beloved grandson</p>
+          <Rule rv="rule" />
+        </div>
+        <div className="nm pair" data-seq="">
+          <p className="w" data-rv="capitals">Prabhsimran</p>
+          <p className="txt" data-rv="lines"><span>{R.groomOf[0]}</span><span>{R.groomOf[1]}</span></p>
+          <p className="amp" data-rv="rise"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></p>
+          <p className="w" data-rv="capitals">Arzoo</p>
+          <p className="txt" data-rv="lines"><span>{R.brideOf[0]}</span><span>{R.brideOf[1]}</span></p>
         </div>
       </section>
 
@@ -160,7 +185,7 @@ function Film({ play }) {
             <p className="cap day" data-cv="capitals">Monday</p>
             <p className="dnum" aria-label="1"><span>1</span></p>
             <p className="sub" data-cv="capitals">February 2027</p>
-            <p className="cap at" data-cv="capitals">The reception &middot; 7 PM</p>
+            <p className="cap at" data-cv="capitals">7 PM onwards</p>
             <Rule cv="rule" />
             <p className="sub" data-cv="pop">{R.venue}</p>
             <p className="txt" data-cv="pop">{R.city}</p>
@@ -184,6 +209,16 @@ function Film({ play }) {
         </div>
       </section>
 
+      <section className="sec kin" data-seq="">
+        <h2 className="cap" data-rv="capitals">Special invitation from</h2>
+        <p className="sub couple" data-rv="capitals"><span>{R.specialInvitation[0]}</span> <span>{R.specialInvitation[1]}</span></p>
+        <p className="sub" data-rv="capitals">{R.specialInvitation[2]}</p>
+        <Rule rv="rule" />
+        <h2 className="cap" data-rv="capitals">Family flowers</h2>
+        <p className="sub" data-rv="capitals">{R.familyFlowers[0]}</p>
+        <p className="sub" data-rv="capitals">{R.familyFlowers[1]}</p>
+      </section>
+
       <Rsvp />
 
       <footer className="pf" id="fin">
@@ -191,10 +226,10 @@ function Film({ play }) {
         <div className="tx" data-seq="">
           <p className="cap" data-rv="capitals">With love</p>
           <p className="nm" data-rv="rise"><Names /></p>
-          <p className="sub fam" data-rv="capitals">IEE Lifts Pvt Ltd</p>
           <Rule rv="rule" />
           <p className="txt" data-rv="lines">Thank you for keeping the evening for us.</p>
-          <p className="cap ft" data-rv="capitals">Formal invitation to follow</p>
+          <p className="cap ft" data-rv="capitals">RSVP</p>
+          <p className="sub" data-rv="capitals">{R.rsvp}</p>
         </div>
         <div className="gar" aria-hidden="true"><div className="bg" /></div>
       </footer>

@@ -109,6 +109,27 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .ph .glow{background:radial-gradient(46% 22% at 96% 86%,rgba(255,196,110,.95),rgba(255,196,110,0))}
 .pf .glow{background:radial-gradient(70% 24% at 50% 84%,rgba(255,196,110,.95),rgba(255,196,110,0))}
 
+/* ---------- the formal invitation, as on the printed card ---------- */
+.gur{color:var(--gold2)}
+.gur svg{display:block;margin:0 auto}
+.gur .onkar{height:72px}
+.gur .satgur{height:27px;margin-top:14px;color:var(--ink2)}
+.inv .gur{margin-bottom:var(--s5)}
+.inv .and{font:500 19px/1.5 var(--cap);color:var(--gold2)}
+.inv .ask{margin:var(--s3) 0 var(--s1)}
+.inv .title+.txt{margin-top:var(--s1)}
+.inv .rule{margin:var(--s4) auto}
+.pair .txt{margin-top:var(--s1);letter-spacing:0;text-indent:0}
+.pair .amp{margin:var(--s3) 0 14px}
+@media (max-width:599px){.inv .title span{display:block}}
+@media (min-width:900px){.gur .onkar{height:96px}.gur .satgur{height:36px;margin-top:18px}.inv .gur{margin-bottom:var(--s6)}.inv .and{font-size:24px}.pair .txt span{display:inline}.pair .txt span+span::before{content:" "}}
+
+/* ---------- the family's own invitation ---------- */
+.kin .cap{margin-bottom:var(--s2)}
+.kin .couple{margin-bottom:var(--s1)}
+.kin .rule{margin:var(--s5) auto}
+@media (max-width:599px){.kin .couple span{display:block}}
+
 /* ---------- the invitation line ---------- */
 .say{padding-top:calc(var(--sec) * .8)}
 .say .title{text-wrap:balance}
@@ -297,3 +318,5 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (prefers-reduced-motion:reduce){.mus.on i{animation:none;scale:1 .8}}
 
 @media (max-width:350px){.ph .tx>.cap:first-child{letter-spacing:.05em;text-indent:.05em}.ph .tx .cap{font-size:11px;letter-spacing:.08em;text-indent:.08em}}
+@media (max-width:374px){:root{--ls-sub:.05em}.sub{font-size:18px}}
+@media (max-width:340px){.sub{font-size:16.5px}}

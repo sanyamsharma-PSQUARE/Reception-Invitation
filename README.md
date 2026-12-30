@@ -9,7 +9,7 @@ keep the reception free.
 The page opens with the same envelope and gold wax seal as the wedding
 invitation (three.js, with a CSS fallback), then the night haveli, the date
 circled on a calendar card with Add to calendar, the venue with directions, and
-"Formal invitation to follow".
+RSVP: IEE Lifts Pvt. Ltd.
 
 All details live in `src/data/content.js`.
 

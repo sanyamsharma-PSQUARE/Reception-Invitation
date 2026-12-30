@@ -13,6 +13,14 @@ export const RECEPTION = {
   // (put the file in public/audio/). Empty = no music control is shown.
   music: '',
 
+  // names exactly as on the printed reception card
+  hosts: ['S. Dalip Singh', 'Late Sdn. Narinder Kaur'],
+  groomOf: ['S/o S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
+  brideOf: ['D/o Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
+  specialInvitation: ['Gundeep Singh', '& Ambreen Kaur', 'Bani Amrit Kaur'],
+  familyFlowers: ['Ganeev', 'Tarvar'],
+  rsvp: 'IEE Lifts Pvt. Ltd.',
+
   at: '2027-02-01T19:00:00+05:30', // countdown target, India time
   venue: 'AKM Resorts',
   city: 'Zirakpur', // all the card shows; the full address stays in directions and calendar entries
@@ -24,7 +32,7 @@ export const RECEPTION = {
     'DTSTART:20270201T133000Z', 'DTEND:20270201T183000Z',
     'SUMMARY:Prabhsimran & Arzoo: Wedding reception',
     `LOCATION:${place.replace(/,/g, '\\,')}`,
-    'DESCRIPTION:Wedding reception of Prabhsimran and Arzoo. Formal invitation to follow.',
+    'DESCRIPTION:Wedding reception of Prabhsimran and Arzoo.',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n'),
   calendarUrl: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Prabhsimran & Arzoo: Wedding reception')}&dates=20270201T133000Z/20270201T183000Z&location=${encodeURIComponent(place)}`,
