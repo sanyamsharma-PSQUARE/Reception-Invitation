@@ -1,4 +1,4 @@
-# Prabhsimran & Arzoo: Block your calendar
+# Prabhsimran & Arzoo: Save the date
 
 The evening companion to the wedding invitation: a short page asking guests to
 keep the reception free.

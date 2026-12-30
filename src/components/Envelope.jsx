@@ -70,7 +70,7 @@ export default function Envelope({ active, onOpen, onGone }) {
         <div className="e3-card">
           <div className="e3-cardart" />
           <div className="e3-cardtx">
-            <span className="lab">Please block your calendar</span>
+            <span className="lab">Save the date</span>
             <p className="n">Prabhsimran<span>&amp;</span>Arzoo</p>
           </div>
         </div>

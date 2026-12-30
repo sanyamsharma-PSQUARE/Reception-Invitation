@@ -338,3 +338,5 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (max-width:340px){.sub{font-size:16.5px}}
 /* the hosts' names each stay on one line on narrow phones */
 @media (max-width:384px){.letter .words{padding-left:14px;padding-right:14px}.letter .sub{font-size:4.55vw;letter-spacing:.04em;text-indent:.04em;white-space:nowrap}}
+
+@media (max-width:899px){.ph [data-pop] .cap{letter-spacing:.08em;text-indent:.08em}}

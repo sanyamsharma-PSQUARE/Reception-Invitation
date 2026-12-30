@@ -14,7 +14,7 @@ import Music from './components/Music.jsx';
 
 initTextures();
 
-/* Block your calendar: the wedding reception of Prabhsimran & Arzoo.
+/* Save the date: the wedding reception of Prabhsimran & Arzoo.
    A companion to the wedding invitation, built from the same suite: the
    ivory paper, the gold seal, Cinzel and Cormorant, and one gold rule. After the envelope it reads as one bright card. */
 
@@ -141,13 +141,13 @@ function Film({ play }) {
 
   return (
     <div className="film" ref={ref}>
-      <section className="ph" id="hero" aria-label="Block your calendar">
+      <section className="ph" id="hero" aria-label="Save the date">
         <div className="frm" role="img" aria-label="An ivory marble arch with baby's breath, roses and candlelight" />
         <i className="glow" aria-hidden="true" />
         <i className="grn" aria-hidden="true" />
         <i className="fade" aria-hidden="true" />
         <div className="tx">
-          <p className="cap">Please block your calendar</p>
+          <p className="cap">Save the date</p>
           <p className="txt">for our wedding reception</p>
           <Rule />
           <h1 className="nm"><Names /></h1>
