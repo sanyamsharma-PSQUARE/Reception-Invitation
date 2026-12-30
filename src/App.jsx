@@ -9,7 +9,6 @@ import Opening3D from './components/Opening3D.jsx';
 import { RECEPTION as R } from './data/content.js';
 import Countdown from './components/Countdown.jsx';
 import Rule from './components/Rule.jsx';
-import Invocation from './components/Invocation.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Music from './components/Music.jsx';
 
@@ -114,6 +113,15 @@ function Film({ play }) {
         .from('.arch .cd > span', { opacity: 0, y: 16, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 1.25);
     }
 
+    // ---- Invitation card: laid on the page, its flowers settling as if just hung.
+    gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
+      .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
+      .from('.garland', { yPercent: -26, opacity: 0, duration: 1.7, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
+    // ---- The couple: each keepsake comes up out of the haze above the name it stands for.
+    q('.one figure').forEach((f) => gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 84%', once: true } })
+      .from(f, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
+      .from(f.firstElementChild, { scale: 1.1, duration: 2.2, ease: 'power3.out' }, 0));
+
     // ---- Venue: the evening comes up out of the haze, then drifts as it passes.
     gsap.from('.court figure', { opacity: 0, scale: 1.06, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: '.court figure', start: 'top 85%', once: true } });
     gsap.fromTo('.court figure img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.court figure', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -150,23 +158,38 @@ function Film({ play }) {
         </div>
       </section>
 
+      {/* The hosts' invitation, on a card of its own under hanging flowers. Its
+          last line leads straight into the couple below. */}
       <section className="sec inv" aria-labelledby="inv-h">
-        <div data-seq="">
-          <Invocation rv="rise" />
-          <p className="sub" data-rv="capitals">{R.hosts[0]}</p>
-          <p className="and" data-rv="rise">&amp;</p>
-          <p className="sub" data-rv="capitals">{R.hosts[1]}</p>
-          <p className="txt ask" data-rv="lines">invite you to</p>
-          <h2 className="title" id="inv-h" data-rv="capitals"><span>The Wedding</span> <span>Reception</span></h2>
-          <p className="txt" data-rv="lines">of their beloved grandson</p>
-          <Rule rv="rule" />
+        <div className="letter">
+          <img className="garland" src="art/rx-garland.webp" alt="" width="1536" height="760" />
+          <div className="words" data-seq="">
+            <p className="sub" data-rv="capitals">{R.hosts[0]}</p>
+            <p className="and" data-rv="rise">&amp;</p>
+            <p className="sub" data-rv="capitals">{R.hosts[1]}</p>
+            <p className="txt ask" data-rv="lines">invite you to</p>
+            <h2 className="title" id="inv-h" data-rv="capitals"><span>The Wedding</span> <span>Reception</span></h2>
+            <Rule rv="rule" />
+            <p className="txt" data-rv="lines">of their beloved grandson</p>
+          </div>
         </div>
-        <div className="nm pair" data-seq="">
-          <p className="w" data-rv="capitals">Prabhsimran</p>
-          <p className="txt" data-rv="lines"><span>{R.groomOf[0]}</span><span>{R.groomOf[1]}</span></p>
-          <p className="amp" data-rv="rise"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></p>
-          <p className="w" data-rv="capitals">Arzoo</p>
-          <p className="txt" data-rv="lines"><span>{R.brideOf[0]}</span><span>{R.brideOf[1]}</span></p>
+      </section>
+
+      <section className="duo" aria-label="The couple">
+        <div className="one">
+          <figure><img src="art/rx-groom.webp" alt="An ivory wedding turban with a pearl and gold brooch, among roses" loading="lazy" width="1460" height="860" /></figure>
+          <div data-seq="">
+            <p className="nm" data-rv="capitals"><span className="w">Prabhsimran</span></p>
+            <p className="txt" data-rv="lines"><span>son of</span><span>{R.groomOf[0]}</span><span>{R.groomOf[1]}</span></p>
+          </div>
+        </div>
+        <p className="nm joint" data-seq="" aria-hidden="true"><span className="amp" data-rv="rise"><i className="hair" />&amp;<i className="hair" /></span></p>
+        <div className="one">
+          <figure><img src="art/rx-bride.webp" alt="Pearl and blush bridal bangles with gold kaleere, among roses" loading="lazy" width="1536" height="860" /></figure>
+          <div data-seq="">
+            <p className="nm" data-rv="capitals"><span className="w">Arzoo</span></p>
+            <p className="txt" data-rv="lines"><span>daughter of</span><span>{R.brideOf[0]}</span><span>{R.brideOf[1]}</span></p>
+          </div>
         </div>
       </section>
 
@@ -209,14 +232,19 @@ function Film({ play }) {
         </div>
       </section>
 
-      <section className="sec kin" data-seq="">
-        <h2 className="cap" data-rv="capitals">Special invitation from</h2>
-        <p className="sub couple" data-rv="capitals"><span>{R.specialInvitation[0]}</span> <span>{R.specialInvitation[1]}</span></p>
-        <p className="sub" data-rv="capitals">{R.specialInvitation[2]}</p>
-        <Rule rv="rule" />
-        <h2 className="cap" data-rv="capitals">Family flowers</h2>
-        <p className="sub" data-rv="capitals">{R.familyFlowers[0]}</p>
-        <p className="sub" data-rv="capitals">{R.familyFlowers[1]}</p>
+      <section className="sec kin">
+        <div data-seq="">
+          <h2 className="title" data-rv="capitals"><span>Special</span> <span>Invitation</span></h2>
+          <Rule rv="rule" />
+          <p className="txt" data-rv="lines">with love from</p>
+          <p className="sub couple" data-rv="capitals"><span>{R.specialInvitation[0]}</span> <span>{R.specialInvitation[1]}</span></p>
+          <p className="sub" data-rv="capitals">{R.specialInvitation[2]}</p>
+        </div>
+        <div className="blooms" data-seq="">
+          <p className="txt" data-rv="lines">and our family flowers</p>
+          <img src="art/rx-blooms.webp" alt="Two small roses, one ivory and one blush" loading="lazy" width="956" height="420" data-rv="rise" />
+          <div className="kids"><p className="sub" data-rv="capitals">{R.familyFlowers[0]}</p><p className="sub" data-rv="capitals">{R.familyFlowers[1]}</p></div>
+        </div>
       </section>
 
       <Rsvp />

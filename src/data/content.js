@@ -15,8 +15,8 @@ export const RECEPTION = {
 
   // names exactly as on the printed reception card
   hosts: ['S. Dalip Singh', 'Late Sdn. Narinder Kaur'],
-  groomOf: ['S/o S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
-  brideOf: ['D/o Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
+  groomOf: ['S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
+  brideOf: ['Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
   specialInvitation: ['Gundeep Singh', '& Ambreen Kaur', 'Bani Amrit Kaur'],
   familyFlowers: ['Ganeev', 'Tarvar'],
   rsvp: 'IEE Lifts Pvt. Ltd.',
