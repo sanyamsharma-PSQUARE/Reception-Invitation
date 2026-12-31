@@ -124,12 +124,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (max-width:599px){.letter .title span{display:block}}
 @media (min-width:900px){.letter{max-width:760px;margin-top:84px}.letter .words{padding-top:29%}.letter .and{font-size:24px}.letter .ask{margin:26px 0 8px}}
 
+/* a gold vine grows from a lotus in each lower corner of the card */
+.fili{position:absolute;bottom:18px;width:43%;height:auto;opacity:.85;pointer-events:none}
+.fili.l{left:18px}.fili.r{right:18px;scale:-1 1}
+@media (min-width:900px){.fili{bottom:24px;width:36%}.fili.l{left:24px}.fili.r{right:24px}}
 /* the couple and their parents, further down the same card */
-.pair{position:relative;padding:26px 20px 52px}
+.pair{position:relative;padding:26px 20px 74px}
 .pair .nm{font-size:clamp(28px,8.7vw,36px)}
 .pair .txt{margin-top:6px}
 .pair .joint{margin:20px 0 16px}.pair .joint .amp{margin:0}
-@media (min-width:900px){.pair{padding:34px 20px 76px}.pair .nm{font-size:54px}.pair .joint{margin:26px 0 20px}.pair .joint .amp{font-size:30px}}
+@media (min-width:900px){.pair{padding:34px 20px 104px}.pair .nm{font-size:54px}.pair .joint{margin:26px 0 20px}.pair .joint .amp{font-size:30px}}
 
 /* ---------- the family ---------- */
 /* roses climb both edges and leave the middle to the names */

@@ -117,6 +117,8 @@ function Film({ play }) {
     gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
       .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
       .from('.garland', { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
+    // ---- Gold vines: drawn out of the lotus in each lower corner, up the side and along the foot.
+    gsap.fromTo('.fili', { clipPath: 'circle(0% at 14% 92%)' }, { clipPath: 'circle(130% at 14% 92%)', duration: 2.6, ease: 'power2.inOut', stagger: 0.15, clearProps: 'clipPath', scrollTrigger: { trigger: '.pair', start: 'top 55%', once: true } });
     // ---- The two of them: the haze clears and the view draws slowly closer.
     gsap.timeline({ scrollTrigger: { trigger: '.two', start: 'top 80%', once: true } })
       .from('.two', { opacity: 0, duration: 1.6, ease: 'sine.out' }, 0)
@@ -176,6 +178,8 @@ function Film({ play }) {
             <Rule rv="rule" />
             <p className="txt" data-rv="lines">of their beloved grandson</p>
           </div>
+          <img className="fili l" src="art/gold-corner.webp" alt="" width="759" height="931" loading="lazy" />
+          <img className="fili r" src="art/gold-corner.webp" alt="" width="759" height="931" loading="lazy" />
           <div className="pair">
             <div data-seq="">
               <p className="nm" data-rv="capitals"><span className="w">Prabhsimran</span></p>
