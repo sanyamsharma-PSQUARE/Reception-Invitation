@@ -124,19 +124,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (max-width:599px){.letter .title span{display:block}}
 @media (min-width:900px){.letter{max-width:760px;margin-top:84px}.letter .words{padding-top:29%;padding-bottom:76px}.letter .and{font-size:24px}.letter .ask{margin:26px 0 8px}}
 
-/* ---------- the couple ---------- */
-.duo{padding-top:64px}
-.birds{position:relative;overflow:hidden;width:100%;max-width:640px;margin:0 auto 6px;aspect-ratio:1.78}
-.birds i{position:absolute;inset:0 -4%;background:url(/art/peacocks.webp) 50% 50%/100% auto no-repeat}
-.birds .pl{-webkit-mask:linear-gradient(90deg,#000 52%,transparent 55.5%);mask:linear-gradient(90deg,#000 52%,transparent 55.5%)}
-.birds .pr{-webkit-mask:linear-gradient(270deg,#000 52%,transparent 55.5%);mask:linear-gradient(270deg,#000 52%,transparent 55.5%)}
-.one .txt{margin-top:6px;padding:0 20px}
-.joint{margin:26px 0 20px}.joint .amp{margin:0}
+/* ---------- the couple: a second card, the pair to the hosts' ---------- */
+.duo{padding:52px 20px 0}
+.pair .nm{font-size:clamp(28px,8.7vw,36px)}
+.pair .txt{margin-top:6px}
+.pair .joint{margin:20px 0 16px}.pair .joint .amp{margin:0}
 @media (min-width:900px){
-  .duo{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-  .birds{grid-column:1/-1;max-width:1000px;margin-bottom:0}
-  .duo .nm{font-size:clamp(46px,4.3vw,64px)}
-  .duo .joint{margin:.28em -24px 0}.duo .joint .hair{display:none}.duo .joint .amp{font-size:44px}
+  .duo{padding-top:72px}
+  .pair .nm{font-size:54px}
+  .pair .joint{margin:26px 0 20px}.pair .joint .amp{font-size:30px}
 }
 
 /* ---------- the family ---------- */
