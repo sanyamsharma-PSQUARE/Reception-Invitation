@@ -113,10 +113,10 @@ function Film({ play }) {
         .from('.arch .cd > span', { opacity: 0, y: 16, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 1.25);
     }
 
-    // ---- The two invitation cards: laid on the page, their flowers settling as if just hung.
-    q('.letter').forEach((l) => gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 86%', once: true } })
-      .from(l, { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
-      .from(l.querySelector('.garland'), { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15));
+    // ---- Invitation card: laid on the page, its flowers settling as if just hung.
+    gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
+      .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
+      .from('.garland', { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
     // ---- The two of them: the haze clears and the view draws slowly closer.
     gsap.timeline({ scrollTrigger: { trigger: '.two', start: 'top 80%', once: true } })
       .from('.two', { opacity: 0, duration: 1.6, ease: 'sine.out' }, 0)
@@ -176,13 +176,7 @@ function Film({ play }) {
             <Rule rv="rule" />
             <p className="txt" data-rv="lines">of their beloved grandson</p>
           </div>
-        </div>
-      </section>
-
-      <section className="duo" aria-label="The couple">
-        <div className="letter">
-          <img className="garland" src="art/garland-hung.webp" alt="" width="1479" height="710" loading="lazy" />
-          <div className="words pair">
+          <div className="pair">
             <div data-seq="">
               <p className="nm" data-rv="capitals"><span className="w">Prabhsimran</span></p>
               <p className="txt" data-rv="lines"><span>son of</span><span>{R.groomOf[0]}</span><span>{R.groomOf[1]}</span></p>
