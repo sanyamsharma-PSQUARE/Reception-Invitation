@@ -18,7 +18,7 @@ export const RECEPTION = {
   groomOf: ['S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
   brideOf: ['Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
   specialInvitation: ['Gundeep Singh', '& Ambreen Kaur', 'Bani Amrit Kaur'],
-  littleOnes: ['Ganeev', 'Tarvar'],
+  littleOnes: ['Tarvar', 'Ganeev'],
   rsvp: 'IEE Lifts Pvt. Ltd.',
 
   at: '2027-02-01T19:00:00+05:30', // countdown target, India time
