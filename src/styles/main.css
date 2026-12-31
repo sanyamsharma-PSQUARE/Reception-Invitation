@@ -143,14 +143,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .kin .couple{margin:10px 0 6px}
 @media (max-width:599px){.kin .title span,.kin .couple span{display:block}}
 .young{margin:48px auto 0;width:min(100%,340px)}
-.kids{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 14px}
-.fly{display:block;width:100%;max-width:170px;height:auto;margin:0 auto 8px;overflow:visible}
-.fly path{fill:none;stroke:var(--gold);stroke-width:.9}
-.fly image{filter:drop-shadow(0 7px 7px rgba(110,78,40,.2))}
-@media (min-width:900px){.young{width:520px;margin-top:64px}.fly{max-width:220px}}
+.jhoola{width:236px;margin:6px auto 0}
+.jhoola img{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 9px rgba(110,78,40,.16))}
+.kids{display:grid;grid-template-columns:1fr 1fr;width:272px;margin:16px auto 14px}
+@media (min-width:900px){.young{width:520px;margin-top:64px}.jhoola{width:300px}.kids{width:360px}}
 
 /* ---------- the invitation line ---------- */
 .say{padding-top:calc(var(--sec) * .8)}
+.two{overflow:hidden;margin:0 -24px 14px}
+.two img{display:block;width:118%;max-width:none;height:auto;margin-left:-9%}
+@media (min-width:600px){.two{max-width:860px;margin:0 auto 20px}.two img{width:100%;margin:0}}
 .say .title{text-wrap:balance}
 .say .stm{max-width:24ch;margin:0 auto;font:italic 500 var(--z-say)/1.42 var(--serif);color:var(--ink);text-wrap:balance}
 @media (min-width:900px){.say .stm{max-width:27ch}}
