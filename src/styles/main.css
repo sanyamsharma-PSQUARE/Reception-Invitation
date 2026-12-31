@@ -140,11 +140,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 }
 
 /* ---------- the family ---------- */
+/* roses climb both edges and leave the middle to the names */
+.kin{overflow:hidden;padding-bottom:44px}
+.kin>div{position:relative}
+.spray{position:absolute;bottom:0;height:calc(100% - 24px);width:auto;max-width:none;pointer-events:none}
+.spray.l{left:-14px}.spray.r{right:-14px}
+@media (max-width:374px){.spray.l{left:-34px}.spray.r{right:-34px}}
 .kin .couple{margin:10px 0 6px}
 @media (max-width:599px){.kin .title span,.kin .couple span{display:block}}
 .young{margin-top:64px}
 .kids{margin-top:14px}
 .kids .sub+.sub{margin-top:6px}
+@media (min-width:600px){.spray{height:100%}.spray.l{left:0}.spray.r{right:0}}
 @media (min-width:900px){.young{margin-top:88px}}
 
 /* ---------- the invitation line ---------- */
